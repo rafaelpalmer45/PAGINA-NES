@@ -69,8 +69,8 @@
         <h1 class="solo-lector">${elegida ? CATEGORIAS[elegida][0] : 'Equipos'}</h1>
         <p class="cuenta" aria-live="polite"></p>
         <div class="carril">${lista.map((p, i) => `<button type="button" class="puesto" data-i="${i}" data-d="0" aria-label="${p.nombre}"><div><img src="${imagen(p)}" alt="" draggable="false"></div></button>`).join('')}</div>
-        <button type="button" class="flecha antes" data-paso="-1" aria-label="Equipo anterior">←</button>
-        <button type="button" class="flecha despues" data-paso="1" aria-label="Equipo siguiente">→</button>
+        <button type="button" class="flecha antes" data-paso="-1" aria-label="Equipo anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7"/></svg></button>
+        <button type="button" class="flecha despues" data-paso="1" aria-label="Equipo siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button>
         <section class="ficha-e"></section>
       </div>
       <div class="bandeja" hidden></div>`;
