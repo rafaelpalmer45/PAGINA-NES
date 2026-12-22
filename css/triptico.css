@@ -79,6 +79,9 @@ body.interior::before { content: ""; position: fixed; inset: 0; z-index: -1; poi
 .trip .elegido .cuota small { color: #bfe7fd; }
 .trip .elegido .cuota strong { background-image: linear-gradient(175deg, #fff 30%, #a9def9 95%); filter: drop-shadow(0 6px 14px rgb(0 30 60 / .35)); }
 
+/* los precios van en Space Grotesk (solo en esta página, que es la que carga la fuente) */
+body.interior .trip .cuota :is(small, strong), body.interior .sis-precio b { font-family: 'Space Grotesk', 'Poppins', sans-serif; font-weight: 700; }
+
 .trip.entrance-pending .card { opacity: 0; }
 .trip.entrance-active :is(.card, .panel, .card-copy, h2, .card-copy p, .corner-icon) { will-change: transform, opacity, clip-path; }
 @media (prefers-reduced-motion: reduce) { .trip.entrance-pending .card { opacity: 1; } }
