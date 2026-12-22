@@ -173,6 +173,17 @@
   });
 
   const calma = matchMedia('(prefers-reduced-motion: reduce)');
+  // el menú flotante se esconde al bajar y vuelve al subir
+  const menu = $('.nav');
+  if (menu) {
+    let antes = scrollY;
+    addEventListener('scroll', () => {
+      if (Math.abs(scrollY - antes) < 6) return;
+      menu.classList.toggle('oculta', scrollY > antes && scrollY > 120);
+      antes = scrollY;
+    }, { passive: true });
+  }
+
   Object.assign(window.NES, { $, $$, soles, abrirCategoria, porId, calma, tarjeta, pintarBandeja, agregar });
   pintarCarrito();
   // si el carrito cambia en otra pestaña o se vuelve con "atrás", se repinta

@@ -430,3 +430,20 @@ h1, h2, h3, h4, .titulo, .titulo-hero, .numero, .marca-p { font-family: 'Montser
 .contacto-pag .titulo, .carrito-pag .titulo { font-size: clamp(2.4rem, 8vw, 5rem); }
 body #sistema .proyecto-cab h3 { font-size: clamp(1.2rem, 1.7vw, 1.45rem); }
 @media (max-width: 359px) { .nav { font-size: .7rem; letter-spacing: 0; padding-inline: 12px; } }
+
+/* menú: barra flotante de vidrio; se esconde al bajar y vuelve al subir */
+.nav { position: fixed; top: 12px; left: 0; right: 0; z-index: 30; margin-inline: auto; width: min(100% - 20px, 820px); justify-content: space-between; gap: 2px; padding: 8px; border: 1px solid rgb(255 255 255 / .22); border-radius: 999px; background: rgb(7 49 79 / .66); -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%); box-shadow: 0 14px 34px -14px rgb(7 49 79 / .55), inset 0 1px 0 rgb(255 255 255 / .18); color: #fff; font-size: .85rem; text-transform: none; letter-spacing: 0; }
+.nav.aparece { transition: opacity .7s ease, translate .7s ease, transform .3s var(--salida); }
+.nav.oculta:not(:focus-within) { transform: translateY(calc(-100% - 24px)); }
+.nav a { justify-content: center; min-height: 48px; padding: 0 22px; border: 1px solid transparent; border-radius: 999px; transition: background-color 200ms ease, transform 140ms var(--salida); }
+.nav a[aria-current="page"] { text-decoration: none; background: rgb(255 255 255 / .16); border-color: rgb(255 255 255 / .16); }
+.nav .logo { padding: 0 16px; }
+.nav .logo img { width: 66px; filter: brightness(0) invert(1); }
+@media (hover: hover) and (pointer: fine) { .nav a:hover { opacity: 1; background: rgb(255 255 255 / .12); } }
+.hero { padding-top: 80px; }
+.cabecera { height: 88px; z-index: 30; }
+body:has(.nav:not(.oculta)) .submenu.fijo { top: 78px; }
+.submenu.fijo { transition: top .3s var(--salida); }
+@media (max-width: 639px) { .nav { top: 8px; padding: 5px; font-size: .74rem; } .nav a { min-height: 44px; padding: 0 9px; } .nav .logo { padding: 0 8px; } .nav .logo img { width: 42px; } }
+@media (max-width: 359px) { .nav { font-size: .66rem; } .nav a { padding: 0 6px; } .nav .logo img { width: 34px; } }
+@media (prefers-reduced-transparency: reduce) { .nav { background: #07314F; -webkit-backdrop-filter: none; backdrop-filter: none; } }
