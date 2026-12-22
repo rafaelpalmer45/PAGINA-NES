@@ -99,7 +99,7 @@
   const filas = $$('.fila'), franja = $('.franja');
   [clips.slice(0, 11), clips.slice(11)].forEach((grupo, i) => {
     if (filas[i]) filas[i].innerHTML = [...grupo, ...grupo, ...grupo]
-      .map((n) => `<video src="assets/video/${n}.mp4" poster="assets/video/${n}.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>`).join('');
+      .map((n) => `<video src="assets/video/${n}.mp4?v=2" poster="assets/video/${n}.jpg?v=2" data-n="${+n - 1}" muted loop playsinline preload="none" aria-hidden="true"></video>`).join('');
   });
   // solo se reproducen los que se ven
   const cine = new IntersectionObserver((entradas) => entradas.forEach((e) => {
@@ -107,6 +107,58 @@
     else e.target.pause();
   }), { rootMargin: '100px' });
   $$('.franja video').forEach((v) => cine.observe(v));
+
+  /* ---------- miniatura del video completo al pasar el mouse ---------- */
+  // [video completo, segundo donde empieza cada clip]
+  const ORIGEN = [[5, 15.5], [4, 3.6], [1, 22.2], [4, 0.6], [5, 3], [3, 0.1], [1, 29.2], [3, 4.1], [1, 12], [4, 6.2], [1, 3.3], [4, 11.7], [1, 24.3], [3, 7.8], [5, 10.8], [5, 16.3], [1, 31.2], [1, 34.2], [1, 28], [5, 4.3], [1, 14.2]];
+  if (franja) {
+    const previa = document.createElement('video');
+    previa.className = 'previa';
+    previa.muted = previa.loop = previa.playsInline = true;
+    previa.setAttribute('aria-hidden', 'true');
+    document.body.append(previa);
+    // se baja entero para poder saltar al segundo exacto aunque el servidor no lo permita
+    const bajados = {};
+    const bajar = (v) => bajados[v] ??= fetch(`assets/video/completo-${v}.mp4`)
+      .then((r) => r.blob()).then((b) => URL.createObjectURL(b));
+    let actual = null, espera = 0;
+    const cerrar = () => {
+      clearTimeout(espera);
+      actual = null;
+      previa.classList.remove('activa');
+      previa.pause();
+    };
+    const abrir = async (clip, x, y) => {
+      const [v, seg] = ORIGEN[clip.dataset.n];
+      const url = await bajar(v);
+      if (actual !== clip) return;
+      const ir = () => { previa.currentTime = seg; previa.play().catch(() => {}); };
+      if (previa.src === url) ir();
+      else { previa.src = url; previa.addEventListener('loadedmetadata', ir, { once: true }); }
+      previa.classList.add('activa');
+      const w = previa.offsetWidth, h = previa.offsetHeight;
+      const izq = x + 24 + w < innerWidth ? x + 24 : x - 24 - w;
+      previa.style.left = `${Math.max(8, Math.min(izq, innerWidth - w - 8))}px`;
+      previa.style.top = `${Math.max(8, Math.min(y - h / 2, innerHeight - h - 8))}px`;
+    };
+    const pedirPrevia = (clip, e, demora) => {
+      clearTimeout(espera);
+      actual = clip;
+      espera = setTimeout(abrir, demora, clip, e.clientX, e.clientY);
+    };
+    franja.addEventListener('pointerover', (e) => {
+      if (e.pointerType === 'mouse' && e.target.matches('video')) pedirPrevia(e.target, e, 180);
+    });
+    franja.addEventListener('pointerout', (e) => { if (e.pointerType === 'mouse') cerrar(); });
+    // en pantallas táctiles: un toque abre y otro cierra
+    document.addEventListener('click', (e) => {
+      if (e.pointerType === 'mouse') return;
+      const clip = e.target.closest('.franja video');
+      if (clip && clip !== actual) pedirPrevia(clip, e, 0);
+      else cerrar();
+    });
+    addEventListener('scroll', cerrar, { passive: true });
+  }
 
   /* ---------- texto letra a letra ---------- */
   const parrafo = $('[data-letras]'), texto = parrafo?.textContent.trim();
