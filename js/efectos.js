@@ -1,37 +1,27 @@
-// Los seis efectos con nombre: carrusel guiado por scroll, split text, odómetro,
+// Los efectos con nombre: carrusel guiado por scroll, split text,
 // botón magnético, imagen al pasar el cursor y "fly to cart".
 (() => {
-  const { $, $$, soles, porId, calma } = window.NES;
+  const { $, $$, porId, calma } = window.NES;
   const fino = matchMedia('(hover: hover) and (pointer: fine)');
   const limitar = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 
-  /* 3. odómetro: cada dígito es una columna 0-9 que se desliza */
-  const odometro = (el, texto) => {
-    const forma = texto.replace(/\d/g, '0');
-    if (el.dataset.forma !== forma) {
-      el.dataset.forma = forma;
-      el.innerHTML = [...texto].map((c) => /\d/.test(c)
-        ? `<span class="col" aria-hidden="true"><span>${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<i>${n}</i>`).join('')}</span></span>`
-        : `<span aria-hidden="true">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
-      el.offsetWidth; // fija el punto de partida antes de animar
-    }
-    el.setAttribute('aria-label', texto);
-    const digitos = texto.match(/\d/g) || [];
-    $$('.col > span', el).forEach((col, i) => { col.style.transform = `translateY(${-digitos[i]}em)`; });
-  };
-
   /* 1. carrusel guiado por scroll */
   const VITRINA = [
-    ['u24', 'Pantalla All in One'], ['e804', 'Impresora 80 mm'], ['cash5b', 'Gaveta CASH 5B'],
-    ['2d-ala', 'Lector 2D'], ['hq201', 'Impresora portátil'], ['combo80', 'Combo 80 mm'],
+    ['u24', 'Pantalla All in One', 'Computadora táctil de 23.8" Full HD para llevar caja, inventario y reportes en un solo equipo. Core i5, 8 GB de RAM, SSD de 256 GB y WiFi.'],
+    ['e804', 'Impresora 80 mm', 'Ticketera térmica con corte automático para cajas con mucho movimiento. Imprime a 220 mm/s y abre la gaveta por su puerto RJ11.'],
+    ['cash5b', 'Gaveta CASH 5B', 'Gaveta de dinero con 5 espacios para billetes y 8 para monedas. Se abre sola al imprimir y también con llave.'],
+    ['2d-ala', 'Lector 2D', 'Lee códigos de barras y QR a una distancia de 5 a 30 cm. Se conecta por USB y funciona de inmediato en Windows y Android.'],
+    ['hq201', 'Impresora portátil', 'Impresora de 58 mm para tickets y stickers. Se conecta por Bluetooth o USB, ideal para vender desde el celular.'],
+    ['combo80', 'Combo 80 mm', 'Impresora de 80 mm con corte automático, lector de códigos y gaveta, juntos para abrir caja el mismo día.'],
   ];
   const vitrina = $('.vitrina'), disco = $('[data-disco]'), nombre = $('[data-v-nombre]'),
-    linea = $('[data-v-linea]'), precio = $('[data-v-precio]'), comprar = $('[data-v-comprar]'), ficha = $('[data-v-ficha]'), puntos = $('[data-v-puntos]');
+    linea = $('[data-v-linea]'), comprar = $('[data-v-comprar]'), ficha = $('[data-v-ficha]'), puntos = $('[data-v-puntos]');
   const platos = (disco ? VITRINA : []).map(([id]) => {
-    const p = porId(id), b = document.createElement('button');
+    const p = porId(id), b = document.createElement('a');
     b.className = 'plato-v';
-    b.dataset.ficha = id;
-    b.setAttribute('aria-label', `Ver ${p.nombre}`);
+    b.href = `equipos.html#${p.cat === 'insumos' ? 'impresoras' : p.cat}`;
+    b.draggable = false;
+    b.setAttribute('aria-label', `Ver ${p.cat === 'impresoras' ? 'impresoras térmicas' : p.cat}`);
     b.innerHTML = `<img src="${p.imgs[0]}" alt="" draggable="false">`;
     disco.append(b);
     return b;
@@ -40,10 +30,9 @@
   let actual = -1;
   const mostrar = (i) => {
     actual = i;
-    const [id, corto] = VITRINA[i], p = porId(id);
+    const [id, corto, descripcion] = VITRINA[i];
     nombre.textContent = corto;
-    linea.textContent = p.resumen;
-    odometro(precio, soles(p.variantes[0].precio));
+    linea.textContent = descripcion;
     comprar.dataset.agregar = id;
     ficha.dataset.ficha = id;
     platos.forEach((b, k) => { b.tabIndex = k === i ? 0 : -1; });
@@ -59,14 +48,14 @@
     const base = Math.floor(avance), t = limitar((avance - base - 0.2) / 0.6);
     const pos = calma.matches ? Math.round(avance) : base + t * t * (3 - 2 * t);
     const movil = innerWidth < 800, W = disco.clientWidth, H = disco.clientHeight;
-    const radio = movil ? W * 0.78 : Math.min(W * 0.4, H * 0.62);
+    const radio = movil ? W * 0.86 : Math.min(W * 0.46, H * 0.85);
     const cx = movil ? W / 2 : W * 0.66 + radio, cy = movil ? H * 0.72 + radio : H / 2;
     const centro = movil ? -Math.PI / 2 : Math.PI;
     disco.style.setProperty('--cx', `${cx}px`);
     disco.style.setProperty('--cy', `${cy}px`);
     disco.style.setProperty('--r', `${radio}px`);
     platos.forEach((b, i) => {
-      const d = i - pos, a = centro + d * (movil ? 0.62 : 0.72);
+      const d = i - pos, a = centro + d * (movil ? 0.64 : 0.66);
       const escala = 1 - Math.min(0.52, Math.abs(d) * 0.52);
       b.style.transform = `translate(${cx + Math.cos(a) * radio}px, ${cy + Math.sin(a) * radio}px) translate(-50%, -50%) scale(${escala})`;
       b.style.opacity = limitar(1.25 - Math.abs(d) * 0.75);
