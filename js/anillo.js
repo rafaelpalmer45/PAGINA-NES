@@ -5,17 +5,6 @@
   const limitar = (x, a, b) => Math.min(b, Math.max(a, x));
   const GRABADO = 'NES · EQUIPOS DE PUNTO DE VENTA · IMPRIME · COBRA · FACTURA · ';
   const ESCALA = '58 mm · 80 mm · 100 mm · 203 dpi · USB · Bluetooth · RJ11 · 1D · 2D · QR · ';
-  // complementos que acompañan a cada categoría: son productos reales del catálogo
-  const COMPLEMENTOS = {
-    impresoras: ['rollo58', '2d-ala', 'cash5b', '2d-ina'],
-    pantallas: ['e804', '2d-ala', 'cash5b', 'rollo58'],
-    lectores: ['e804', 'cash4b', 'rollo58', 'u24'],
-    gavetas: ['e804', 'rollo58', '2d-ina', 'u24'],
-    combos: ['rollo58', '2d-ala', 'anillo', 'u24'],
-  };
-  // [x, y, giro, tamaño] en fracciones del ancho del equipo
-  const SITIOS = [[-.64, -.14, -22, .2], [.66, .2, 0, .2], [-.52, .44, 24, .2], [.6, -.4, 0, .22]];
-
   // cajón de detalle, uno para toda la página
   let cajon, luz;
   const crearCajon = () => {
@@ -95,7 +84,7 @@
   };
 
   window.NES.montarAnillo = (raiz, categoria, lista, clave) => {
-    const { $, soles, porId, calma } = window.NES;
+    const { $, soles, calma } = window.NES;
     const fin = new AbortController(), señal = { signal: fin.signal };
     const fino = matchMedia('(hover: hover) and (pointer: fine)');
     const N = lista.length, dos = (n) => String(n).padStart(2, '0');
@@ -131,18 +120,8 @@
       b.className = 'equipo-a';
       b.setAttribute('aria-label', `${p.nombre}, ${soles(p.variantes[0].precio)}`);
       b.innerHTML = `<img class="principal" src="${p.imgs[0]}" alt="" draggable="false">`;
-      const extras = (COMPLEMENTOS[clave] || []).filter((id) => id !== p.id).map((id, k) => {
-        const el = document.createElement('img');
-        el.src = porId(id).imgs[0];
-        el.alt = '';
-        el.className = 'extra-a';
-        el.draggable = false;
-        b.prepend(el);
-        const [x, y, giro, t] = SITIOS[k];
-        return { el, x, y, giro, t, s: 0, v: 0, azar: Math.random() * 2 - 1 };
-      });
       capa.append(b);
-      return { p, i, el: b, foto: $('.principal', b), extras };
+      return { p, i, el: b, foto: $('.principal', b) };
     });
     puntos.innerHTML = lista.map((p, i) => `<button type="button" data-punto="${i}" aria-label="${p.nombre}"></button>`).join('');
 
@@ -246,19 +225,7 @@
       for (const it of items) {
         const d = it.i - posS, lejos = Math.abs(d) > 1.9;
         it.el.style.visibility = lejos ? 'hidden' : '';
-        const objetivo = Math.max(0, 1 - Math.abs(d) * 1.15);
         const a = -Math.PI / 2 + d * DELTA;
-        it.extras.forEach((e, k) => {
-          if (calma.matches) { e.s = objetivo; e.v = 0; } else {
-            e.v += ((90 - 12 * k) * (objetivo - e.s) - 13 * e.v) * dt;
-            e.s += e.v * dt;
-          }
-          if (Math.abs(objetivo - e.s) > .002 || Math.abs(e.v) > .01) vivo = true;
-          if (lejos) return;
-          const abre = 1 + (1 - e.s) * .9;
-          e.el.style.opacity = limitar(e.s * 1.4, 0, 1);
-          e.el.style.transform = `translate(-50%, -50%) translate(${e.x * IW * abre}px, ${e.y * IW * abre}px) rotate(${e.giro + (1 - e.s) * 80 * e.azar}deg)`;
-        });
         if (lejos) continue;
         const sube = it.i === activo && encima ? 1.035 : 1;
         it.el.style.transform = `translate(${CX + Math.cos(a) * RI - IW / 2}px, ${CY + Math.sin(a) * RI - IW * .336}px) rotate(${a + Math.PI / 2}rad) scale(${sube})`;

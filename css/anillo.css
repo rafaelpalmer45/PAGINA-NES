@@ -5,12 +5,11 @@
 .escena-a { position: sticky; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
 .escena-a.agarrando { cursor: grabbing; }
 .disco-a, .aro-a { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.sombra-a { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(58% 78% at 8% 38%, #fff 0 62%, rgb(255 255 255 / .9) 74%, rgb(255 255 255 / 0) 100%); }
+.sombra-a { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(46% 60% at 8% 36%, rgb(255 255 255 / .85) 0 45%, rgb(255 255 255 / 0) 100%); }
 .equipos-a { position: absolute; inset: 0; pointer-events: none; }
 .equipo-a { position: absolute; left: 0; top: 0; width: var(--iw); height: calc(var(--iw) * .672); padding: 0; pointer-events: auto; cursor: pointer; outline-offset: -6px; }
 .equipo-a:not(.actual) { cursor: e-resize; }
 .equipo-a .principal { position: relative; width: 100%; height: 100%; object-fit: contain; z-index: 1; }
-.extra-a { position: absolute; left: 50%; top: 50%; width: calc(var(--iw) * .2); height: calc(var(--iw) * .2); object-fit: contain; max-width: none; pointer-events: none; filter: drop-shadow(0 12px 14px rgb(0 0 0 / .55)); }
 .marca-a { position: absolute; left: 0; top: 0; pointer-events: none; }
 .marca-a i { position: absolute; left: -9px; top: 4px; border: 9px solid transparent; border-top: 14px solid #0086C3; border-bottom: 0; }
 .marca-a b { position: absolute; left: 0; bottom: 2px; translate: -50% 0; white-space: nowrap; font-weight: 600; color: #05527A; font-variant-numeric: tabular-nums; }
