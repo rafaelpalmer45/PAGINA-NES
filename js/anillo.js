@@ -399,7 +399,7 @@
       const movil = W < 860;
       R = movil ? W * 1.5 : W * 1.45;
       CX = movil ? W * .5 : W * .6;
-      CY = (movil ? H * .43 : H * .29) + R;
+      CY = (movil ? H * .43 : H * .37) + R;
       RI = R - (movil ? H * .22 : H * .27);
       IW = movil ? W * .74 : Math.min(W * .31, H * .72);
       DELTA = (movil ? W * .92 : W * .47) / RI;
