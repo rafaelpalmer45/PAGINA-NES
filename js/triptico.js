@@ -1,78 +1,7 @@
-// Tres tarjetas del sistema: dibujos en canvas y entrada desde el centro hacia afuera.
+// Tarjetas de planes: entrada desde el centro hacia afuera.
 (() => {
   const raiz = document.querySelector('.trip');
   if (!raiz) return;
-
-  /* ---------- canvas ---------- */
-  const preparar = (lienzo) => {
-    const w = lienzo.clientWidth, h = lienzo.clientHeight, dpr = window.devicePixelRatio || 1;
-    lienzo.width = Math.round(w * dpr);
-    lienzo.height = Math.round(h * dpr);
-    const c = lienzo.getContext('2d');
-    c.setTransform(dpr, 0, 0, dpr, 0, 0);
-    return { c, w, h };
-  };
-
-  const DESTELLOS = Object.freeze([{ x: 0.01, y: 0.01, size: 0.5 }, { x: 0.28, y: 0.26, size: 0.72 }]);
-  const ESTRELLA = Object.freeze([[0.5, 0.06], [0.59, 0.41], [0.94, 0.5], [0.59, 0.59], [0.5, 0.94], [0.41, 0.59], [0.06, 0.5], [0.41, 0.41]]);
-  const redondeado = (c, puntos, r) => {
-    const n = puntos.length;
-    const hacia = (a, b) => [a[0] + ((b[0] - a[0]) * r) / 2, a[1] + ((b[1] - a[1]) * r) / 2];
-    c.beginPath();
-    c.moveTo(...hacia(puntos[0], puntos[1]));
-    for (let i = 1; i <= n; i++) {
-      const p = puntos[i % n];
-      c.lineTo(...hacia(p, puntos[(i - 1) % n]));
-      c.quadraticCurveTo(p[0], p[1], ...hacia(p, puntos[(i + 1) % n]));
-    }
-    c.closePath();
-  };
-  const destellos = (lienzo) => {
-    const { c, w, h } = preparar(lienzo);
-    for (const d of DESTELLOS) {
-      const s = Math.min(w, h) * d.size;
-      redondeado(c, ESTRELLA.map(([x, y]) => [d.x * w + x * s, d.y * h + y * s]), 0.34);
-      Object.assign(c, { fillStyle: 'rgba(207,234,251,.55)', strokeStyle: '#fff', lineWidth: Math.max(1.1, s * 0.15), lineCap: 'round', lineJoin: 'round', shadowColor: 'rgba(255,255,255,.78)', shadowBlur: s * 0.06 });
-      c.fill();
-      c.stroke();
-      c.shadowBlur = 0;
-    }
-  };
-
-  const BANDAS = [
-    { o: [0.08, 0.26], d: [0.29, 0.32], color: 'rgba(150,210,245,.60)' },
-    { o: [0.23, 0.42], d: [0.3, 0.335], color: 'rgba(80,180,232,.70)' },
-    { o: [0.5, 0.75], d: [0.32, 0.355], color: 'rgba(52,166,226,.82)' },
-    { o: [0.69, 0.98], d: [0.33, 0.365], color: 'rgba(138,204,242,.54)' },
-    { o: [0.39, 0.51], d: [0.31, 0.345], color: 'rgba(1,137,199,.96)' },
-  ];
-  const HILOS = [[0.05, 0.3, 0.68], [0.2, 0.315, 0.6], [0.62, 0.342, 0.84], [0.82, 0.352, 0.74], [0.97, 0.36, 0.64]];
-  const SALIDA = 0.38, LLEGADA = 0.74;
-  const flujo = (lienzo) => {
-    const { c, w, h } = preparar(lienzo);
-    for (const b of BANDAS) {
-      c.beginPath();
-      c.moveTo(0, h * b.o[0]);
-      c.bezierCurveTo(w * SALIDA, h * b.o[0], w * LLEGADA, h * b.d[0], w, h * b.d[0]);
-      c.lineTo(w, h * b.d[1]);
-      c.bezierCurveTo(w * LLEGADA, h * b.d[1], w * SALIDA, h * b.o[1], 0, h * b.o[1]);
-      c.closePath();
-      c.fillStyle = b.color;
-      c.fill();
-    }
-    for (const [o, d, alfa] of HILOS) {
-      c.beginPath();
-      c.moveTo(0, h * o);
-      c.bezierCurveTo(w * SALIDA, h * o, w * LLEGADA, h * d, w, h * d);
-      c.lineWidth = Math.max(0.72, w * 0.00135);
-      c.strokeStyle = `rgba(255,255,255,${alfa})`;
-      c.stroke();
-    }
-  };
-
-  const dibujo = new Map([[raiz.querySelector('[data-sparkle-icon]'), destellos], [raiz.querySelector('[data-flow-chart]'), flujo]]);
-  const medidas = new ResizeObserver((es) => es.forEach((e) => dibujo.get(e.target)(e.target)));
-  dibujo.forEach((_, lienzo) => medidas.observe(lienzo));
 
   /* ---------- entrada ---------- */
   const mostrar = () => {

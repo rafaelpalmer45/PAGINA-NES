@@ -27,56 +27,93 @@
   <!-- 5. SISTEMA -->
   <section class="sistema" id="sistema">
     <h1 class="degradado titulo" data-partir>Sistema</h1>
-    <div class="trip" aria-label="Lo que hace el sistema">
-      <div class="escena">
-        <section class="cards" aria-label="Funciones principales">
-          <article class="card">
-            <div class="panel" role="img" aria-label="Gráfico ilustrativo de ventas por hora">
-              <div class="timeline"><span>06 AM</span><i></i><span>12 PM</span><i></i><span>06 PM</span></div>
-              <div class="bars" aria-hidden="true"><i class="bar" style="--h:20%"></i><i class="bar" style="--h:33%"></i><i class="bar" style="--h:48%"></i><i class="bar" style="--h:56%"></i><i class="bar" style="--h:51%"></i><i class="bar" style="--h:47%"></i><i class="bar" style="--h:39%"></i><i class="bar" style="--h:31%"></i><i class="bar" style="--h:53%"></i><i class="bar" style="--h:55%"></i><i class="bar" style="--h:60%"></i><i class="bar" style="--h:56%"></i><i class="bar active" style="--h:100%"></i><i class="bar" style="--h:92%"></i><i class="bar" style="--h:76%"></i><i class="bar" style="--h:67%"></i><i class="bar" style="--h:62%"></i><i class="bar" style="--h:65%"></i><i class="bar" style="--h:59%"></i><i class="bar" style="--h:70%"></i><i class="bar" style="--h:74%"></i><i class="bar" style="--h:87%"></i><i class="bar" style="--h:83%"></i><i class="bar" style="--h:77%"></i></div>
-              <div class="value-chip">Hoy</div>
-              <div class="axis"><span>APERTURA</span><span>ACTIVO</span><span>PICO</span><span>CIERRE</span></div>
-            </div>
-            <div class="card-copy">
-              <h2>Ventas a la vista</h2>
-              <p>Reportes de ventas y caja<br>en un solo lugar.</p>
-              <span class="corner-icon"><i class="spark"></i></span>
-            </div>
-          </article>
-          <article class="card">
-            <div class="panel">
-              <div class="assistant-head"><span class="badge"><i class="spark"></i></span><span>NES Sistema</span></div>
-              <p class="question">¿Cómo quieres cobrar hoy?</p>
-              <div class="prompt">Escanea el producto, cobra al cliente<br>y emite su boleta o factura<br>electrónica en el mismo paso.</div>
-              <div class="automate"><span class="automate-label">Cobrar</span><canvas class="magic" data-sparkle-icon aria-hidden="true"></canvas></div>
-              <i class="cursor" aria-hidden="true"></i>
-            </div>
-            <div class="card-copy">
-              <h2>Facturación electrónica</h2>
-              <p>Boletas, facturas y<br>notas de venta.</p>
-              <span class="corner-icon"><i class="flow-icon"></i></span>
-            </div>
-          </article>
-          <article class="card">
-            <div class="panel">
-              <div class="metric">
-                <div class="metric-label">Stock</div>
-                <div class="metric-row"><strong>En vivo</strong><span>Kardex valorizado</span></div>
-              </div>
-              <canvas class="decision-flow" data-flow-chart role="img" aria-label="Movimientos de almacén que se juntan en un solo control"></canvas>
-              <div class="tag action">Alerta: stock mínimo</div>
-              <div class="tag confidence">Próximos a vencer</div>
-              <div class="tag path">Compras por proveedor</div>
-            </div>
-            <div class="card-copy">
-              <h2>Inventario al día</h2>
-              <p>Ingresos, salidas y<br>alertas de almacén.</p>
-              <span class="corner-icon"><i class="speed"></i></span>
-            </div>
-          </article>
-        </section>
+
+    <div class="planes" id="planes">
+      <div class="tabs" role="group" aria-label="Tipo de sistema">
+        <button data-tab="web" aria-pressed="true">Web · mensual</button>
+        <button data-tab="local" aria-pressed="false">Local · prepago</button>
       </div>
-    </div>
+      <div class="trip" aria-label="Planes">
+        <div data-panel="web">
+          <div class="cards">
+          <article class="card">
+            <div class="panel">
+              <div class="plan-cab"><h2>Emprende</h2><span class="corner-icon"><i class="spark"></i></span></div>
+              <p class="cuota"><b>S/ 29</b><span>al mes</span></p>
+              <p class="anual">S/ 290 al año</p>
+              <div class="barras" aria-hidden="true"><i class="on" style="--h:30%"></i><i class="on" style="--h:33%"></i><i class="on" style="--h:36%"></i><i class="on" style="--h:39%"></i><i class="on" style="--h:42%"></i><i class="on" style="--h:45%"></i><i class="on" style="--h:48%"></i><i class="" style="--h:51%"></i><i class="" style="--h:54%"></i><i class="" style="--h:57%"></i><i class="" style="--h:60%"></i><i class="" style="--h:63%"></i><i class="" style="--h:67%"></i><i class="" style="--h:70%"></i><i class="" style="--h:73%"></i><i class="" style="--h:76%"></i><i class="" style="--h:79%"></i><i class="" style="--h:82%"></i><i class="" style="--h:85%"></i><i class="" style="--h:88%"></i><i class="" style="--h:91%"></i><i class="" style="--h:94%"></i><i class="" style="--h:97%"></i><i class="" style="--h:100%"></i></div>
+              <p class="cupo"><strong>300</strong> comprobantes al mes</p>
+            </div>
+            <div class="card-copy">
+              <p class="incluye">Incluye</p>
+              <ul><li><b>3 usuarios</b></li><li><b>Almacén</b><span>Kardex, devoluciones y stock en tiempo real</span></li><li><b>Capacitación</b><span>Videos tutoriales</span></li></ul>
+              <button class="fantasma" data-asesor="Sistema web, plan Emprende">Quiero este plan</button>
+            </div>
+          </article>
+          <article class="card elegido">
+            <div class="panel">
+              <em class="chip">Más elegido</em>
+              <div class="plan-cab"><h2>Negocio</h2><span class="corner-icon"><i class="spark"></i></span></div>
+              <p class="cuota"><b>S/ 59</b><span>al mes</span></p>
+              <p class="anual">S/ 390 al año</p>
+              <div class="barras" aria-hidden="true"><i class="on" style="--h:30%"></i><i class="on" style="--h:33%"></i><i class="on" style="--h:36%"></i><i class="on" style="--h:39%"></i><i class="on" style="--h:42%"></i><i class="on" style="--h:45%"></i><i class="on" style="--h:48%"></i><i class="on" style="--h:51%"></i><i class="on" style="--h:54%"></i><i class="on" style="--h:57%"></i><i class="on" style="--h:60%"></i><i class="on" style="--h:63%"></i><i class="on" style="--h:67%"></i><i class="on" style="--h:70%"></i><i class="on" style="--h:73%"></i><i class="" style="--h:76%"></i><i class="" style="--h:79%"></i><i class="" style="--h:82%"></i><i class="" style="--h:85%"></i><i class="" style="--h:88%"></i><i class="" style="--h:91%"></i><i class="" style="--h:94%"></i><i class="" style="--h:97%"></i><i class="" style="--h:100%"></i></div>
+              <p class="cupo"><strong>1000</strong> comprobantes al mes</p>
+            </div>
+            <div class="card-copy">
+              <p class="incluye">Incluye</p>
+              <ul><li><b>10 usuarios</b></li><li><b>Almacén</b><span>Lo de Emprende y funciones adicionales</span></li><li><b>Capacitación</b><span>Chat y Meet grupal</span></li></ul>
+              <button class="contacto" data-asesor="Sistema web, plan Negocio">Quiero este plan</button>
+            </div>
+          </article>
+          <article class="card">
+            <div class="panel">
+              <div class="plan-cab"><h2>Empresa</h2><span class="corner-icon"><i class="spark"></i></span></div>
+              <p class="cuota"><b>S/ 69</b><span>al mes</span></p>
+              <p class="anual">S/ 490 al año</p>
+              <div class="barras" aria-hidden="true"><i class="on" style="--h:30%"></i><i class="on" style="--h:33%"></i><i class="on" style="--h:36%"></i><i class="on" style="--h:39%"></i><i class="on" style="--h:42%"></i><i class="on" style="--h:45%"></i><i class="on" style="--h:48%"></i><i class="on" style="--h:51%"></i><i class="on" style="--h:54%"></i><i class="on" style="--h:57%"></i><i class="on" style="--h:60%"></i><i class="on" style="--h:63%"></i><i class="on" style="--h:67%"></i><i class="on" style="--h:70%"></i><i class="on" style="--h:73%"></i><i class="on" style="--h:76%"></i><i class="on" style="--h:79%"></i><i class="on" style="--h:82%"></i><i class="on" style="--h:85%"></i><i class="on" style="--h:88%"></i><i class="on" style="--h:91%"></i><i class="on" style="--h:94%"></i><i class="on" style="--h:97%"></i><i class="on" style="--h:100%"></i></div>
+              <p class="cupo"><strong>Ilimitados</strong> comprobantes</p>
+            </div>
+            <div class="card-copy">
+              <p class="incluye">Incluye</p>
+              <ul><li><b>Usuarios ilimitados</b></li><li><b>Almacén</b><span>Lo de Negocio y funciones exclusivas</span></li><li><b>Capacitación</b><span>Personalizada</span></li><li><b>Multisucursal</b><span>1 negocio, 2 sedes</span></li></ul>
+              <button class="fantasma" data-asesor="Sistema web, plan Empresa">Quiero este plan</button>
+            </div>
+          </article>
+          </div>
+        </div>
+        <div data-panel="local" hidden>
+          <div class="cards dos">
+          <article class="card">
+            <div class="panel">
+              <div class="plan-cab"><h2>Prepago 3000</h2><span class="corner-icon"><i class="spark"></i></span></div>
+              <p class="cuota"><b>S/ 29</b><span>prepago</span></p>
+              <p class="anual">Sistema local</p>
+              <div class="barras" aria-hidden="true"><i class="on" style="--h:30%"></i><i class="on" style="--h:33%"></i><i class="on" style="--h:36%"></i><i class="on" style="--h:39%"></i><i class="on" style="--h:42%"></i><i class="on" style="--h:45%"></i><i class="on" style="--h:48%"></i><i class="on" style="--h:51%"></i><i class="on" style="--h:54%"></i><i class="on" style="--h:57%"></i><i class="on" style="--h:60%"></i><i class="on" style="--h:63%"></i><i class="on" style="--h:67%"></i><i class="on" style="--h:70%"></i><i class="" style="--h:73%"></i><i class="" style="--h:76%"></i><i class="" style="--h:79%"></i><i class="" style="--h:82%"></i><i class="" style="--h:85%"></i><i class="" style="--h:88%"></i><i class="" style="--h:91%"></i><i class="" style="--h:94%"></i><i class="" style="--h:97%"></i><i class="" style="--h:100%"></i></div>
+              <p class="cupo"><strong>3000</strong> comprobantes</p>
+            </div>
+            <div class="card-copy">
+              <p class="incluye">Incluye</p>
+              <ul><li><b>Boletas y facturas</b><span>Los 3000 se reparten entre ambas</span></li></ul>
+              <button class="fantasma" data-asesor="Sistema local, 3000 comprobantes">Quiero este plan</button>
+            </div>
+          </article>
+          <article class="card">
+            <div class="panel">
+              <div class="plan-cab"><h2>Prepago 5000</h2><span class="corner-icon"><i class="spark"></i></span></div>
+              <p class="cuota"><b>S/ 59</b><span>prepago</span></p>
+              <p class="anual">Sistema local</p>
+              <div class="barras" aria-hidden="true"><i class="on" style="--h:30%"></i><i class="on" style="--h:33%"></i><i class="on" style="--h:36%"></i><i class="on" style="--h:39%"></i><i class="on" style="--h:42%"></i><i class="on" style="--h:45%"></i><i class="on" style="--h:48%"></i><i class="on" style="--h:51%"></i><i class="on" style="--h:54%"></i><i class="on" style="--h:57%"></i><i class="on" style="--h:60%"></i><i class="on" style="--h:63%"></i><i class="on" style="--h:67%"></i><i class="on" style="--h:70%"></i><i class="on" style="--h:73%"></i><i class="on" style="--h:76%"></i><i class="on" style="--h:79%"></i><i class="on" style="--h:82%"></i><i class="on" style="--h:85%"></i><i class="on" style="--h:88%"></i><i class="on" style="--h:91%"></i><i class="on" style="--h:94%"></i><i class="on" style="--h:97%"></i><i class="on" style="--h:100%"></i></div>
+              <p class="cupo"><strong>5000</strong> comprobantes</p>
+            </div>
+            <div class="card-copy">
+              <p class="incluye">Incluye</p>
+              <ul><li><b>Boletas y facturas</b><span>Los 5000 se reparten entre ambas</span></li></ul>
+              <button class="fantasma" data-asesor="Sistema local, 5000 comprobantes">Quiero este plan</button>
+            </div>
+          </article>
+          </div>
+        </div>
+      </div>
     <script>
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches && Element.prototype.animate) {
         const t = document.querySelector('.trip');
@@ -84,46 +121,10 @@
         window.__entranceFallback = setTimeout(() => t.classList.remove('entrance-pending', 'entrance-active'), 3000);
       }
     </script>
-    <div data-proyectos></div>
-    <p class="nota">Los gráficos son ilustrativos. Las capturas son del sistema web, en una cuenta de prueba.</p>
-
-    <div class="planes" id="planes">
-      <h3 class="degradado titulo" data-partir>Planes</h3>
-      <div class="tabs" role="group" aria-label="Tipo de sistema">
-        <button data-tab="web" aria-pressed="true">Web · mensual</button>
-        <button data-tab="local" aria-pressed="false">Local · prepago</button>
-      </div>
       <div data-panel="web">
-        <div class="rejilla">
-        <article class="plan aparece">
-          <h4>Emprende</h4>
-          <ul><li><b>300 comprobantes</b><span>al mes</span></li><li><b>3 usuarios</b></li><li><b>Almacén</b><span>Kardex, devoluciones y stock en tiempo real</span></li><li><b>Capacitación</b><span>Videos tutoriales</span></li></ul>
-          <p class="cuota"><b>S/ 29</b> al mes</p>
-          <p class="anual">S/ 290 al año</p>
-          <button class="fantasma" data-asesor="Sistema web, plan Emprende">Quiero este plan</button>
-        </article>
-        <article class="plan elegido aparece">
-          <em>Más elegido</em><h4>Negocio</h4>
-          <ul><li><b>1000 comprobantes</b><span>al mes</span></li><li><b>10 usuarios</b></li><li><b>Almacén</b><span>Lo de Emprende y funciones adicionales</span></li><li><b>Capacitación</b><span>Chat y Meet grupal</span></li></ul>
-          <p class="cuota"><b>S/ 59</b> al mes</p>
-          <p class="anual">S/ 390 al año</p>
-          <button class="contacto" data-asesor="Sistema web, plan Negocio">Quiero este plan</button>
-        </article>
-        <article class="plan aparece">
-          <h4>Empresa</h4>
-          <ul><li><b>Comprobantes ilimitados</b></li><li><b>Usuarios ilimitados</b></li><li><b>Almacén</b><span>Lo de Negocio y funciones exclusivas</span></li><li><b>Capacitación</b><span>Personalizada</span></li><li><b>Multisucursal</b><span>1 negocio, 2 sedes</span></li></ul>
-          <p class="cuota"><b>S/ 69</b> al mes</p>
-          <p class="anual">S/ 490 al año</p>
-          <button class="fantasma" data-asesor="Sistema web, plan Empresa">Quiero este plan</button>
-        </article>
-        </div>
         <div class="extras"><details class="extra"><summary>Funciones adicionales (plan Negocio)</summary><ul><li>Reportes y registro de ventas</li><li>Accesos separados para administrador, cajero y vendedor</li><li>Historial de comprobantes</li><li>Apertura y cierre de caja</li><li>Panel principal</li><li>Descuentos y promociones</li><li>Reportes de utilidad</li><li>Registro de series y lotes</li><li>Historial de precios</li><li>Crédito a cuenta</li><li>Integración con balanzas NES</li></ul></details><details class="extra"><summary>Funciones exclusivas (plan Empresa)</summary><ul><li>Todas las funciones adicionales</li><li>Alertas de stock mínimo</li><li>Alertas de vencimiento</li><li>Reporte de productos sin movimiento</li><li>Productos más vendidos</li><li>Multisucursal</li><li>Precios diferenciados por caja o paquete</li><li>Reportes automáticos</li><li>Facturación recurrente a clientes</li><li>Notificaciones inteligentes</li></ul></details></div>
       </div>
       <div data-panel="local" hidden>
-        <div class="rejilla dos">
-        <article class="plan prepago aparece"><h4>3000 comprobantes</h4><p>Entre boletas y facturas</p><p class="cuota"><b>S/ 29</b></p><button class="fantasma" data-asesor="Sistema local, 3000 comprobantes">Quiero este plan</button></article>
-        <article class="plan prepago aparece"><h4>5000 comprobantes</h4><p>Entre boletas y facturas</p><p class="cuota"><b>S/ 59</b></p><button class="fantasma" data-asesor="Sistema local, 5000 comprobantes">Quiero este plan</button></article>
-        </div>
         <div class="rejilla">
         <section class="columna aparece"><h4>Facturación<small>Electrónica</small></h4><ul><li><b>Facturación electrónica</b><span>Boletas, facturas y notas de venta</span></li><li><b>Ventas con y sin internet</b><span>Sincroniza al recuperar la conexión</span></li><li><b>Venta inteligente</b><span>Cobro dividido</span></li><li><b>Créditos y promociones</b><span>Descuentos y precios mayoristas</span></li><li><b>Gestión para restaurantes</b><span>Cuentas, comandas y precuenta</span></li><li><b>Ventas flexibles</b><span>Por unidad, peso y combos</span></li><li><b>Control tributario</b><span>Certificados y descarga de archivos</span></li><li><b>Gestión de clientes</b><span>Registro y consulta automática de DNI y RUC</span></li></ul></section>
         <section class="columna aparece"><h4>Inventario<small>Almacén y control</small></h4><ul><li><b>Stock en tiempo real</b><span>Registro de ingresos y salidas</span></li><li><b>Kardex valorizado</b><span>Historial de movimientos y valorizaciones</span></li><li><b>Notificaciones inteligentes</b><span>Stock mínimo y próximos a vencer</span></li><li><b>Catálogo de productos</b><span>Categorías, marcas, imágenes y filtros</span></li><li><b>Carga masiva desde Excel</b><span>Registro de productos y lotes</span></li><li><b>Gestión de proveedores</b><span>Reportes de compras por proveedor</span></li><li><b>Integración con equipos</b><span>Impresoras térmicas, gavetas, balanzas y más</span></li></ul></section>
@@ -131,6 +132,9 @@
         </div>
       </div>
     </div>
+
+    <div data-proyectos></div>
+    <p class="nota">Las barras son ilustrativas. Las capturas son del sistema web, en una cuenta de prueba.</p>
   </section>
 </main>
 <script src="js/datos.js"></script>
