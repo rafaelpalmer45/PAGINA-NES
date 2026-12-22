@@ -21,13 +21,6 @@ Para un acabado como el del personaje de la referencia. Pide siempre **PNG con f
 
 > 3D render of an original cute mascot: a chubby glossy gummy-candy thermal receipt printer character, deep cyan blue (#0189C7) translucent jelly material, big shiny eyes on a dark navy front screen, small happy smile, white receipt paper curling out of the top, tiny white round hands (one waving), orange (#FD8D00) rounded feet, front three-quarter view, soft studio lighting with cyan and orange rim light, ultra detailed, full body centered, transparent background
 
-### Adornos — reemplazan los de `assets/3d/` (uno por imagen, 1024 × 1024)
-
-- `rollo.webp`: `3D glossy candy-like thermal paper roll, white with cyan band, orange core, floating, studio rim light, transparent background`
-- `moneda.webp`: `3D glossy gummy gold coin with "S/" embossed, sugar sparkle, floating, studio rim light, transparent background`
-- `codigo.webp`: `3D glossy blue jelly cube with a white barcode label and a red laser line, floating, transparent background`
-- `cursor.webp`: `3D glossy orange candy mouse pointer arrow, floating, transparent background`
-
 ## 3. Cómo entregarlos
 
 Copia los archivos a una carpeta `entregas/` dentro del proyecto y avísame: los recorto, optimizo y coloco.
