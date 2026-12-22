@@ -31,6 +31,8 @@ El menú se repite en las cinco páginas: si cambia, cámbialo en todas.
 
 Imágenes pendientes: ver `PEDIDOS-IMAGENES.md`.
 
-## Equipos: escaparate
+## Equipos: rueda de categorías y escaparate
+
+Al entrar se ve una rueda de categorías que gira con el scroll; al elegir una se abre su escaparate. La comparación aparece debajo al marcar «Comparar».
 
 `js/equipos.js` (con `css/equipos.css`) muestra un equipo a la vez y filtra con el submenú. Los equipos y precios salen de `js/datos.js`.

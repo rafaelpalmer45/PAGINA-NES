@@ -57,14 +57,16 @@
     b.hidden = !comparar.length;
     b.innerHTML = `<span>${comparar.length} para comparar</span><button class="fantasma" data-ver-comparacion${comparar.length < 2 ? ' disabled style="opacity:.4"' : ''}>Comparar</button><button class="fantasma" data-limpiar>Limpiar</button>`;
   };
-  const verComparacion = () => {
-    const lista = comparar.map(porId);
+  const tablaComparacion = (lista) => {
     const claves = [...new Set(lista.flatMap((p) => Object.keys(p.specs)))];
-    $('#comparador').innerHTML = `${cerrar}<h2>Compara</h2><div class="tabla"><table>
+    return `<div class="tabla"><table>
       <thead><tr><td></td>${lista.map((p) => `<th scope="col"><img src="${p.imgs[0]}" alt="">${p.nombre}</th>`).join('')}</tr></thead>
       <tbody><tr><th scope="row">Precio</th>${lista.map((p) => `<td><b>${soles(p.variantes[0].precio)}</b></td>`).join('')}</tr>
       ${claves.map((k) => `<tr><th scope="row">${k}</th>${lista.map((p) => `<td>${p.specs[k] ?? '—'}</td>`).join('')}</tr>`).join('')}
       <tr><td></td>${lista.map((p) => `<td><button class="contacto" data-agregar="${p.id}">Agregar</button></td>`).join('')}</tr></tbody></table></div>`;
+  };
+  const verComparacion = () => {
+    $('#comparador').innerHTML = `${cerrar}<h2>Compara</h2>${tablaComparacion(comparar.map(porId))}`;
     $('#comparador').showModal();
   };
 
@@ -186,7 +188,7 @@
     }, { passive: true });
   }
 
-  Object.assign(window.NES, { $, $$, soles, abrirCategoria, porId, calma, tarjeta, pintarBandeja, agregar });
+  Object.assign(window.NES, { $, $$, soles, abrirCategoria, porId, calma, tarjeta, pintarBandeja, tablaComparacion, agregar });
   pintarCarrito();
   // si el carrito cambia en otra pestaña o se vuelve con "atrás", se repinta
   const releer = () => { carrito = leer('nes-carrito').filter((l) => porId(l.id)?.variantes.some((v) => v.vid === l.vid)); pintarCarrito(); };
