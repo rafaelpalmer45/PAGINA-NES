@@ -8,12 +8,10 @@
   background:
     radial-gradient(rgb(255 255 255 / .16) 1px, transparent 1.5px) 0 0 / 34px 34px,
     linear-gradient(180deg, #052F4E 0%, #0A5C8F 52%, #7FC4E8 100%); }
-.escaparate .palabra { position: absolute; left: 0; right: 0; top: 5%; text-align: center; font-weight: 500; line-height: 1; white-space: nowrap; letter-spacing: -.01em; color: #fff; pointer-events: none;
-  font-size: min(calc(150vw / var(--letras, 7)), 32svh); }
 .cuenta { position: absolute; right: 24px; top: 16px; font-size: .8rem; font-weight: 500; letter-spacing: .18em; opacity: .85; font-variant-numeric: tabular-nums; }
 
-.carril { position: absolute; inset: 9% 0 172px; touch-action: pan-y; cursor: grab; }
-.puesto { position: absolute; left: 50%; bottom: 0; width: min(46vw, 640px); height: 82%; padding: 0; translate: calc(-50% + var(--d, 0) * 42vw) 0; scale: .52; opacity: 0; pointer-events: none; transform-origin: center 70%;
+.carril { position: absolute; inset: 7% 0 172px; touch-action: pan-y; cursor: grab; }
+.puesto { position: absolute; left: 50%; bottom: 0; width: min(46vw, 640px); height: 96%; padding: 0; translate: calc(-50% + var(--d, 0) * 42vw) 0; scale: .52; opacity: 0; pointer-events: none; transform-origin: center 70%;
   transition: translate 750ms cubic-bezier(.77, 0, .18, 1), scale 750ms cubic-bezier(.77, 0, .18, 1), opacity 500ms ease, filter 750ms ease; }
 .puesto.salta { transition: none; }
 .puesto.lado { opacity: .75; filter: blur(5px); pointer-events: auto; z-index: 1; }
@@ -47,8 +45,7 @@
 @media (hover: hover) and (pointer: fine) { .flecha:hover { scale: 1.1; } .ver:hover { background: #EEF7FD; } }
 @media (max-width: 800px) {
   .producto.escaparate { height: calc(100svh - 128px); min-height: 660px; }
-  .escaparate .palabra { top: 9%; font-size: calc(155vw / var(--letras, 7)); }
-  .carril { inset: 17% 0 262px; }
+  .carril { inset: 9% 0 262px; }
   .puesto { width: 78vw; height: 100%; translate: calc(-50% + var(--d, 0) * 62vw) 0; }
   .flecha { top: calc(100% - 310px); width: 44px; height: 44px; }
   .flecha.antes { left: 14px; }

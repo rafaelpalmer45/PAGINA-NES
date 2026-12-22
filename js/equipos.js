@@ -8,8 +8,6 @@
     gavetas: ['Gavetas de dinero', ['gavetas']],
     combos: ['Combos', ['combos']],
   };
-  // la palabra gigante que queda detrás de cada equipo
-  const PALABRAS = { impresoras: 'IMPRIME', insumos: 'ROLLOS', pantallas: 'CONTROLA', lectores: 'ESCANEA', gavetas: 'GUARDA', combos: 'COMBOS' };
   // fotos que venían con fondo blanco
   const RECORTES = { rollo80: 'assets/img/recortes/rollo80.webp' };
   const menu = $('.submenu'), vista = $('#vista-cat');
@@ -36,12 +34,6 @@
       el.tabIndex = Math.abs(d) <= 1 ? 0 : -1;
       el.setAttribute('aria-hidden', Math.abs(d) > 1);
     });
-    const palabra = $('.palabra', escena), nueva = PALABRAS[p.cat];
-    if (palabra.textContent !== nueva) {
-      palabra.textContent = nueva;
-      palabra.style.setProperty('--letras', nueva.length);
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) palabra.animate([{ opacity: 0, translate: '0 40px' }, { opacity: 1, translate: '0 0' }], { duration: 600, easing: 'cubic-bezier(.16,1,.3,1)' });
-    }
     $('.cuenta', escena).textContent = `${String(actual + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
     const specs = Object.entries(p.specs).filter(([, x]) => x.length <= 28).slice(0, 5).concat([['Garantía', garantia(p)]]);
     const v = p.variantes[0];
@@ -75,7 +67,6 @@
     actual = 0;
     vista.innerHTML = `<div class="producto escaparate${lista.length < 2 ? ' solo' : ''}" role="region" aria-roledescription="carrusel" aria-label="${elegida ? CATEGORIAS[elegida][0] : 'Equipos'}">
         <h1 class="solo-lector">${elegida ? CATEGORIAS[elegida][0] : 'Equipos'}</h1>
-        <p class="palabra" aria-hidden="true"></p>
         <p class="cuenta" aria-live="polite"></p>
         <div class="carril">${lista.map((p, i) => `<button type="button" class="puesto" data-i="${i}" data-d="0" aria-label="${p.nombre}"><div><img src="${imagen(p)}" alt="" draggable="false"></div></button>`).join('')}</div>
         <button type="button" class="flecha antes" data-paso="-1" aria-label="Equipo anterior">←</button>
