@@ -30,3 +30,7 @@ El menú se repite en las cinco páginas: si cambia, cámbialo en todas.
 «Pagar en línea» abre el pago de la tienda Shopify (posnes.com). El precio que se cobra es el de Shopify.
 
 Imágenes pendientes: ver `PEDIDOS-IMAGENES.md`.
+
+## Equipos: anillo por categoría
+
+`js/equipos.js` maneja el submenú y `js/anillo.js` (con `css/anillo.css`) dibuja el anillo giratorio y el panel de detalle. Los equipos y precios salen de `js/datos.js`.

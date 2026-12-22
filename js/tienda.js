@@ -172,7 +172,7 @@
   });
 
   const calma = matchMedia('(prefers-reduced-motion: reduce)');
-  Object.assign(window.NES, { $, $$, soles, abrirCategoria, porId, calma, tarjeta, pintarBandeja });
+  Object.assign(window.NES, { $, $$, soles, abrirCategoria, porId, calma, tarjeta, pintarBandeja, agregar });
   pintarCarrito();
   // si el carrito cambia en otra pestaña o se vuelve con "atrás", se repinta
   const releer = () => { carrito = leer('nes-carrito').filter((l) => porId(l.id)?.variantes.some((v) => v.vid === l.vid)); pintarCarrito(); };

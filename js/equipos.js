@@ -1,7 +1,7 @@
 // Submenú de Equipos: cada categoría es una vista propia (equipos.html#impresoras, etc.).
 // Sin categoría elegida se ve la página completa: vitrina y catálogo.
 (() => {
-  const { $, $$, productos, tarjeta, pintarBandeja } = window.NES;
+  const { $, $$, productos, tarjeta, pintarBandeja, montarAnillo } = window.NES;
   const CATEGORIAS = {
     impresoras: ['Impresoras térmicas', ['impresoras', 'insumos']],
     pantallas: ['Pantallas All in One', ['pantallas']],
@@ -12,6 +12,8 @@
   const menu = $('.submenu'), vista = $('#vista-cat');
   const resto = $$('.vitrina, .equipos');
 
+  let quitarAnillo = null;
+
   const mostrar = () => {
     const clave = location.hash.slice(1);
     const cat = Object.hasOwn(CATEGORIAS, clave) ? CATEGORIAS[clave] : null;
@@ -20,16 +22,26 @@
       else a.removeAttribute('aria-current');
     });
     menu.classList.toggle('fijo', !!cat);
+    quitarAnillo?.();
+    quitarAnillo = null;
     vista.hidden = !cat;
     resto.forEach((s) => { s.hidden = !!cat; });
+    if (!cat) {
+      vista.innerHTML = '';
+      dispatchEvent(new Event('resize')); // la vitrina vuelve a medirse
+      return;
+    }
+    const lista = productos.filter((p) => cat[1].includes(p.cat));
     // la bandeja de comparar solo existe mientras la vista está abierta
-    vista.innerHTML = cat ? `<h1 class="titulo">${cat[0]}</h1>
-      <div class="rejilla">${productos.filter((p) => cat[1].includes(p.cat)).map(tarjeta).join('')}</div>
-      <div class="bandeja" hidden></div>` : '';
-    if (cat) pintarBandeja();
-    else dispatchEvent(new Event('resize')); // la vitrina vuelve a medirse
+    vista.innerHTML = `<div class="anillo"></div>
+      <div class="todos"><h2 class="titulo">Todos los modelos</h2>
+      <div class="rejilla">${lista.map(tarjeta).join('')}</div>
+      <div class="bandeja" hidden></div></div>`;
+    $('.submenu a[aria-current]').scrollIntoView({ block: 'nearest', inline: 'center' });
+    quitarAnillo = montarAnillo($('.anillo', vista), cat[0], lista, clave);
+    pintarBandeja();
   };
 
-  addEventListener('hashchange', () => { mostrar(); scrollTo({ top: 0, behavior: 'instant' }); });
+  addEventListener('hashchange', () => { scrollTo({ top: 0, behavior: 'instant' }); mostrar(); });
   mostrar();
 })();
