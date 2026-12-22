@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NES · Equipos de punto de venta y sistema de facturación</title>
+  <meta name="description" content="Impresoras térmicas, gavetas de dinero, lectores de códigos, pantallas y sistema de gestión con facturación electrónica.">
+  <link rel="icon" href="assets/img/logo-nes.png">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Hubot+Sans:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/inicio.css">
+</head>
+<body data-pagina="Inicio">
+<main id="contenido">
+
+  <section class="portada">
+    <svg class="cinta3d" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
+      <path class="borde" d="M-80 300C180 40 420 60 560 210s380 190 540 10 260-190 430-110"/>
+      <path class="cuerpo" d="M-80 300C180 40 420 60 560 210s380 190 540 10 260-190 430-110"/>
+      <path class="brillo" d="M-80 278C180 18 420 38 560 188s380 190 540 10 260-190 430-110"/>
+    </svg>
+    <h1>Vende, cobra<br>y factura</h1>
+    <p>Los equipos para tu caja y el sistema para llevar tu negocio, en un solo lugar.</p>
+  </section>
+
+  <section class="duo" aria-label="Equipos y sistema">
+    <article class="mitad equipos">
+      <h2>Equipos</h2>
+      <p>Impresoras térmicas, gavetas, lectores de códigos y pantallas, con precio a la vista.</p>
+      <div class="escena" aria-hidden="true">
+        <img class="e1" src="assets/img/productos/pantalla-all-in-one-u24-1.webp" alt="">
+        <img class="e2" src="assets/img/productos/impresora-termica-neabit-max-80mm-corte-automatico-1.webp" alt="">
+        <img class="e3" src="assets/img/productos/gaveta-de-dinero-5-billetes-y-8-monedas-1.webp" alt="">
+        <img class="e4" src="assets/img/productos/lector-alambrico-l1-l2-copia-2-1.webp" alt="">
+      </div>
+      <div class="acciones">
+        <a class="boton" href="equipos.html">Ver equipos y precios</a>
+        <button class="boton boton-claro" data-asesor="Equipos de punto de venta">Cotizar equipos</button>
+      </div>
+    </article>
+
+    <article class="mitad sistema">
+      <h2>Sistema</h2>
+      <p>Ventas, inventario y facturación electrónica para tiendas, restaurantes y negocios en crecimiento.</p>
+      <div class="escena" aria-hidden="true">
+        <div class="boleta">
+          <b>BOLETA ELECTRÓNICA</b>
+          <span><i>2 × Gaseosa 500 ml</i><i>7.00</i></span>
+          <span><i>1 × Arroz 1 kg</i><i>4.80</i></span>
+          <span><i>1 × Aceite 1 L</i><i>11.50</i></span>
+          <span class="suma"><i>TOTAL S/</i><i>23.30</i></span>
+        </div>
+        <img class="s1" src="assets/img/sistema/retail.png" alt="">
+        <img class="s2" src="assets/img/sistema/restaurante.png" alt="">
+        <img class="s3" src="assets/img/sistema/modular.png" alt="">
+      </div>
+      <div class="acciones">
+        <a class="boton" href="sistema.html">Conocer el sistema</a>
+        <button class="boton boton-claro" data-asesor="Sistema de gestión y facturación electrónica">Cotizar sistema</button>
+      </div>
+    </article>
+  </section>
+
+  <section class="seccion">
+    <h2>Combos listos para vender</h2>
+    <p class="entradilla">Impresora, lector y gaveta juntos. Elige por el ancho de tu ticket.</p>
+    <div class="rejilla" id="combos"></div>
+  </section>
+
+  <section class="seccion fondo-cielo">
+    <h2>Un sistema para cada rubro</h2>
+    <p class="entradilla">Elige la versión según cómo trabaja tu negocio. Un asesor te muestra cómo funciona y te da el precio.</p>
+    <div class="rubros">
+      <a href="sistema.html#tiendas"><img src="assets/img/sistema/retail.png" alt="NES Corp Tiendas"><span>Tiendas y supermercados</span></a>
+      <a href="sistema.html#restaurantes"><img src="assets/img/sistema/restaurante.png" alt="NES Corp Restaurantes"><span>Restaurantes, bares y cafeterías</span></a>
+      <a href="sistema.html#go"><img src="assets/img/sistema/modular.png" alt="NES GO"><span>Emprendedores y negocios en crecimiento</span></a>
+    </div>
+  </section>
+
+  <section class="seccion servicios">
+    <h2>Antes, durante y después</h2>
+    <ul>
+      <li><img src="assets/img/sistema/servicio-1.jpg" alt=""><h3>Atención al cliente</h3><p>Varios canales para asesorarte antes, durante y después de tu compra.</p></li>
+      <li><img src="assets/img/sistema/servicio-2.jpg" alt=""><h3>Repuestos y reparación</h3><p>Servicio técnico y repuestos originales para toda la gama de equipos.</p></li>
+      <li><img src="assets/img/sistema/servicio-3.jpg" alt=""><h3>Envíos y delivery</h3><p>Red de tiendas y distribuidores para que tu producto llegue perfecto.</p></li>
+    </ul>
+    <button class="boton" data-asesor>Hablar con un asesor</button>
+  </section>
+</main>
+<script src="js/datos.js"></script>
+<script src="js/comun.js"></script>
+<script>
+  document.getElementById('combos').innerHTML = NES.productos.filter((p) => p.cat === 'combos').map(NES.tarjeta).join('');
+  NES.pintarBandeja();
+</script>
+</body>
+</html>

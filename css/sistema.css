@@ -1,0 +1,36 @@
+.encabezado { background: var(--durazno); border-bottom: var(--borde); }
+.encabezado h1 { font-size: clamp(3rem, 8.5vw, 8rem); margin-bottom: 16px; }
+.demo { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px 40px; align-items: start; }
+.caja { display: grid; gap: 14px; padding: 22px; border: var(--borde); border-radius: 32px; background: var(--azul); }
+.es-restaurante .caja { background: var(--verde); }
+.opciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.opciones [aria-pressed=true] { background: var(--amarillo); color: var(--tinta); }
+.teclas { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+.teclas button { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; min-height: 92px; padding: 14px; text-align: left; border: var(--borde); border-radius: 18px; background: var(--papel); font-weight: 700; cursor: pointer; transition: transform 140ms var(--salida); }
+.teclas button:active { transform: scale(.96); }
+.teclas b { color: var(--azul-hondo); font-variant-numeric: tabular-nums; }
+.ranura { position: relative; z-index: 1; height: 26px; border: var(--borde); border-radius: 14px; background: var(--tinta); }
+.papel { overflow: hidden; margin: -12px 14px 0; }
+.ticket { display: grid; gap: 7px; padding: 30px 20px 34px; background: var(--papel); border: var(--borde); border-top: 0; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.ticket .cabeza, .ticket small, .ticket em { text-align: center; }
+.ticket span { display: flex; justify-content: space-between; gap: 10px; }
+.ticket i { font-style: normal; }
+.ticket p { padding: 12px 0; text-align: center; color: var(--suave); }
+.ticket .raya { border-top: 1.5px dashed var(--tinta); padding-top: 8px; }
+.ticket .suma { font-weight: 800; font-size: 1.2rem; }
+.ticket em { font-style: normal; font-weight: 800; padding: 8px; margin-top: 6px; border: var(--borde); border-radius: 10px; background: var(--menta); }
+.nota { grid-column: 1 / -1; font-size: .82rem; }
+
+.edicion { display: grid; grid-template-columns: 1fr 1fr; border-bottom: var(--borde); scroll-margin-top: 72px; }
+.edicion > div { padding: clamp(40px, 6vw, 88px) var(--lado); min-width: 0; }
+.edicion > div:first-child { display: grid; place-items: center; background: var(--cielo); }
+.edicion.verde > div:first-child { background: var(--menta); }
+.edicion.naranja > div:first-child { background: var(--durazno); }
+.edicion img { width: min(100%, 420px); padding: 36px; background: var(--papel); border: var(--borde); border-radius: 32px; rotate: -3deg; }
+.edicion h2 { font-size: clamp(2.8rem, 5.5vw, 5rem); margin-bottom: 14px; }
+.edicion ul { list-style: none; margin: 20px 0 28px; }
+.edicion li { padding: 12px 0; border-bottom: 1px solid #d4d9dd; font-weight: 700; }
+
+@media (max-width: 800px) {
+  .demo, .edicion { grid-template-columns: 1fr; }
+}

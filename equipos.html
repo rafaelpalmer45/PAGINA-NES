@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Equipos y precios · NES</title>
+  <meta name="description" content="Gira la rueda, compara y compra impresoras térmicas, gavetas de dinero, lectores de códigos y pantallas.">
+  <link rel="icon" href="assets/img/logo-nes.png">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Hubot+Sans:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/equipos.css">
+</head>
+<body data-pagina="Equipos">
+<main id="contenido">
+
+  <section class="rueda" aria-label="Selector de equipos">
+    <div class="escenario">
+      <canvas aria-hidden="true"></canvas>
+      <div class="pista" data-pista></div>
+      <p class="indice" aria-hidden="true"><span data-precio-indice></span></p>
+
+      <div class="copia" aria-live="polite">
+        <p class="cuenta"><span data-num></span><i><b data-barra></b></i><span data-tot></span></p>
+        <h1><span data-titulo></span></h1>
+        <div class="cuerpo" data-cuerpo>
+          <p data-resumen></p>
+          <ul data-chips></ul>
+          <div class="compra"><strong data-precio></strong><button class="boton" data-ver>Ver y comprar</button></div>
+        </div>
+      </div>
+
+      <div class="puntos" data-puntos></div>
+      <p class="pista-ayuda" data-ayuda>Desliza o arrastra para girar</p>
+      <a class="saltar-rueda boton boton-claro" href="#catalogo">Ver todo el catálogo</a>
+    </div>
+  </section>
+
+  <section class="seccion" id="catalogo">
+    <h2>Todo el catálogo</h2>
+    <p class="entradilla">Marca «Comparar» en hasta tres equipos para verlos lado a lado.</p>
+    <div class="filtros" role="group" aria-label="Filtrar por categoría" data-filtros></div>
+    <div class="rejilla" data-catalogo></div>
+  </section>
+
+  <section class="seccion fondo-cielo ayuda">
+    <h2>¿No sabes cuál elegir?</h2>
+    <p class="entradilla">Cuéntale a un asesor qué vendes y cuánto imprimes al día. Te arma la caja completa y te avisa si hay promoción.</p>
+    <button class="boton" data-asesor="Asesoría para elegir equipos">Pedir asesoría</button>
+  </section>
+</main>
+<script src="js/datos.js"></script>
+<script src="js/comun.js"></script>
+<script src="js/equipos.js"></script>
+</body>
+</html>
