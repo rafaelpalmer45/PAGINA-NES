@@ -1,0 +1,40 @@
+/* Página de contacto */
+.contacto-pag { max-width: 46rem; }
+
+/* asesores en tarjetas */
+.equipo-nes { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 0; }
+.equipo-nes li { width: calc((100% - 24px) / 3); }
+.equipo-nes a { display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; padding: 22px 12px 16px; background: rgb(255 255 255 / .85); border: 1px solid #E3EEF6; border-radius: 26px; box-shadow: 0 14px 30px -20px rgb(7 49 79 / .6); color: var(--texto); text-decoration: none; transition: translate 200ms var(--salida), box-shadow 200ms ease, transform 140ms var(--salida); }
+.equipo-nes a:active { transform: scale(.98); }
+.equipo-nes .inicial { display: grid; place-items: center; width: 66px; height: 66px; border-radius: 50%; background: #E3F3FD; color: #0670A8; font: 800 1.4rem 'Montserrat', sans-serif; }
+.equipo-nes .inicial.soporte { background: #07314F; color: #fff; }
+.equipo-nes b { font-weight: 600; margin-top: 2px; }
+.equipo-nes small { font-size: .75rem; line-height: 1.5; color: #46677F; font-variant-numeric: tabular-nums; }
+.equipo-nes small span { display: block; }
+.equipo-nes .boton-wa { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: auto; padding: 10px; border-radius: 14px; background: #E7F9EE; color: #0B6B33; font-weight: 600; font-size: .85rem; transition: background-color 200ms ease, color 200ms ease; }
+.equipo-nes .boton-wa svg { width: 17px; height: 17px; fill: currentColor; }
+
+/* redes en círculos */
+.redes-nes { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(14px, 5vw, 28px); margin: 36px 0 32px; }
+.redes-nes a { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 68px; color: var(--texto); font-size: .8rem; font-weight: 500; text-decoration: none; }
+.redes-nes i { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: #fff; box-shadow: 0 8px 16px rgb(7 49 79 / .16); transition: background-color 200ms ease, color 200ms ease, transform 200ms var(--salida); }
+.redes-nes svg { width: 28px; height: 28px; fill: currentColor; }
+.redes-nes a:focus-visible i, .redes-nes a:active i { background: var(--marca); color: #fff; }
+.redes-nes a:active i { transform: scale(.95); }
+.redes-nes .facebook { --marca: #0866FF; }
+.redes-nes .instagram { --marca: linear-gradient(45deg, #F9A03F, #E1306C 50%, #833AB4); }
+.redes-nes .tiktok { --marca: #111; }
+.redes-nes .youtube { --marca: #FF0000; }
+
+.garantia-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 12px 22px; border: 1px dashed rgb(7 49 79 / .4); border-radius: 16px; background: rgb(255 255 255 / .7); color: var(--texto); font: 500 .95rem 'Poppins', sans-serif; cursor: pointer; transition: border-color 200ms ease, transform 140ms var(--salida); }
+.garantia-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.garantia-btn:active { transform: scale(.97); }
+
+@media (hover: hover) and (pointer: fine) {
+  .equipo-nes a:hover { translate: 0 -4px; box-shadow: 0 20px 34px -20px rgb(7 49 79 / .65); }
+  .equipo-nes a:hover .boton-wa { background: #25D366; color: #05351A; }
+  .redes-nes a:hover i { background: var(--marca); color: #fff; transform: translateY(-4px); }
+  .garantia-btn:hover { border-color: var(--texto); }
+}
+@media (max-width: 639px) { .equipo-nes li { width: calc((100% - 12px) / 2); } }
+@media (prefers-reduced-motion: reduce) { .equipo-nes a, .equipo-nes a:hover, .redes-nes i, .redes-nes a:hover i { translate: none; transform: none; } }

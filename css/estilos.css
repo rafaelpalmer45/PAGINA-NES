@@ -354,9 +354,6 @@ ul.pantalla b { display: block; }
 .interior .nosotros { min-height: 80svh; }
 .contacto-pag { max-width: 40rem; margin: 0 auto; padding: 40px 16px 96px; text-align: center; }
 .contacto-pag .entrada { font-weight: 300; margin: 16px 0 32px; }
-.contacto-pag .asesores { text-align: left; }
-.redes-pag { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 32px 0 16px; }
-.redes-pag a { text-decoration: none; text-transform: capitalize; }
 
 /* acabado (skills impeccable, design-taste, motion): aplica a las cinco páginas */
 :root { color-scheme: light; }

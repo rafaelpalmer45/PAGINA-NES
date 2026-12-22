@@ -64,16 +64,6 @@
     if (ver) { elegirPlan(ver.dataset.plan); $('#planes').scrollIntoView(); }
   });
 
-  /* ---------- contacto ---------- */
-  const agenda = $('[data-contacto]');
-  if (agenda) {
-    const saludo = encodeURIComponent('Hola, quiero cotizar un equipo o sistema NES.');
-    agenda.innerHTML = window.NES.asesores.map((a) => `<li class="aparece"><a href="https://wa.me/${a.tel}?text=${saludo}" target="_blank" rel="noopener"><span>${a.nombre}<small>${a.rol} · +51 ${a.tel.slice(2)}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>`).join('');
-    const redes = window.NES.redes;
-    const pares = redes;
-    $('[data-redes]').innerHTML = pares.map(([n, u]) => `<a class="fantasma" href="${u}" target="_blank" rel="noopener">${n}</a>`).join('');
-  }
-
   /* ---------- FadeIn ---------- */
   const vigia = new IntersectionObserver((entradas) => entradas.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add('visto'); vigia.unobserve(e.target); }
