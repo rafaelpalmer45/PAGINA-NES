@@ -91,6 +91,7 @@
     const total = carrito.reduce((s, l) => s + datos(l).v.precio * l.n, 0);
     const resumen = carrito.map((l) => { const { p, v } = datos(l); return `- ${l.n} × ${p.nombre}${v.nombre ? ` (${v.nombre})` : ''}: ${soles(v.precio * l.n)}`; }).join('\n');
     $('[data-contador]').textContent = unidades;
+    $('.bolsa').hidden = !unidades;
     $('.bolsa').setAttribute('aria-label', `Ver carrito, ${unidades} ${unidades === 1 ? 'producto' : 'productos'}`);
     const carro = $('[data-carro]'); // solo existe en carrito.html
     if (!carro) return;

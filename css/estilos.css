@@ -8,7 +8,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; background: var(--fondo); -webkit-text-size-adjust: 100%; }
-body { background: var(--fondo); color: var(--texto); font-family: 'Kanit', sans-serif; line-height: 1.5; }
+body { background: var(--fondo); color: var(--texto); font-family: 'Poppins', sans-serif; line-height: 1.5; }
 #raiz { background: var(--fondo); overflow-x: clip; }
 img, video, svg { display: block; max-width: 100%; }
 button, input { font: inherit; color: inherit; }
@@ -421,3 +421,12 @@ a.plato-v { cursor: pointer; }
 .acciones-v a { text-decoration: none; }
 .plato-v img { transition: scale 250ms var(--salida); }
 @media (hover: hover) and (pointer: fine) { a.plato-v:hover img { scale: 1.06; } }
+
+/* títulos en Montserrat; el resto en Poppins */
+h1, h2, h3, h4, .titulo, .titulo-hero, .numero, .marca-p { font-family: 'Montserrat', sans-serif; }
+/* Montserrat es más ancha: tamaños ajustados para que no se corte */
+.titulo-hero { font-size: 9.6vw; }
+.titulo { font-size: clamp(2.5rem, 9.5vw, 128px); }
+.contacto-pag .titulo, .carrito-pag .titulo { font-size: clamp(2.4rem, 8vw, 5rem); }
+body #sistema .proyecto-cab h3 { font-size: clamp(1.2rem, 1.7vw, 1.45rem); }
+@media (max-width: 359px) { .nav { font-size: .7rem; letter-spacing: 0; padding-inline: 12px; } }
