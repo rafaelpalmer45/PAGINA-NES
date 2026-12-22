@@ -13,6 +13,7 @@ Luego abre http://localhost:5173
 | Sección | En `index.html` | Contenido |
 |---|---|---|
 | Inicio | `#inicio` | Título, mascota 3D y contacto |
+| Pulso | `.pulso` | Objetos que el cursor o el dedo empujan (`js/pulso.js`) |
 | Videos | `.franja` | 21 clips en `assets/video/` |
 | Nosotros | `#nosotros` | Texto que se ilumina al bajar, garantía |
 | Equipos | `#equipos`, `#catalogo` | Vitrina (`VITRINA` en `js/efectos.js`) y lista `SERVICIOS` en `js/pagina.js` |
