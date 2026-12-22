@@ -97,6 +97,8 @@
     $('.bolsa').setAttribute('aria-label', `Ver carrito, ${unidades} ${unidades === 1 ? 'producto' : 'productos'}`);
     const carro = $('[data-carro]'); // solo existe en carrito.html
     if (!carro) return;
+    // los equipos que no están en Shopify no tienen un ID numérico
+    const enLinea = carrito.every((l) => typeof l.vid === 'number');
     carro.innerHTML = !carrito.length ? `<div class="carro-vacio"><p>Todavía no agregaste equipos.</p><a class="contacto" href="equipos.html">Ver equipos</a></div>` : `
       <div class="carro">
         <ul class="lineas">${carrito.map((l, i) => { const { p, v } = datos(l); return `<li><img src="${p.imgs[0]}" alt="">
@@ -107,9 +109,9 @@
         <aside class="pago" aria-label="Resumen y pago">
           <h2>Resumen</h2>
           <div class="total-carrito"><span>Total</span><span>${soles(total)}</span></div>
-          <div class="pila"><a class="contacto" href="${tienda}/cart/${carrito.map((l) => `${l.vid}:${l.n}`).join(',')}" target="_blank" rel="noopener">Pagar en línea</a>
+          <div class="pila">${enLinea ? `<a class="contacto" href="${tienda}/cart/${carrito.map((l) => `${l.vid}:${l.n}`).join(',')}" target="_blank" rel="noopener">Pagar en línea</a>` : ''}
           <a class="fantasma" href="${wa(numeroPedidos, `Hola, quiero pedir:\n${resumen}\nTotal: ${soles(total)}`)}" target="_blank" rel="noopener">Pedir por WhatsApp</a></div>
-          <p class="suave">Pagas con Mercado Pago en la pantalla de pago de posnes.com. Ahí ingresas tus datos de envío y de pago.</p>
+          <p class="suave">${enLinea ? 'Pagas con Mercado Pago en la pantalla de pago de posnes.com. Ahí ingresas tus datos de envío y de pago.' : 'Tu carrito tiene equipos que todavía no se pagan en línea: haz el pedido por WhatsApp.'}</p>
           <a class="enlace-seguir" href="equipos.html">Seguir comprando</a>
         </aside>
       </div>`;

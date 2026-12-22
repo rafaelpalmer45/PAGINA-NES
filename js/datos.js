@@ -1,6 +1,7 @@
 // Catálogo NES. Precios en soles, tomados de posnes.com el 22/12/2026.
 // Para cambiar un precio o agregar un equipo, edita solo este archivo.
 // "vid" es el ID de variante de Shopify: con él funciona "Pagar en línea".
+// Los equipos con vid "cat-…" vienen del catálogo y aún no están en Shopify: se piden por WhatsApp.
 window.NES = (() => {
   const img = (n) => `assets/img/productos/${n}.webp?v=3`;
   const p = (id, cat, nombre, resumen, imgs, variantes, specs) =>
@@ -14,9 +15,31 @@ window.NES = (() => {
       ['pantalla-all-in-one-u24-1', 'pantalla-all-in-one-u24-2'], [[42026604003415, '', 2299]],
       { 'Pantalla': '23.8" Full HD táctil', 'Procesador': 'Intel Core i5-4460 3.00 GHz', 'Memoria': '8 GB RAM', 'Disco': 'SSD 256 GB', 'Puertos': '6 USB, HDMI, VGA, LAN, audio', 'Red': 'WiFi 6', 'Sistema': 'Windows 10' }),
 
+    p('h61', 'pantallas', 'Pantalla All in One H61', 'Computadora táctil de 18" con teclado y mouse.',
+      ['cat-pantalla-h61'], [['cat-h61', '', 1799]],
+      { 'Pantalla': '18" Full HD táctil', 'Procesador': 'Intel Core i5-2330 2.20 GHz', 'Memoria': '8 GB RAM', 'Disco': 'SSD 128 GB', 'Puertos': '6 USB, HDMI', 'Red': 'WiFi 6', 'Sistema': 'Windows 10' }),
+    p('m16', 'pantallas', 'PC táctil M16 con ticketera', 'Dos pantallas táctiles e impresora de 80 mm en un solo cuerpo.',
+      ['cat-pos-m16'], [['cat-m16', '', 2699]],
+      { 'Pantalla': '15.6" y 11.6" táctiles', 'Procesador': 'Intel Core i5 2.50 GHz', 'Memoria': '8 GB RAM', 'Disco': 'SSD 256 GB', 'Impresora': '80 mm, corte automático', 'Puertos': '4 USB, RS232, VGA, LAN, HDMI', 'Red': 'WiFi 6, Bluetooth 4.0', 'Sistema': 'Windows 10 Pro' }),
+    p('a1', 'pantallas', 'Terminal POS NES A1', 'Terminal táctil con impresora de 80 mm incorporada.',
+      ['cat-pos-a1'], [['cat-a1', '', 2499]],
+      { 'Pantalla': '11.6" táctil', 'Memoria': '4 GB RAM', 'Disco': '128 GB', 'Impresora': '80 mm incorporada', 'Puertos': '4 USB, HDMI, LAN, 2 COM, RJ45', 'Sistema': 'Windows 10' }),
+
     p('e804', 'impresoras', 'Impresora E804 80 mm', 'Ticketera de corte automático para cajas con mucho movimiento.',
       [`${I}-neabit-max-80mm-corte-automatico-1`, `${I}-neabit-max-80mm-corte-automatico-2`], [[40612692262999, '', 299]],
       { 'Papel': '80 mm', 'Velocidad': '220 mm/s', 'Corte': 'Automático', 'Conectividad': 'USB', 'Resolución': '203 dpi', 'Gaveta': 'Puerto RJ11', 'Compatible': 'Windows y Android' }),
+    p('e804-red', 'impresoras', 'Impresora E804 80 mm con red', 'La E804 con USB, Bluetooth, WiFi y LAN.',
+      ['cat-e804-red'], [['cat-e804-red', '', 429]],
+      { 'Papel': '80 mm', 'Velocidad': '220 mm/s', 'Corte': 'Automático', 'Conectividad': 'USB, Bluetooth, WiFi, LAN', 'Gaveta': 'Puerto RJ11' }),
+    p('230u', 'impresoras', 'Impresora NES 230U 80 mm', 'Ticketera rápida de corte automático, por cable USB.',
+      ['cat-nes-230'], [['cat-230u', '', 299]],
+      { 'Papel': '80 mm', 'Velocidad': '230 mm/s', 'Corte': 'Automático', 'Conectividad': 'USB', 'Gaveta': 'Puerto RJ11' }),
+    p('230ul', 'impresoras', 'Impresora NES 230UL 80 mm', 'Ticketera rápida con USB y red LAN.',
+      ['cat-nes-230'], [['cat-230ul', '', 349]],
+      { 'Papel': '80 mm', 'Velocidad': '230 mm/s', 'Corte': 'Automático', 'Conectividad': 'USB + LAN', 'Gaveta': 'Puerto RJ11' }),
+    p('230b', 'impresoras', 'Impresora NES 230B 80 mm', 'Ticketera rápida con USB, Bluetooth y LAN.',
+      ['cat-nes-230'], [['cat-230b', '', 429]],
+      { 'Papel': '80 mm', 'Velocidad': '230 mm/s', 'Corte': 'Automático', 'Conectividad': 'USB + Bluetooth + LAN', 'Gaveta': 'Puerto RJ11' }),
     p('hq480b', 'impresoras', 'Impresora dual HQ480B 100 mm', 'Tickets y etiquetas anchas, ideal para envíos y almacén.',
       [`${I}-bluetooth-dual-de-58mm-hl-2200-copia-1`, `${I}-bluetooth-dual-de-58mm-hl-2200-copia-2`], [[41941811888215, 'Negro', 499], [41941811855447, 'Blanco', 599]],
       { 'Papel': 'Hasta 120 mm, ticket y sticker', 'Velocidad': '6 pulgadas/s', 'Conectividad': 'USB + Bluetooth', 'Resolución': '203 dpi', 'Gaveta': 'Puerto RJ11', 'Compatible': 'Windows y Android' }),
@@ -36,6 +59,10 @@ window.NES = (() => {
       [`${I}-impresora-dual-hq201-58mm-1`, `${I}-impresora-dual-hq201-58mm-2`], [[41934661386327, '', 129]],
       { 'Papel': '58 mm, ticket y sticker', 'Velocidad': '70 mm/s', 'Conectividad': 'USB + Bluetooth', 'Resolución': '203 dpi', 'Compatible': 'Windows y Android' }),
 
+    p('portatil-80', 'impresoras', 'Impresora portátil 80 mm', 'Ticket y sticker de 80 mm con batería, para llevar.',
+      ['cat-portatil-80'], [['cat-portatil-80', '', 349]],
+      { 'Papel': 'Hasta 80 mm, ticket y sticker', 'Velocidad': '100 mm/s', 'Conectividad': 'USB + Bluetooth', 'Resolución': '203 dpi', 'Batería': '7.4 V 2200 mAh' }),
+
     p('2d-ina', 'lectores', 'Lector inalámbrico 2D', 'Lee códigos de barras y QR sin cable.',
       [`${L}-inalambrico-li1-li2-copia-1-1`], [[43934516052055, '', 169]],
       { 'Lee': '1D y QR (2D)', 'Conexión': 'Inalámbrica, receptor USB', 'Distancia': '10 a 520 mm', ...lecturaComun }),
@@ -54,6 +81,16 @@ window.NES = (() => {
     p('anillo', 'lectores', 'Anillo lector inalámbrico 1D', 'Escanea con las manos libres, en almacén o reparto.',
       [`${L}-alambrico-l1-l2-copia-1-1`], [[42458653425751, '', 249]],
       { 'Lee': '1D (barras)', 'Conexión': '2.4G, Bluetooth y cable USB', 'Batería': '360 mAh, hasta 12 h', 'Compatible': 'Windows, Android e iOS' }),
+
+    p('l5', 'lectores', 'Lector L5 de mostrador', 'Lee códigos de barras y QR a manos libres.',
+      ['cat-lector-l5'], [['cat-l5', '', 299]],
+      { 'Lee': '1D y QR (2D)', 'Conexión': 'USB', 'Distancia': '10 a 520 mm', ...lecturaComun }),
+    p('l6', 'lectores', 'Lector L6 de mostrador', 'Lector plano a manos libres para barras y QR.',
+      ['cat-lector-l6'], [['cat-l6', '', 299]],
+      { 'Lee': '1D y QR (2D)', 'Conexión': 'USB', 'Distancia': '10 a 520 mm', ...lecturaComun }),
+    p('n60', 'lectores', 'Lector inalámbrico N-60', 'Lector de bolsillo con tres modos de conexión.',
+      ['cat-lector-n60'], [['cat-n60', '', 249]],
+      { 'Lee': '1D y QR (2D)', 'Conexión': '2.4G, Bluetooth y cable USB', 'Batería': '1100 mAh, hasta 12 h', 'Compatible': 'Windows, Android e iOS' }),
 
     p('cash5b', 'gavetas', 'Gaveta CASH 5B', 'Cinco tipos de billete y ocho de monedas, con apertura automática.',
       ['gaveta-de-dinero-5-billetes-y-8-monedas-1'], [[39837429301335, '', 229]],

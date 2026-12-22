@@ -78,7 +78,7 @@
   /* ---------- la rueda de categorías ---------- */
   const RUEDA = [
     ['impresoras', 'e804', 'Impresoras', 'Ticketeras térmicas de 58 y 80 mm, impresoras de etiquetas, portátiles con Bluetooth y sus rollos.'],
-    ['pantallas', 'u24', 'Pantallas', 'Computadora táctil All in One para llevar caja, inventario y reportes en un solo equipo.'],
+    ['pantallas', 'u24', 'Pantallas', 'Computadoras táctiles All in One y terminales POS para llevar caja, inventario y reportes.'],
     ['lectores', '2d-ala', 'Lectores', 'Lectores de códigos de barras y QR: con cable, inalámbricos, de mostrador y de anillo.'],
     ['gavetas', 'cash5b', 'Gavetas', 'Gavetas de dinero que se abren al imprimir o con llave, y caja portátil.'],
     ['combos', 'combo80', 'Combos', 'Impresora, lector de códigos y gaveta juntos para abrir caja el mismo día.'],
