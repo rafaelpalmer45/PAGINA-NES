@@ -2,7 +2,7 @@
 // Para cambiar un precio o agregar un equipo, edita solo este archivo.
 // "vid" es el ID de variante de Shopify: con él funciona "Pagar en línea".
 window.NES = (() => {
-  const img = (n) => `assets/img/productos/${n}.webp?v=2`;
+  const img = (n) => `assets/img/productos/${n}.webp?v=3`;
   const p = (id, cat, nombre, resumen, imgs, variantes, specs) =>
     ({ id, cat, nombre, resumen, imgs: imgs.map(img), variantes: variantes.map(([vid, nombre, precio]) => ({ vid, nombre, precio })), specs });
   const L = 'lector', I = 'impresora-termica';
