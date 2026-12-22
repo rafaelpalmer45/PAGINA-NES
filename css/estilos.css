@@ -255,3 +255,62 @@ button, .contacto, .fantasma { -webkit-user-select: none; user-select: none; -we
 .modal:not([open]) { transition-duration: 140ms; }
 .cajon:not([open]) { transition-duration: 260ms; }
 @media (max-width: 639px) { .bolsa { padding: 8px 12px; font-size: .85rem; } }
+
+/* 1. vitrina guiada por scroll */
+.vitrina { height: 450vh; position: relative; }
+.escena-v { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; }
+.disco { position: absolute; inset: 0; }
+.aro { position: absolute; left: var(--cx); top: var(--cy); width: calc(var(--r) * 2); height: calc(var(--r) * 2); translate: -50% -50%; border-radius: 50%; border: 1px solid rgb(220 238 251 / .18); box-shadow: 0 0 0 56px rgb(34 184 240 / .04); }
+.plato-v { position: absolute; left: 0; top: 0; width: min(34vw, 60vh, 480px); aspect-ratio: 1; border-radius: 50%; background: #EEF8FE; display: grid; place-items: center; padding: 6%; will-change: transform; }
+.plato-v img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.info-v { position: absolute; left: clamp(20px, 6vw, 96px); top: 50%; translate: 0 -50%; width: min(400px, 36vw); }
+.info-v h3 { font-weight: 800; text-transform: uppercase; line-height: 1; font-size: clamp(2.2rem, 4.4vw, 4.2rem); min-height: 2em; display: flex; align-items: flex-end; }
+.linea-v { font-weight: 300; margin: 14px 0 24px; min-height: 3em; max-width: 34ch; }
+.precio-v { display: flex; font-weight: 600; font-size: clamp(2rem, 3.2vw, 3rem); line-height: 1; height: 1em; overflow: hidden; font-variant-numeric: tabular-nums; margin-bottom: 28px; }
+.precio-v > span { display: block; line-height: 1; height: 1em; }
+.col > span { display: block; transition: transform 600ms cubic-bezier(.77, 0, .175, 1); }
+.col i { display: block; height: 1em; font-style: normal; }
+.acciones-v { display: flex; flex-wrap: wrap; gap: 12px; }
+.puntos-v { display: flex; gap: 8px; margin-top: 40px; }
+.puntos-v i { width: 8px; height: 8px; border-radius: 9px; background: rgb(220 238 251 / .28); }
+.puntos-v i.activo { background: #22B8F0; }
+
+/* 2. split text */
+.partido .pal { display: inline-block; white-space: nowrap; }
+.partido .let { display: inline-block; vertical-align: top; clip-path: inset(0 -.1em); translate: 0 105%; opacity: 0; transition: translate 600ms var(--salida) calc(var(--i) * 28ms), opacity 300ms ease calc(var(--i) * 28ms); }
+.partido.visto .let { translate: 0 0; opacity: 1; }
+.degradado.partido { background: none; }
+.degradado .let { background: linear-gradient(180deg, #2F7CA8 0%, #C4E9FF 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
+/* 4. botón magnético */
+.contacto, .fantasma { transition: transform 160ms var(--salida), translate 220ms var(--salida), background-color 200ms ease; }
+
+/* 5. imagen al pasar el cursor */
+.vista { position: fixed; left: 0; top: 0; z-index: 25; width: 260px; aspect-ratio: 4/3; pointer-events: none; transition: transform 350ms var(--salida); }
+.vista img { width: 100%; height: 100%; object-fit: contain; background: #fff; border-radius: 24px; padding: 14px; border: 2px solid #020D18; opacity: 0; scale: .92; rotate: -3deg; clip-path: inset(0 0 100% 0 round 24px); transition: clip-path 260ms var(--salida), opacity 180ms ease, scale 260ms var(--salida); }
+.vista.activa img { opacity: 1; scale: 1; clip-path: inset(0 0 0 0 round 24px); }
+
+/* 6. fly to cart */
+.volando { position: fixed; inset: auto; margin: 0; border: 0; padding: 6px; background: #fff; border-radius: 50%; object-fit: contain; overflow: visible; pointer-events: none; }
+.volando::backdrop { background: transparent; }
+
+/* limpieza */
+.servicio { grid-template-columns: auto 1fr auto; }
+.desde { font-weight: 600; font-size: clamp(1rem, 1.8vw, 1.5rem); white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+.desde small { display: block; font-weight: 300; font-size: .7em; opacity: .65; }
+.bolsa { padding: 14px; gap: 0; }
+.bolsa b { position: absolute; top: -6px; right: -6px; }
+
+@media (max-width: 799px) {
+  .vitrina { height: 420vh; }
+  .info-v { left: 20px; right: 20px; top: 40px; translate: none; width: auto; text-align: center; }
+  .info-v h3 { justify-content: center; font-size: 2.1rem; min-height: 2em; }
+  .linea-v { margin: 8px auto 12px; font-size: .9rem; }
+  .precio-v { justify-content: center; margin-bottom: 16px; }
+  .acciones-v { justify-content: center; }
+  .puntos-v { display: none; }
+  .plato-v { width: min(72vw, 36svh); }
+  .servicio { grid-template-columns: auto 1fr; }
+  .desde { grid-column: 2; text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) { .col > span { transition: none; } }

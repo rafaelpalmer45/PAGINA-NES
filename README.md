@@ -15,10 +15,11 @@ Luego abre http://localhost:5173
 | Inicio | `#inicio` | Título, mascota 3D y contacto |
 | Videos | `.franja` | 21 clips en `assets/video/` |
 | Nosotros | `#nosotros` | Texto que se ilumina al bajar, garantía |
-| Equipos | `#equipos` | Lista `SERVICIOS` en `js/pagina.js` |
+| Equipos | `#equipos`, `#catalogo` | Vitrina (`VITRINA` en `js/efectos.js`) y lista `SERVICIOS` en `js/pagina.js` |
 | Sistema | `#sistema` | Lista `PROYECTOS` en `js/pagina.js` |
 
 - Estilos: `css/estilos.css`
+- Efectos (carrusel con scroll, texto por letras, odómetro, botón magnético, imagen al pasar el cursor, vuelo al carrito): `js/efectos.js`
 - Productos, precios y asesores: `js/datos.js`
 - Carrito, fichas, comparador y ventanas: `js/tienda.js`
 - Mascota y adornos 3D: `recursos/render3d.py` (Blender)

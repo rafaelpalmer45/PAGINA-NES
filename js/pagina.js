@@ -16,9 +16,11 @@
   const lista = $('[data-servicios]');
   lista.innerHTML = SERVICIOS.map(([titulo, cats, desc], i) => {
     const minimo = Math.min(...productos.filter((p) => p.cat === cats[0]).map((p) => p.variantes[0].precio));
-    return `<li class="aparece" style="--d:${i * 0.1}s"><button class="servicio" data-i="${i}">
+    const imagen = productos.find((p) => p.cat === cats[0]).imgs[0];
+    return `<li class="aparece" style="--d:${i * 0.1}s"><button class="servicio" data-i="${i}" data-foto-fila="${imagen}">
       <span class="numero">${String(i + 1).padStart(2, '0')}</span>
-      <span><b>${titulo}</b><span class="desc">${desc}</span><span class="ver">Desde ${soles(minimo)} · ver modelos y comprar</span></span></button></li>`;
+      <span><b>${titulo}</b><span class="desc">${desc}</span></span>
+      <span class="desde"><small>desde</small>${soles(minimo)}</span></button></li>`;
   }).join('');
   lista.addEventListener('click', (e) => {
     const b = e.target.closest('[data-i]');

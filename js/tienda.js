@@ -27,7 +27,7 @@
       <h3>No cubre</h3><ul><li>Golpes, humedad, insectos o suciedad interna.</li><li>Manipulación por terceros o sellos alterados.</li><li>Mala instalación eléctrica o uso inadecuado.</li></ul>
       <h3>Cómo usarla</h3><p>Escríbenos y te indicamos cómo enviar el equipo. El envío al centro técnico lo asume el cliente.</p>
     </dialog>
-    <button class="bolsa" data-carrito hidden>Carrito <b data-contador>0</b></button>
+    <button class="bolsa" data-carrito hidden aria-label="Abrir carrito"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg><b data-contador>0</b></button>
     <p class="aviso" popover="manual" role="status"></p>`);
 
   let tAviso;
@@ -103,12 +103,15 @@
       <p class="suave">El pago se completa en la tienda segura de posnes.com.</p>`}`;
   };
   const cambiar = () => { guardar('nes-carrito', carrito); pintarCarrito(); };
-  const agregar = (id, vid) => {
+  const agregar = (id, vid, origen) => {
     const p = porId(id);
     vid ??= p.variantes[0].vid;
     const linea = carrito.find((l) => l.vid === vid);
     if (linea) linea.n++; else carrito.push({ id, vid, n: 1 });
     cambiar();
+    // foto desde la que sale el vuelo al carrito
+    const foto = origen?.closest('.producto, dialog')?.querySelector('.foto img, .plato img') ?? $('.plato-v[tabindex="0"] img');
+    document.dispatchEvent(new CustomEvent('nes:agregado', { detail: { desde: foto, src: p.imgs[0] } }));
     avisar(`${p.nombre} agregado al carrito`);
   };
 
@@ -124,7 +127,7 @@
       ${p.variantes.length > 1 ? `<fieldset>${p.variantes.map((o, i) => `<label><input type="radio" name="v" value="${o.vid}"${i ? '' : ' checked'}><span>${o.nombre}<br><b>${soles(o.precio)}</b></span></label>`).join('')}</fieldset>` : ''}
       <div class="pila"><button class="contacto" data-comprar>Agregar · ${soles(v.precio)}</button><button class="fantasma" data-asesor="${p.nombre}">Consultar con un asesor</button></div>`;
     d.onchange = (e) => { v = p.variantes.find((o) => o.vid === +e.target.value); $('[data-comprar]', d).textContent = `Agregar · ${soles(v.precio)}`; };
-    $('[data-comprar]', d).onclick = () => { agregar(p.id, v.vid); d.close(); };
+    $('[data-comprar]', d).onclick = (ev) => { agregar(p.id, v.vid, ev.currentTarget); d.close(); };
     d.showModal();
     d.scrollTop = 0;
   };
@@ -142,7 +145,7 @@
     else if ('carrito' in d) $('#carrito').showModal();
     else if ('garantia' in d) $('#garantia').showModal();
     else if (d.ficha) abrirFicha(d.ficha);
-    else if (d.agregar) agregar(d.agregar);
+    else if (d.agregar) agregar(d.agregar, undefined, t);
     else if (d.foto) $('#ficha .plato img').src = d.foto;
     else if (d.mas) { carrito[+d.mas].n++; cambiar(); }
     else if (d.menos) { if (--carrito[+d.menos].n < 1) carrito.splice(+d.menos, 1); cambiar(); }
@@ -158,6 +161,7 @@
     pintarBandeja();
   });
 
-  Object.assign(window.NES, { $, $$, soles, abrirCategoria });
+  const calma = matchMedia('(prefers-reduced-motion: reduce)');
+  Object.assign(window.NES, { $, $$, soles, abrirCategoria, porId, calma });
   pintarCarrito();
 })();
