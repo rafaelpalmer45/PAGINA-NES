@@ -91,11 +91,10 @@
     const total = carrito.reduce((s, l) => s + datos(l).v.precio * l.n, 0);
     const resumen = carrito.map((l) => { const { p, v } = datos(l); return `- ${l.n} × ${p.nombre}${v.nombre ? ` (${v.nombre})` : ''}: ${soles(v.precio * l.n)}`; }).join('\n');
     $('[data-contador]').textContent = unidades;
-    $('.bolsa').hidden = !unidades;
+    $('[data-contador]').hidden = !unidades;
     $('.bolsa').setAttribute('aria-label', `Ver carrito, ${unidades} ${unidades === 1 ? 'producto' : 'productos'}`);
     const carro = $('[data-carro]'); // solo existe en carrito.html
     if (!carro) return;
-    $('.bolsa').hidden = true;
     carro.innerHTML = !carrito.length ? `<div class="carro-vacio"><p>Todavía no agregaste equipos.</p><a class="contacto" href="equipos.html">Ver equipos</a></div>` : `
       <div class="carro">
         <ul class="lineas">${carrito.map((l, i) => { const { p, v } = datos(l); return `<li><img src="${p.imgs[0]}" alt="">
@@ -176,6 +175,9 @@
   // el menú flotante se esconde al bajar y vuelve al subir
   const menu = $('.nav');
   if (menu) {
+    // el carrito va dentro de la barra, a la derecha
+    menu.append($('.bolsa'));
+    document.addEventListener('nes:agregado', () => menu.classList.remove('oculta'));
     let antes = scrollY;
     addEventListener('scroll', () => {
       if (Math.abs(scrollY - antes) < 6) return;

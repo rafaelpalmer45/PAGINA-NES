@@ -447,3 +447,10 @@ body:has(.nav:not(.oculta)) .submenu.fijo { top: 78px; }
 @media (max-width: 639px) { .nav { top: 8px; padding: 5px; font-size: .74rem; } .nav a { min-height: 44px; padding: 0 9px; } .nav .logo { padding: 0 8px; } .nav .logo img { width: 42px; } }
 @media (max-width: 359px) { .nav { font-size: .66rem; } .nav a { padding: 0 6px; } .nav .logo img { width: 34px; } }
 @media (prefers-reduced-transparency: reduce) { .nav { background: #07314F; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+
+/* carrito dentro del menú */
+.nav .bolsa { position: relative; inset: auto; flex: none; justify-content: center; width: 48px; height: 48px; padding: 0; gap: 0; border: 1px solid rgb(255 255 255 / .28); background: rgb(255 255 255 / .16); color: #fff; }
+.nav .bolsa[aria-current="page"] { background: rgb(255 255 255 / .3); }
+.bolsa b[hidden] { display: none; }
+@media (max-width: 639px) { .nav { font-size: .7rem; } .nav a { padding: 0 5px; } .nav .logo { padding: 0 4px; } .nav .logo img { width: 34px; } .nav .bolsa { width: 40px; height: 40px; padding: 0; } }
+@media (max-width: 359px) { .nav { font-size: .6rem; } .nav a { padding: 0 3px; } .nav .logo img { width: 28px; } .nav .bolsa { width: 34px; height: 34px; } }

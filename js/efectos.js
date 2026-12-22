@@ -123,7 +123,7 @@
     Object.assign(copia.style, { left: `${x}px`, top: `${y}px`, width: `${lado}px`, height: `${lado}px` });
     document.body.append(copia);
     copia.showPopover();
-    const dx = b.left + b.width / 2 - x - lado / 2, dy = b.top + b.height / 2 - y - lado / 2;
+    const dx = b.left + b.width / 2 - x - lado / 2, dy = Math.max(b.top, 16) + b.height / 2 - y - lado / 2;
     copia.animate([
       { transform: 'none', opacity: 1 },
       { transform: `translate(${dx * 0.45}px, ${dy * 0.45 - 110}px) scale(.6)`, opacity: 1, offset: 0.5 },
