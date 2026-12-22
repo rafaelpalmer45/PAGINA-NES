@@ -63,14 +63,13 @@
 
 /* el fondo cubre toda la página; las secciones quedan sin caja propia */
 body.interior, body.interior #raiz { background: transparent; }
-body.interior::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(circle at 12% 30%, #9ad8fa 0 9rem, transparent calc(9rem + 1px)), radial-gradient(circle at 90% 78%, #2f95cc 0 10rem, transparent calc(10rem + 1px)), radial-gradient(circle at 82% 12%, rgb(127 208 248 / .55), transparent 24rem), radial-gradient(circle at 8% 92%, rgb(84 189 240 / .45), transparent 26rem), linear-gradient(150deg, #e3f3fd, #f3f6f9 45%, #d9eefc); }
+body.interior::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(circle at calc(12% - 9rem*.38) calc(30% - 9rem*.42), rgb(255 255 255 / .95) 0, rgb(255 255 255 / 0) calc(9rem*.42)), radial-gradient(circle at 12% 30%, rgb(255 255 255 / .12) 0, rgb(160 218 250 / .22) calc(9rem*.68), rgb(70 175 232 / .42) calc(9rem*.95), rgb(255 255 255 / .95) calc(9rem - 2px), rgb(1 137 199 / .22) 9rem, transparent calc(9rem + 1px)), radial-gradient(circle at calc(90% - 11rem*.38) calc(78% - 11rem*.42), rgb(255 255 255 / .95) 0, rgb(255 255 255 / 0) calc(11rem*.42)), radial-gradient(circle at 90% 78%, rgb(255 255 255 / .12) 0, rgb(160 218 250 / .22) calc(11rem*.68), rgb(70 175 232 / .42) calc(11rem*.95), rgb(255 255 255 / .95) calc(11rem - 2px), rgb(1 137 199 / .22) 11rem, transparent calc(11rem + 1px)), radial-gradient(circle at calc(84% - 4.5rem*.38) calc(16% - 4.5rem*.42), rgb(255 255 255 / .95) 0, rgb(255 255 255 / 0) calc(4.5rem*.42)), radial-gradient(circle at 84% 16%, rgb(255 255 255 / .12) 0, rgb(160 218 250 / .22) calc(4.5rem*.68), rgb(70 175 232 / .42) calc(4.5rem*.95), rgb(255 255 255 / .95) calc(4.5rem - 2px), rgb(1 137 199 / .22) 4.5rem, transparent calc(4.5rem + 1px)), radial-gradient(circle at 82% 12%, rgb(127 208 248 / .55), transparent 24rem), radial-gradient(circle at 8% 92%, rgb(84 189 240 / .45), transparent 26rem), linear-gradient(150deg, #e3f3fd, #f3f6f9 45%, #d9eefc); }
 :where(body.interior) #sistema.sistema { background: transparent; }
 :where(body.interior) #sistema .trip { background: none; }
 :where(body.interior) #sistema .trip::before, :where(body.interior) #sistema .trip::after { content: none; }
 :where(body.interior) #sistema .extras, :where(body.interior) #sistema [data-panel="local"] > .rejilla { background: none; }
 #sistema .extra, #sistema .columna { background: rgb(255 255 255 / .62); border-color: rgb(255 255 255 / .9); -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5); }
-:where(body.interior) #sistema .proyecto { background: rgb(255 255 255 / .72); border-color: #fff; -webkit-backdrop-filter: blur(28px); backdrop-filter: blur(28px); }
-
+:where(body.interior) 
 /* precio grande: el número manda, "S/" pequeño arriba */
 .trip .cuota { flex-wrap: wrap; align-items: flex-end; column-gap: 10px; margin-top: 14px; }
 .trip .cuota b { display: flex; align-items: flex-start; gap: 4px; }
@@ -114,41 +113,8 @@ body.interior::before { content: ""; position: fixed; inset: 0; z-index: -1; poi
 #sistema .extra li::before { content: ""; position: absolute; left: 0; top: 1px; width: 16px; height: 16px; border-radius: 50%; background: #cfeafb; }
 #sistema .extra li::after { content: ""; position: absolute; left: 5px; top: 4px; width: 4px; height: 7px; border: solid #006a9c; border-width: 0 2px 2px 0; rotate: 45deg; }
 
-/* tarjetas de cada sistema */
-:where(body.interior) #sistema [data-proyectos] { margin-top: 88px; }
-:where(body.interior) #sistema .marco { height: 85svh; }
-:where(body.interior) #sistema .proyecto { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 12px; height: clamp(27rem, calc(100svh - 190px), 33rem); max-width: 74rem; padding: 12px; background: #f0f0f0; border: 1px solid #dde6ee; border-radius: 36px; box-shadow: 0 -12px 30px -18px rgb(29 37 44 / .35); }
-:where(body.interior) #sistema .proyecto-cab { flex-direction: column; flex-wrap: nowrap; align-items: stretch; justify-content: flex-start; gap: 16px; background: #fff; border-radius: 26px; padding: 22px 20px; min-height: 0; }
-:where(body.interior) #sistema .proyecto-cab .numero { display: none; }
-:where(body.interior) #sistema .proyecto-cab div { flex: none; min-width: 0; }
-:where(body.interior) #sistema .proyecto-cab small { order: 0; margin: 0 0 10px; font-size: .72rem; font-weight: 500; color: var(--tono); opacity: 1; }
-:where(body.interior) #sistema .proyecto-cab h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 700; line-height: 1.05; }
-:where(body.interior) #sistema .proyecto-cab div p { font-size: .95rem; opacity: 1; color: #3d5a70; margin-top: 12px; }
-:where(body.interior) #sistema .acciones-p { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
-:where(body.interior) #sistema .acciones-p button { width: 100%; padding-inline: 12px; }
-:where(body.interior) #sistema .acciones-p button[data-asesor] { background: var(--texto); color: #fff; }
-:where(body.interior) #sistema .galeria { grid-template-columns: 28% minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 12px; min-height: 0; }
-:where(body.interior) #sistema .galeria .izq { display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 12px; min-height: 0; }
-:where(body.interior) #sistema .galeria img, :where(body.interior) #sistema .pantalla { width: 100%; height: 100%; min-height: 0; border-radius: 26px; }
-:where(body.interior) #sistema .galeria .captura { height: 100%; background: #fff; }
-:where(body.interior) #sistema .izq img:first-child, :where(body.interior) #sistema .izq img:last-child { height: 100%; max-height: none; }
-
+/* tarjetas de cada sistema (estilo en inicio.css) */
+#sistema .sis-lista { margin-top: 72px; }
 @media (max-width: 46rem) {
   .trip .cards, .trip .cards.dos { grid-template-columns: minmax(0, 26rem); justify-content: center; }
 }
-@media (max-width: 56rem) {
-  .trip { border-radius: 28px; }
-  :where(body.interior) #sistema [data-proyectos] { margin-top: 56px; }
-  :where(body.interior) #sistema .marco { position: static; height: auto; margin-bottom: 16px; }
-  :where(body.interior) #sistema .proyecto { display: flex; flex-direction: column; height: auto; top: 0; transform: none !important; border-radius: 28px; padding: 8px; }
-  :where(body.interior) #sistema .proyecto-cab, :where(body.interior) #sistema .galeria img, :where(body.interior) #sistema .pantalla { border-radius: 22px; }
-  :where(body.interior) #sistema .acciones-p { margin-top: 0; }
-  :where(body.interior) #sistema .galeria { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
-  :where(body.interior) #sistema .galeria .izq { grid-template-columns: 1fr 1fr; grid-template-rows: 8rem; }
-  :where(body.interior) #sistema .galeria .captura { height: auto; aspect-ratio: 700 / 464; }
-  :where(body.interior) #sistema .izq img:first-child, :where(body.interior) #sistema .izq img:last-child { height: 100%; }
-  :where(body.interior) #sistema .pantalla { height: auto; }
-}
-
-/* inicio: color detrás del vidrio en los bloques de funciones */
-:where(body:not(.interior)) #sistema .extras, :where(body:not(.interior)) #sistema [data-panel="local"] > .rejilla { background: linear-gradient(150deg, #e3f3fd, #f3f6f9 45%, #d9eefc); }
