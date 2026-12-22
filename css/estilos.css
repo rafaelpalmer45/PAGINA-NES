@@ -454,3 +454,11 @@ body:has(.nav:not(.oculta)) .submenu.fijo { top: 78px; }
 .bolsa b[hidden] { display: none; }
 @media (max-width: 639px) { .nav { font-size: .7rem; } .nav a { padding: 0 5px; } .nav .logo { padding: 0 4px; } .nav .logo img { width: 34px; } .nav .bolsa { width: 40px; height: 40px; padding: 0; } }
 @media (max-width: 359px) { .nav { font-size: .6rem; } .nav a { padding: 0 3px; } .nav .logo img { width: 28px; } .nav .bolsa { width: 34px; height: 34px; } }
+
+/* menú un poco más abajo */
+.nav { top: 30px; }
+.cabecera { height: 106px; }
+.hero { padding-top: 98px; }
+.nav.oculta:not(:focus-within) { transform: translateY(calc(-100% - 42px)); }
+body:has(.nav:not(.oculta)) .submenu.fijo { top: 96px; }
+@media (max-width: 639px) { .nav { top: 18px; } }
