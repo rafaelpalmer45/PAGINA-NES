@@ -185,9 +185,12 @@
     }
 
     if (parrafo) {
-      // offset ['start 0.8', 'end 0.2']
+      // empieza con el párrafo al 80% de la pantalla y termina al llegar al 20%,
+      // o antes si la página se acaba (la sección es la última del inicio)
       const r = parrafo.getBoundingClientRect();
-      const avance = limitar((alto * 0.8 - r.top) / (r.height + alto * 0.6));
+      const resto = document.documentElement.scrollHeight - alto - scrollY;
+      const meta = Math.max(alto * 0.2 - r.height, r.top - resto);
+      const avance = limitar((alto * 0.8 - r.top) / Math.max(1, alto * 0.8 - meta)) * 1.06;
       letras.forEach((l, i) => {
         const inicio = i / letras.length - 0.1, fin = i / letras.length + 0.05;
         l.style.opacity = calma.matches ? 1 : 0.2 + 0.8 * limitar((avance - inicio) / (fin - inicio));
