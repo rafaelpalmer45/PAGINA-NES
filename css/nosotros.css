@@ -1,0 +1,44 @@
+/* solo la página Nosotros */
+.interior .nosotros { min-height: 72svh; }
+
+.sedes { position: relative; isolation: isolate; padding: 24px 16px 96px; }
+/* manchas de color detrás: sin ellas el vidrio no se nota */
+.sedes::before { content: ''; position: absolute; inset: 0; z-index: -1; background:
+  radial-gradient(38% 40% at 22% 30%, rgb(34 184 240 / .45), transparent 70%),
+  radial-gradient(36% 42% at 76% 68%, rgb(0 134 195 / .34), transparent 70%),
+  radial-gradient(26% 26% at 66% 22%, rgb(253 141 0 / .2), transparent 70%); }
+
+.sedes-caja { max-width: 68rem; margin: 0 auto; display: grid; gap: 32px; padding: 28px 20px; border-radius: 36px; border: 1px solid rgb(255 255 255 / .9); background: linear-gradient(140deg, rgb(255 255 255 / .62), rgb(255 255 255 / .28));
+  -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%);
+  box-shadow: 0 30px 70px -36px rgb(7 49 79 / .45), 0 0 0 1px rgb(0 134 195 / .12), inset 0 1px 0 #fff; }
+.sedes h2 { font-family: 'Montserrat', sans-serif; font-weight: 900; text-transform: uppercase; line-height: 1.05; font-size: clamp(2rem, 4.5vw, 3.4rem); }
+.sedes-texto p { font-weight: 300; margin: 12px 0 24px; }
+.sedes-lista { list-style: none; display: grid; gap: 10px; }
+.sedes-lista button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; text-align: left; padding: 14px 20px; border-radius: 20px; border: 1px solid rgb(255 255 255 / .95); background: rgb(255 255 255 / .55); box-shadow: 0 10px 24px -18px rgb(7 49 79 / .5); transition: transform 160ms var(--salida), background-color 200ms ease; }
+.sedes-lista button:active { transform: scale(.98); }
+.sedes-lista b { display: block; font-weight: 600; font-size: 1.1rem; }
+.sedes-lista small { display: block; font-weight: 300; }
+.sedes-lista svg { width: 22px; height: 22px; flex: none; fill: none; stroke: var(--azul); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.sedes-mapa { order: -1; }
+.sedes-mapa svg { width: 100%; height: auto; stroke: none; max-width: 440px; margin: 0 auto; overflow: visible; filter: drop-shadow(0 18px 22px rgb(7 49 79 / .2)); }
+.deptos path { fill: url(#vidrio); stroke: rgb(0 134 195 / .45); stroke-width: 1.4; stroke-linejoin: round; }
+.depto-sede path { fill: url(#sede); fill-opacity: .72; stroke: #fff; stroke-width: 2.5; stroke-linejoin: round; transition: fill-opacity 200ms ease; }
+.pin .punto { fill: #FD8D00; stroke: #fff; stroke-width: 4; }
+.pin .onda { fill: none; stroke: #FD8D00; stroke-width: 3; animation: onda 2.4s cubic-bezier(.23, 1, .32, 1) calc(var(--i) * .5s) infinite both; }
+.pin rect { fill: rgb(255 255 255 / .86); stroke: #fff; stroke-width: 1.5; }
+.pin text { fill: #07314F; font-weight: 600; font-size: 30px; }
+@keyframes onda { from { r: 12px; opacity: .9; } to { r: 40px; opacity: 0; } }
+
+/* al señalar una ciudad de la lista se enciende en el mapa */
+.sedes-caja:has([data-sede="lima"] button:is(:hover, :focus-visible)) .depto-sede[data-sede="lima"] path,
+.sedes-caja:has([data-sede="arequipa"] button:is(:hover, :focus-visible)) .depto-sede[data-sede="arequipa"] path,
+.sedes-caja:has([data-sede="cajamarca"] button:is(:hover, :focus-visible)) .depto-sede[data-sede="cajamarca"] path { fill-opacity: 1; }
+@media (hover: hover) and (pointer: fine) { .sedes-lista button:hover { background: rgb(255 255 255 / .92); } }
+
+@media (min-width: 800px) {
+  .sedes-caja { grid-template-columns: 1fr 1.15fr; align-items: center; padding: 48px; }
+  .sedes-mapa { order: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .pin .onda { animation: none; opacity: 0; } }
+@media (prefers-reduced-transparency: reduce) { .sedes-caja { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; } }
