@@ -18,7 +18,6 @@
     <dialog class="modal" id="asesores" aria-label="Asesores"></dialog>
     <dialog class="modal ancho" id="categoria" aria-label="Modelos"></dialog>
     <dialog class="cajon" id="ficha" aria-label="Detalle del producto"></dialog>
-    <dialog class="cajon" id="carrito" aria-label="Carrito"></dialog>
     <dialog class="modal ancho" id="comparador" aria-label="Comparación"></dialog>
     <dialog class="modal garantia" id="garantia" aria-label="Garantía">${cerrar}
       <h2>Garantía y soporte</h2>
@@ -27,7 +26,7 @@
       <h3>No cubre</h3><ul><li>Golpes, humedad, insectos o suciedad interna.</li><li>Manipulación por terceros o sellos alterados.</li><li>Mala instalación eléctrica o uso inadecuado.</li></ul>
       <h3>Cómo usarla</h3><p>Escríbenos y te indicamos cómo enviar el equipo. El envío al centro técnico lo asume el cliente.</p>
     </dialog>
-    <button class="bolsa" data-carrito hidden aria-label="Abrir carrito"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg><b data-contador>0</b></button>
+    <a class="bolsa" href="carrito.html" aria-label="Ver carrito"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg><b data-contador>0</b></a>
     <p class="aviso" popover="manual" role="status"></p>`);
 
   let tAviso;
@@ -92,15 +91,26 @@
     const total = carrito.reduce((s, l) => s + datos(l).v.precio * l.n, 0);
     const resumen = carrito.map((l) => { const { p, v } = datos(l); return `- ${l.n} × ${p.nombre}${v.nombre ? ` (${v.nombre})` : ''}: ${soles(v.precio * l.n)}`; }).join('\n');
     $('[data-contador]').textContent = unidades;
-    $('.bolsa').hidden = !unidades;
-    $('#carrito').innerHTML = `${cerrar}<h2>Tu carrito</h2>${!carrito.length ? '<p class="suave">Todavía no agregaste equipos.</p>' : `
-      <ul class="lineas">${carrito.map((l, i) => { const { p, v } = datos(l); return `<li><img src="${p.imgs[0]}" alt="">
-        <div>${p.nombre}<small>${v.nombre ? v.nombre + ' · ' : ''}${soles(v.precio)}</small>
-        <span class="cantidad"><button data-menos="${i}" aria-label="Quitar una unidad">−</button><output>${l.n}</output><button data-mas="${i}" aria-label="Agregar una unidad">+</button></span></div></li>`; }).join('')}</ul>
-      <div class="total-carrito"><span>Total</span><span>${soles(total)}</span></div>
-      <div class="pila"><a class="contacto" style="text-align:center" href="${tienda}/cart/${carrito.map((l) => `${l.vid}:${l.n}`).join(',')}" target="_blank" rel="noopener">Pagar en línea</a>
-      <a class="fantasma" style="text-align:center" href="${wa(numeroPedidos, `Hola, quiero pedir:\n${resumen}\nTotal: ${soles(total)}`)}" target="_blank" rel="noopener">Pedir por WhatsApp</a></div>
-      <p class="suave">El pago se completa en la tienda segura de posnes.com.</p>`}`;
+    $('.bolsa').setAttribute('aria-label', `Ver carrito, ${unidades} ${unidades === 1 ? 'producto' : 'productos'}`);
+    const carro = $('[data-carro]'); // solo existe en carrito.html
+    if (!carro) return;
+    $('.bolsa').hidden = true;
+    carro.innerHTML = !carrito.length ? `<div class="carro-vacio"><p>Todavía no agregaste equipos.</p><a class="contacto" href="equipos.html">Ver equipos</a></div>` : `
+      <div class="carro">
+        <ul class="lineas">${carrito.map((l, i) => { const { p, v } = datos(l); return `<li><img src="${p.imgs[0]}" alt="">
+          <div><b>${p.nombre}</b><small>${v.nombre ? v.nombre + ' · ' : ''}${soles(v.precio)} c/u</small>
+          <span class="cantidad"><button data-menos="${i}" aria-label="Quitar una unidad de ${p.nombre}">−</button><output>${l.n}</output><button data-mas="${i}" aria-label="Agregar una unidad de ${p.nombre}">+</button>
+          <button class="quitar" data-quitar="${i}" aria-label="Quitar ${p.nombre} del carrito">Quitar</button></span></div>
+          <strong>${soles(v.precio * l.n)}</strong></li>`; }).join('')}</ul>
+        <aside class="pago" aria-label="Resumen y pago">
+          <h2>Resumen</h2>
+          <div class="total-carrito"><span>Total</span><span>${soles(total)}</span></div>
+          <div class="pila"><a class="contacto" href="${tienda}/cart/${carrito.map((l) => `${l.vid}:${l.n}`).join(',')}" target="_blank" rel="noopener">Pagar en línea</a>
+          <a class="fantasma" href="${wa(numeroPedidos, `Hola, quiero pedir:\n${resumen}\nTotal: ${soles(total)}`)}" target="_blank" rel="noopener">Pedir por WhatsApp</a></div>
+          <p class="suave">Pagas con Mercado Pago en la pantalla de pago de posnes.com. Ahí ingresas tus datos de envío y de pago.</p>
+          <a class="enlace-seguir" href="equipos.html">Seguir comprando</a>
+        </aside>
+      </div>`;
   };
   const cambiar = () => { guardar('nes-carrito', carrito); pintarCarrito(); };
   const agregar = (id, vid, origen) => {
@@ -142,7 +152,7 @@
     const d = t.dataset;
     if ('cerrar' in d) t.closest('dialog').close();
     else if ('asesor' in d) { $$('dialog[open]').forEach((x) => x.close()); pedirAsesor(d.asesor); }
-    else if ('carrito' in d) $('#carrito').showModal();
+    else if (d.quitar) { carrito.splice(+d.quitar, 1); cambiar(); }
     else if ('garantia' in d) $('#garantia').showModal();
     else if (d.ficha) abrirFicha(d.ficha);
     else if (d.agregar) agregar(d.agregar, undefined, t);
@@ -164,4 +174,8 @@
   const calma = matchMedia('(prefers-reduced-motion: reduce)');
   Object.assign(window.NES, { $, $$, soles, abrirCategoria, porId, calma, tarjeta, pintarBandeja });
   pintarCarrito();
+  // si el carrito cambia en otra pestaña o se vuelve con "atrás", se repinta
+  const releer = () => { carrito = leer('nes-carrito').filter((l) => porId(l.id)?.variantes.some((v) => v.vid === l.vid)); pintarCarrito(); };
+  addEventListener('storage', releer);
+  addEventListener('pageshow', (e) => { if (e.persisted) releer(); });
 })();

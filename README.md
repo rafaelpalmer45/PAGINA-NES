@@ -17,6 +17,7 @@ Luego abre http://localhost:5173
 | `equipos.html` | Vitrina que gira y catálogo (`VITRINA` en `js/efectos.js`, `SERVICIOS` en `js/pagina.js`) |
 | `sistema.html` | Tarjetas (`PROYECTOS` en `js/pagina.js`) y planes (en el HTML) |
 | `contacto.html` | Asesores de `js/datos.js` |
+| `carrito.html` | Productos elegidos y pago (Mercado Pago en posnes.com o WhatsApp) |
 
 El menú se repite en las cinco páginas: si cambia, cámbialo en todas.
 
