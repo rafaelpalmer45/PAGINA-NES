@@ -61,6 +61,25 @@
 @media (prefers-reduced-transparency: reduce) { .trip .card, .trip .card.elegido { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; } }
 @media (max-width: 46rem) { .trip .card { min-height: 0; } }
 
+/* el fondo cubre toda la página; las secciones quedan sin caja propia */
+body.interior, body.interior #raiz { background: transparent; }
+body.interior::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(circle at 12% 30%, #9ad8fa 0 9rem, transparent calc(9rem + 1px)), radial-gradient(circle at 90% 78%, #2f95cc 0 10rem, transparent calc(10rem + 1px)), radial-gradient(circle at 82% 12%, rgb(127 208 248 / .55), transparent 24rem), radial-gradient(circle at 8% 92%, rgb(84 189 240 / .45), transparent 26rem), linear-gradient(150deg, #e3f3fd, #f3f6f9 45%, #d9eefc); }
+#sistema.sistema { background: transparent; }
+#sistema .trip { background: none; }
+#sistema .trip::before, #sistema .trip::after { content: none; }
+#sistema .extras, #sistema [data-panel="local"] > .rejilla { background: none; }
+#sistema .extra, #sistema .columna { background: rgb(255 255 255 / .62); border-color: rgb(255 255 255 / .9); -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5); }
+#sistema .proyecto { background: rgb(255 255 255 / .72); border-color: #fff; -webkit-backdrop-filter: blur(28px); backdrop-filter: blur(28px); }
+
+/* precio grande: el número manda, "S/" pequeño arriba */
+.trip .cuota { flex-wrap: wrap; align-items: flex-end; column-gap: 10px; margin-top: 14px; }
+.trip .cuota b { display: flex; align-items: flex-start; gap: 4px; }
+.trip .cuota small { font-size: clamp(1.3rem, 2vw, 1.8rem); font-weight: 600; line-height: 1; margin-top: .55em; color: #0086C3; }
+.trip .cuota strong { font-size: clamp(4.6rem, 8.4vw, 7.5rem); font-weight: 900; line-height: .9; letter-spacing: -.015em; padding-right: .05em; background: linear-gradient(175deg, #12a7ea 10%, #05527a 90%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.trip .cuota span { padding-bottom: .5rem; font-size: 1.05rem; font-weight: 500; }
+.trip .elegido .cuota small { color: #bfe7fd; }
+.trip .elegido .cuota strong { background-image: linear-gradient(175deg, #fff 30%, #a9def9 95%); filter: drop-shadow(0 6px 14px rgb(0 30 60 / .35)); }
+
 .trip.entrance-pending .card { opacity: 0; }
 .trip.entrance-active :is(.card, .panel, .card-copy, h2, .card-copy p, .corner-icon) { will-change: transform, opacity, clip-path; }
 @media (prefers-reduced-motion: reduce) { .trip.entrance-pending .card { opacity: 1; } }
