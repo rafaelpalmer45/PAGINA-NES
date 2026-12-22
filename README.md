@@ -31,6 +31,6 @@ El menú se repite en las cinco páginas: si cambia, cámbialo en todas.
 
 Imágenes pendientes: ver `PEDIDOS-IMAGENES.md`.
 
-## Equipos: tarjetas en tríptico
+## Equipos: escaparate
 
-`js/equipos.js` (con `css/equipos.css`) arma las tarjetas y el filtro del submenú. Los equipos y precios salen de `js/datos.js`.
+`js/equipos.js` (con `css/equipos.css`) muestra un equipo a la vez y filtra con el submenú. Los equipos y precios salen de `js/datos.js`.
