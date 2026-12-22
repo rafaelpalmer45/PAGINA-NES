@@ -48,7 +48,24 @@
 @media (prefers-reduced-motion: reduce) { .trip.entrance-pending .card { opacity: 1; } }
 
 /* detalle de funciones */
-#sistema .extra, #sistema .columna { border: 0; background: #f4f8fb; border-radius: 24px; }
+#sistema .columna { border: 0; background: #f4f8fb; border-radius: 24px; }
+#sistema .extras { gap: clamp(10px, 1.6vw, 20px); background: #f0f0f0; border-radius: 36px; padding: clamp(12px, 2vw, 24px); margin-bottom: 0; }
+#sistema .extra { background: #fff; border: 1px solid #d6ecfa; border-radius: 24px; padding: 8px; box-shadow: 0 14px 30px -18px rgb(29 37 44 / .35); }
+#sistema .extra summary { display: flex; align-items: center; gap: 14px; list-style: none; padding: 16px 18px; border-radius: 18px; background: radial-gradient(circle at 85% 100%, rgb(160 214 246 / .6), transparent 55%), linear-gradient(180deg, #fbfdff, #e6f4fe); }
+#sistema .extra summary::-webkit-details-marker { display: none; }
+#sistema .extra summary::after { content: ""; flex: none; width: 9px; height: 9px; margin-right: 4px; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; transition: rotate 200ms var(--salida); }
+#sistema .extra[open] summary::after { rotate: 225deg; }
+#sistema .extra .corner-icon { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #cfeafb; color: #0086C3; }
+#sistema .extra .spark { display: block; width: 18px; height: 18px; background: currentColor; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+#sistema .extra-titulo { flex: 1; min-width: 0; }
+#sistema .extra-titulo b { display: block; font-size: 1.15rem; font-weight: 600; line-height: 1.15; text-transform: uppercase; }
+#sistema .extra-titulo small { display: block; font-size: .85rem; font-weight: 400; margin-top: 2px; }
+#sistema .extra.exclusiva summary { color: #fff; background: radial-gradient(circle at 85% 100%, rgb(74 190 240 / .55), transparent 55%), linear-gradient(160deg, #0a7fb8, #04547c); }
+#sistema .extra.exclusiva .corner-icon { background: rgb(255 255 255 / .18); color: #fff; }
+#sistema .extra ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: 10px 16px; margin: 0; padding: 16px 12px 12px; }
+#sistema .extra li { position: relative; padding: 0 0 0 26px; font-weight: 400; font-size: .93rem; line-height: 1.3; color: #07314F; }
+#sistema .extra li::before { content: ""; position: absolute; left: 0; top: 1px; width: 16px; height: 16px; border-radius: 50%; background: #cfeafb; }
+#sistema .extra li::after { content: ""; position: absolute; left: 5px; top: 4px; width: 4px; height: 7px; border: solid #006a9c; border-width: 0 2px 2px 0; rotate: 45deg; }
 
 /* tarjetas de cada sistema */
 #sistema [data-proyectos] { margin-top: 88px; }
