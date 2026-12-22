@@ -162,6 +162,6 @@
   });
 
   const calma = matchMedia('(prefers-reduced-motion: reduce)');
-  Object.assign(window.NES, { $, $$, soles, abrirCategoria, porId, calma });
+  Object.assign(window.NES, { $, $$, soles, abrirCategoria, porId, calma, tarjeta, pintarBandeja });
   pintarCarrito();
 })();
