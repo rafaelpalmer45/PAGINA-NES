@@ -1,4 +1,4 @@
-// Catálogo NES. Precios en soles, tomados de posnes.com el 22/12/2026.
+// Catálogo NES. Precios en soles: posnes.com (22/12/2026) y el catálogo POS NES 2026, que manda si difieren.
 // Para cambiar un precio o agregar un equipo, edita solo este archivo.
 // "vid" es el ID de variante de Shopify: con él funciona "Pagar en línea".
 // Los equipos con vid "cat-…" vienen del catálogo y aún no están en Shopify: se piden por WhatsApp.
@@ -47,7 +47,7 @@ window.NES = (() => {
       ['impresora-de-tickets-nes-58mm-1', 'impresora-de-tickets-nes-58mm-2'], [[41933834354775, 'Blanco', 499]],
       { 'Papel': 'Hasta 80 mm, ticket y sticker', 'Velocidad': '180 mm/s', 'Conectividad': 'USB + Bluetooth', 'Resolución': '203 dpi', 'Compatible': 'Windows y Android' }),
     p('hl2200', 'impresoras', 'Impresora dual HL-2200 58 mm', 'Tickets y stickers de 58 mm con Bluetooth.',
-      [`${I}-bluetooth-dual-hq201-58mm-copia-1`, `${I}-bluetooth-dual-hq201-58mm-copia-2`], [[41935566405719, '', 219]],
+      [`${I}-bluetooth-dual-hq201-58mm-copia-1`, `${I}-bluetooth-dual-hq201-58mm-copia-2`], [[41935566405719, '', 319]],
       { 'Papel': '58 mm, ticket y sticker', 'Velocidad': '76 mm/s', 'Conectividad': 'USB + Bluetooth', 'Resolución': '203 dpi', 'Compatible': 'Windows y Android' }),
     p('netum', 'impresoras', 'Impresora Bluetooth Netum 58 mm', 'Ticketera inalámbrica con batería, para vender en cualquier parte.',
       [`${I}-nes-58mm-copia-1`], [[41933925843031, '', 199]],
@@ -56,7 +56,7 @@ window.NES = (() => {
       [`${I}-nes-230-80mm-copia-1`], [[41933920763991, '', 199]],
       { 'Papel': '58 mm', 'Velocidad': '90 mm/s', 'Corte': 'Manual', 'Resolución': '203 dpi', 'Gaveta': 'Puerto RJ11', 'Compatible': 'Windows' }),
     p('hq201', 'impresoras', 'Impresora portátil HQ201 58 mm', 'Portátil y dual: ticket y sticker desde el celular.',
-      [`${I}-impresora-dual-hq201-58mm-1`, `${I}-impresora-dual-hq201-58mm-2`], [[41934661386327, '', 129]],
+      [`${I}-impresora-dual-hq201-58mm-1`, `${I}-impresora-dual-hq201-58mm-2`], [[41934661386327, '', 199]],
       { 'Papel': '58 mm, ticket y sticker', 'Velocidad': '70 mm/s', 'Conectividad': 'USB + Bluetooth', 'Resolución': '203 dpi', 'Compatible': 'Windows y Android' }),
 
     p('portatil-80', 'impresoras', 'Impresora portátil 80 mm', 'Ticket y sticker de 80 mm con batería, para llevar.',
@@ -64,13 +64,13 @@ window.NES = (() => {
       { 'Papel': 'Hasta 80 mm, ticket y sticker', 'Velocidad': '100 mm/s', 'Conectividad': 'USB + Bluetooth', 'Resolución': '203 dpi', 'Batería': '7.4 V 2200 mAh' }),
 
     p('2d-ina', 'lectores', 'Lector inalámbrico 2D', 'Lee códigos de barras y QR sin cable.',
-      [`${L}-inalambrico-li1-li2-copia-1-1`], [[43934516052055, '', 169]],
+      [`${L}-inalambrico-li1-li2-copia-1-1`], [[43934516052055, '', 199]],
       { 'Lee': '1D y QR (2D)', 'Conexión': 'Inalámbrica, receptor USB', 'Distancia': '10 a 520 mm', ...lecturaComun }),
     p('2d-ala', 'lectores', 'Lector alámbrico 2D', 'Códigos de barras y QR, se conecta y funciona.',
       [`${L}-alambrico-l1-l2-copia-2-1`, `${L}-alambrico-l1-l2-copia-2-2`], [[43934506451031, '', 129]],
       { 'Lee': '1D y QR (2D)', 'Conexión': 'USB, cable de 1 m', ...lecturaComun }),
     p('2d-mesa', 'lectores', 'Lector 2D alámbrico de mostrador', 'Lectura a manos libres: solo pasa el producto.',
-      [`${L}-de-codigos-1d-2d-inalambrico-n-60-copia-1`], [[41941878767703, '', 299]],
+      [`${L}-de-codigos-1d-2d-inalambrico-n-60-copia-1`], [[41941878767703, '', 269]],
       { 'Lee': '1D y QR (2D)', 'Conexión': 'USB', 'Distancia': '10 a 520 mm', ...lecturaComun }),
     p('1d-ina', 'lectores', 'Lector inalámbrico 1D', 'Escáner láser sin cable para códigos de barras.',
       [`${L}-de-codigos-alambrico-nes-l1-1`], [[40612691279959, '', 169]],
@@ -79,7 +79,7 @@ window.NES = (() => {
       [`${L}-inalambrico-li1-li2-copia-1`], [[41941862514775, '', 109]],
       { 'Lee': '1D (barras)', 'Conexión': 'USB, cable de 1 m', ...lecturaComun }),
     p('anillo', 'lectores', 'Anillo lector inalámbrico 1D', 'Escanea con las manos libres, en almacén o reparto.',
-      [`${L}-alambrico-l1-l2-copia-1-1`], [[42458653425751, '', 249]],
+      [`${L}-alambrico-l1-l2-copia-1-1`], [[42458653425751, '', 299]],
       { 'Lee': '1D (barras)', 'Conexión': '2.4G, Bluetooth y cable USB', 'Batería': '360 mAh, hasta 12 h', 'Compatible': 'Windows, Android e iOS' }),
 
     p('l5', 'lectores', 'Lector L5 de mostrador', 'Lee códigos de barras y QR a manos libres.',
