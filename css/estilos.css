@@ -230,7 +230,7 @@ button, .contacto, .fantasma { -webkit-user-select: none; user-select: none; -we
 @media (max-width: 639px) { .bolsa { padding: 8px 12px; font-size: .85rem; } }
 
 /* 1. vitrina guiada por scroll */
-.vitrina { height: 450vh; position: relative; }
+.vitrina { height: 380vh; position: relative; }
 .escena-v { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; }
 .disco { position: absolute; inset: 0; }
 .aro { position: absolute; left: var(--cx); top: var(--cy); width: calc(var(--r) * 2); height: calc(var(--r) * 2); translate: -50% -50%; border-radius: 50%; border: 1px solid rgb(1 100 160 / .18); box-shadow: 0 0 0 56px rgb(34 184 240 / .04); }
@@ -275,7 +275,7 @@ button, .contacto, .fantasma { -webkit-user-select: none; user-select: none; -we
 .bolsa b { position: absolute; top: -6px; right: -6px; }
 
 @media (max-width: 799px) {
-  .vitrina { height: 420vh; }
+  .vitrina { height: 350vh; }
   .info-v { left: 20px; right: 20px; top: 40px; translate: none; width: auto; text-align: center; }
   .info-v h3 { justify-content: center; font-size: 2.1rem; min-height: 2em; }
   .linea-v { margin: 8px auto 12px; font-size: .9rem; min-height: 6em; }
@@ -418,5 +418,6 @@ a.bolsa { color: var(--texto); text-decoration: none; }
 /* rueda de equipos: cada foto es un enlace a su categoría */
 .precio-v { display: none; }
 a.plato-v { cursor: pointer; }
+.acciones-v a { text-decoration: none; }
 .plato-v img { transition: scale 250ms var(--salida); }
 @media (hover: hover) and (pointer: fine) { a.plato-v:hover img { scale: 1.06; } }
