@@ -29,30 +29,40 @@
 
   /* ---------- 5. sistema ---------- */
   const PROYECTOS = [
-    { rubro: 'Tiendas y supermercados', nombre: 'NES Corp Tiendas', linea: 'Códigos de barras, inventario por categorías, proveedores y ventas rápidas.', tono: '#0189C7',
-      fotos: ['tienda-1', 'tienda-2'], captura: 'tiendas', alt: 'Pantalla de ventas con el catálogo de productos', caja: 'Caja 1', items: [['Gaseosa 500 ml', 3.5], ['Arroz 1 kg', 4.8], ['Aceite 1 L', 11.5], ['Pan de molde', 8.9], ['Leche', 4.2], ['Detergente', 9.9]] },
-    { rubro: 'Restaurantes, bares y cafeterías', nombre: 'NES Corp Restaurantes', linea: 'Mesas, cocina, menú digital, comandas e inventario de ingredientes.', tono: '#02873A',
-      fotos: ['rest-1', 'rest-2'], captura: 'restaurantes', alt: 'Pantalla de ventas con las mesas libres', caja: 'Mesa 4', items: [['Menú del día', 14], ['Lomo saltado', 26], ['Ceviche', 28], ['Chicha 1 L', 12], ['Café', 6], ['Postre', 9]] },
-    { rubro: 'Emprendedores', nombre: 'NES GO', linea: 'Empieza con lo esencial y agrega módulos mientras tu negocio crece.', tono: '#B35F00',
-      fotos: ['go-1', 'go-2'], caja: 'Mi negocio', items: [['Polo básico', 25], ['Gorra', 18], ['Mochila', 65], ['Taza', 15], ['Llavero', 6], ['Cuaderno', 9]] },
+    { rubro: 'Sistema web · Tiendas y supermercados', nombre: 'NES Corp Tiendas', linea: 'Códigos de barras, inventario por categorías, proveedores y ventas rápidas.', tono: '#0189C7',
+      plan: 'web', fotos: ['tienda-1', 'tienda-2'], captura: 'tiendas', alt: 'Pantalla de ventas con el catálogo de productos' },
+    { rubro: 'Sistema web · Restaurantes, bares y cafeterías', nombre: 'NES Corp Restaurantes', linea: 'Mesas, cuentas, comandas, precuenta e inventario.', tono: '#02873A',
+      plan: 'web', fotos: ['rest-1', 'rest-2'], captura: 'restaurantes', alt: 'Pantalla de ventas con las mesas libres' },
+    { rubro: 'Sistema de facturación local', nombre: 'NES Sistema Local', linea: 'Vende con y sin internet y compra tus comprobantes en planes prepago.', tono: '#B35F00',
+      plan: 'local', fotos: ['local-1', 'local-2'], funciones: [
+        ['Facturación electrónica', 'Boletas, facturas y notas de venta.'],
+        ['Ventas con y sin internet', 'Sincroniza al recuperar la conexión.'],
+        ['Inventario y almacén', 'Stock en tiempo real y kardex valorizado.'],
+        ['Caja y reportes', 'Apertura, cierre, arqueo y ganancias.'],
+      ] },
   ];
   const zona = $('[data-proyectos]');
-  zona.innerHTML = PROYECTOS.map((p, i) => {
-    const venta = p.items.slice(0, 3), total = venta.reduce((s, [, v]) => s + v, 0);
-    return `<div class="marco"><article class="proyecto" style="--i:${i};--tono:${p.tono}">
+  zona.innerHTML = PROYECTOS.map((p, i) => `<div class="marco"><article class="proyecto" style="--i:${i};--tono:${p.tono}">
       <div class="proyecto-cab"><span class="numero">${String(i + 1).padStart(2, '0')}</span>
         <div><small>${p.rubro}</small><h3>${p.nombre}</h3><p>${p.linea}</p></div>
-        <button class="fantasma" data-asesor="${p.nombre}">Cotizar sistema</button></div>
+        <span class="acciones-p"><button class="fantasma" data-plan="${p.plan}">Ver planes</button>
+        <button class="fantasma" data-asesor="${p.nombre}">Cotizar sistema</button></span></div>
       <div class="galeria">
         <div class="izq">${p.fotos.map((f) => `<img src="assets/foto/${f}.jpg" alt="" loading="lazy">`).join('')}</div>
-        ${p.captura ? `<img class="captura" src="assets/sistema/${p.captura}.webp" alt="${p.alt}" width="700" height="464" loading="lazy">` : `<div class="pantalla" aria-label="Vista ilustrativa del sistema">
-          <header>${p.nombre} <span>${p.caja}</span></header>
-          <div class="teclas">${p.items.map(([n, v]) => `<span>${n}<b>${soles(v)}</b></span>`).join('')}</div>
-          <div class="cuenta">${venta.map(([n, v]) => `<span><i>1 × ${n}</i><i>${soles(v)}</i></span>`).join('')}
-            <span class="total"><i>Total</i><i>${soles(total)}</i></span><em>Emitir boleta electrónica</em></div>
-        </div>`}
-      </div></article></div>`;
-  }).join('');
+        ${p.captura ? `<img class="captura" src="assets/sistema/${p.captura}.webp" alt="${p.alt}" width="700" height="464" loading="lazy">`
+    : `<ul class="pantalla">${p.funciones.map(([n, d]) => `<li><b>${n}</b>${d}</li>`).join('')}</ul>`}
+      </div></article></div>`).join('');
+
+  /* ---------- planes: web o local ---------- */
+  const elegirPlan = (cual) => {
+    $$('[data-tab]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.tab === cual));
+    $$('[data-panel]').forEach((x) => { x.hidden = x.dataset.panel !== cual; });
+  };
+  $('#sistema').addEventListener('click', (e) => {
+    const tab = e.target.closest('[data-tab]'), ver = e.target.closest('[data-plan]');
+    if (tab) elegirPlan(tab.dataset.tab);
+    if (ver) { elegirPlan(ver.dataset.plan); $('#planes').scrollIntoView(); }
+  });
 
   /* ---------- FadeIn ---------- */
   const vigia = new IntersectionObserver((entradas) => entradas.forEach((e) => {

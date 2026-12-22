@@ -80,7 +80,52 @@
   <section class="sistema" id="sistema">
     <h2 class="degradado titulo" data-partir>Sistema</h2>
     <div data-proyectos></div>
-    <p class="nota">Capturas de una cuenta de prueba. La pantalla de NES GO es una vista ilustrativa.</p>
+    <p class="nota">Las capturas son del sistema web, en una cuenta de prueba.</p>
+
+    <div class="planes" id="planes">
+      <h3 class="degradado titulo" data-partir>Planes</h3>
+      <div class="tabs" role="group" aria-label="Tipo de sistema">
+        <button data-tab="web" aria-pressed="true">Web · mensual</button>
+        <button data-tab="local" aria-pressed="false">Local · prepago</button>
+      </div>
+      <div data-panel="web">
+        <div class="rejilla">
+        <article class="plan aparece">
+          <h4>Emprende</h4>
+          <ul><li><b>300 comprobantes</b><span>al mes</span></li><li><b>3 usuarios</b></li><li><b>Almacén</b><span>Kardex, devoluciones y stock en tiempo real</span></li><li><b>Capacitación</b><span>Videos tutoriales</span></li></ul>
+          <p class="cuota"><b>S/ 29</b> al mes</p>
+          <p class="anual">S/ 290 al año</p>
+          <button class="fantasma" data-asesor="Sistema web, plan Emprende">Quiero este plan</button>
+        </article>
+        <article class="plan elegido aparece">
+          <em>Más elegido</em><h4>Negocio</h4>
+          <ul><li><b>1000 comprobantes</b><span>al mes</span></li><li><b>10 usuarios</b></li><li><b>Almacén</b><span>Lo de Emprende y funciones adicionales</span></li><li><b>Capacitación</b><span>Chat y Meet grupal</span></li></ul>
+          <p class="cuota"><b>S/ 59</b> al mes</p>
+          <p class="anual">S/ 390 al año</p>
+          <button class="contacto" data-asesor="Sistema web, plan Negocio">Quiero este plan</button>
+        </article>
+        <article class="plan aparece">
+          <h4>Empresa</h4>
+          <ul><li><b>Comprobantes ilimitados</b></li><li><b>Usuarios ilimitados</b></li><li><b>Almacén</b><span>Lo de Negocio y funciones exclusivas</span></li><li><b>Capacitación</b><span>Personalizada</span></li><li><b>Multisucursal</b><span>1 negocio, 2 sedes</span></li></ul>
+          <p class="cuota"><b>S/ 69</b> al mes</p>
+          <p class="anual">S/ 490 al año</p>
+          <button class="fantasma" data-asesor="Sistema web, plan Empresa">Quiero este plan</button>
+        </article>
+        </div>
+        <div class="extras"><details class="extra"><summary>Funciones adicionales (plan Negocio)</summary><ul><li>Reportes y registro de ventas</li><li>Accesos separados para administrador, cajero y vendedor</li><li>Historial de comprobantes</li><li>Apertura y cierre de caja</li><li>Panel principal</li><li>Descuentos y promociones</li><li>Reportes de utilidad</li><li>Registro de series y lotes</li><li>Historial de precios</li><li>Crédito a cuenta</li><li>Integración con balanzas NES</li></ul></details><details class="extra"><summary>Funciones exclusivas (plan Empresa)</summary><ul><li>Todas las funciones adicionales</li><li>Alertas de stock mínimo</li><li>Alertas de vencimiento</li><li>Reporte de productos sin movimiento</li><li>Productos más vendidos</li><li>Multisucursal</li><li>Precios diferenciados por caja o paquete</li><li>Reportes automáticos</li><li>Facturación recurrente a clientes</li><li>Notificaciones inteligentes</li></ul></details></div>
+      </div>
+      <div data-panel="local" hidden>
+        <div class="rejilla dos">
+        <article class="plan prepago aparece"><h4>3000 comprobantes</h4><p>Entre boletas y facturas</p><p class="cuota"><b>S/ 29</b></p><button class="fantasma" data-asesor="Sistema local, 3000 comprobantes">Quiero este plan</button></article>
+        <article class="plan prepago aparece"><h4>5000 comprobantes</h4><p>Entre boletas y facturas</p><p class="cuota"><b>S/ 59</b></p><button class="fantasma" data-asesor="Sistema local, 5000 comprobantes">Quiero este plan</button></article>
+        </div>
+        <div class="rejilla">
+        <section class="columna aparece"><h4>Facturación<small>Electrónica</small></h4><ul><li><b>Facturación electrónica</b><span>Boletas, facturas y notas de venta</span></li><li><b>Ventas con y sin internet</b><span>Sincroniza al recuperar la conexión</span></li><li><b>Venta inteligente</b><span>Cobro dividido</span></li><li><b>Créditos y promociones</b><span>Descuentos y precios mayoristas</span></li><li><b>Gestión para restaurantes</b><span>Cuentas, comandas y precuenta</span></li><li><b>Ventas flexibles</b><span>Por unidad, peso y combos</span></li><li><b>Control tributario</b><span>Certificados y descarga de archivos</span></li><li><b>Gestión de clientes</b><span>Registro y consulta automática de DNI y RUC</span></li></ul></section>
+        <section class="columna aparece"><h4>Inventario<small>Almacén y control</small></h4><ul><li><b>Stock en tiempo real</b><span>Registro de ingresos y salidas</span></li><li><b>Kardex valorizado</b><span>Historial de movimientos y valorizaciones</span></li><li><b>Notificaciones inteligentes</b><span>Stock mínimo y próximos a vencer</span></li><li><b>Catálogo de productos</b><span>Categorías, marcas, imágenes y filtros</span></li><li><b>Carga masiva desde Excel</b><span>Registro de productos y lotes</span></li><li><b>Gestión de proveedores</b><span>Reportes de compras por proveedor</span></li><li><b>Integración con equipos</b><span>Impresoras térmicas, gavetas, balanzas y más</span></li></ul></section>
+        <section class="columna aparece"><h4>Administración<small>Finanzas y reportes</small></h4><ul><li><b>Control de caja</b><span>Apertura, cierre, arqueo, ingresos y egresos</span></li><li><b>Reportes de ventas</b><span>Ganancias, ticket promedio, medios de pago y más vendidos</span></li><li><b>Reportes de inventario</b><span>Existencias, valorización, vencimientos y movimientos</span></li><li><b>Reportes tributarios</b><span>Detalle de ventas, IGV y comprobantes electrónicos</span></li><li><b>Exportación de información</b><span>PDF, Excel y otros formatos</span></li><li><b>Usuarios y permisos</b><span>Roles y accesos personalizados</span></li><li><b>Soporte y asistencia</b><span>Soporte remoto temporal autorizado por el cliente y avisos de novedades en el sistema</span></li></ul></section>
+        </div>
+      </div>
+    </div>
   </section>
 </main>
 <div class="vista" aria-hidden="true"><img alt=""></div>

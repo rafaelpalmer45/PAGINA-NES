@@ -16,7 +16,7 @@ Luego abre http://localhost:5173
 | Videos | `.franja` | 21 clips en `assets/video/` |
 | Nosotros | `#nosotros` | Texto que se ilumina al bajar, garantía |
 | Equipos | `#equipos`, `#catalogo` | Vitrina (`VITRINA` en `js/efectos.js`) y lista `SERVICIOS` en `js/pagina.js` |
-| Sistema | `#sistema` | Lista `PROYECTOS` en `js/pagina.js` |
+| Sistema | `#sistema`, `#planes` | Lista `PROYECTOS` en `js/pagina.js`; precios y funciones de los planes en `index.html` |
 
 - Estilos: `css/estilos.css`
 - Efectos (carrusel con scroll, texto por letras, odómetro, botón magnético, imagen al pasar el cursor, vuelo al carrito): `js/efectos.js`
