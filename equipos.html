@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/estilos.css">
-  <link rel="stylesheet" href="css/anillo.css">
+  <link rel="stylesheet" href="css/equipos.css">
 </head>
 <body class="interior">
 <header class="cabecera">
@@ -31,34 +31,13 @@
     <a href="#gavetas">Gavetas de dinero</a>
     <a href="#combos">Combos</a>
   </nav>
-  <section class="vista-cat" id="vista-cat" hidden></section>
-
-  <!-- 4. EQUIPOS: vitrina que gira con el scroll y catálogo -->
-  <section class="vitrina" id="equipos" aria-label="Equipos destacados">
-    <div class="escena-v">
-      <div class="disco" data-disco><i class="aro"></i></div>
-      <div class="info-v">
-        <h3 data-v-nombre></h3>
-        <p class="linea-v" data-v-linea></p>
-        <p class="precio-v" data-v-precio></p>
-        <div class="acciones-v"><a class="contacto" data-v-ver href="equipos.html">Ver productos</a></div>
-        <div class="puntos-v" data-v-puntos aria-hidden="true"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="equipos" id="catalogo">
-    <h1 class="titulo" data-partir>Equipos</h1>
-    <ol data-servicios></ol>
-  </section>
+  <section class="vista-cat" id="vista-cat"></section>
 
 </main>
-<div class="vista" aria-hidden="true"><img alt=""></div>
 <script src="js/datos.js"></script>
 <script src="js/tienda.js"></script>
 <script src="js/pagina.js"></script>
 <script src="js/efectos.js"></script>
-<script src="js/anillo.js"></script>
 <script src="js/equipos.js"></script>
 </body>
 </html>

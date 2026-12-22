@@ -31,6 +31,6 @@ El menú se repite en las cinco páginas: si cambia, cámbialo en todas.
 
 Imágenes pendientes: ver `PEDIDOS-IMAGENES.md`.
 
-## Equipos: anillo por categoría
+## Equipos: tarjetas en tríptico
 
-`js/equipos.js` maneja el submenú y `js/anillo.js` (con `css/anillo.css`) dibuja el anillo giratorio y el panel de detalle. Los equipos y precios salen de `js/datos.js`.
+`js/equipos.js` (con `css/equipos.css`) arma las tarjetas y el filtro del submenú. Los equipos y precios salen de `js/datos.js`.
