@@ -11,7 +11,7 @@ La página ya funciona con recursos propios. Esto la mejora. Guarda cada archivo
 | Capturas de NES GO | 1 o 2 | Cualquier pantalla principal |
 | Fotos de un restaurante usando el sistema | 2 | Horizontales. Reemplazan `assets/foto/rest-1.jpg` y `rest-2.jpg` |
 
-Hoy las pantallas del sistema son dibujos ilustrativos y las fotos de Restaurantes son de tus videos de tienda.
+Tiendas y Restaurantes ya usan capturas reales (`assets/sistema/`). Falta NES GO, que sigue con un dibujo ilustrativo; las fotos de Restaurantes aún son de tus videos de tienda.
 
 ## 2. Opcional: generar con IA (Higgsfield u otro)
 

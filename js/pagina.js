@@ -30,9 +30,9 @@
   /* ---------- 5. sistema ---------- */
   const PROYECTOS = [
     { rubro: 'Tiendas y supermercados', nombre: 'NES Corp Tiendas', linea: 'Códigos de barras, inventario por categorías, proveedores y ventas rápidas.', tono: '#0189C7',
-      fotos: ['tienda-1', 'tienda-2'], caja: 'Caja 1', items: [['Gaseosa 500 ml', 3.5], ['Arroz 1 kg', 4.8], ['Aceite 1 L', 11.5], ['Pan de molde', 8.9], ['Leche', 4.2], ['Detergente', 9.9]] },
+      fotos: ['tienda-1', 'tienda-2'], captura: 'tiendas', alt: 'Pantalla de ventas con el catálogo de productos', caja: 'Caja 1', items: [['Gaseosa 500 ml', 3.5], ['Arroz 1 kg', 4.8], ['Aceite 1 L', 11.5], ['Pan de molde', 8.9], ['Leche', 4.2], ['Detergente', 9.9]] },
     { rubro: 'Restaurantes, bares y cafeterías', nombre: 'NES Corp Restaurantes', linea: 'Mesas, cocina, menú digital, comandas e inventario de ingredientes.', tono: '#02873A',
-      fotos: ['rest-1', 'rest-2'], caja: 'Mesa 4', items: [['Menú del día', 14], ['Lomo saltado', 26], ['Ceviche', 28], ['Chicha 1 L', 12], ['Café', 6], ['Postre', 9]] },
+      fotos: ['rest-1', 'rest-2'], captura: 'restaurantes', alt: 'Pantalla de ventas con las mesas libres', caja: 'Mesa 4', items: [['Menú del día', 14], ['Lomo saltado', 26], ['Ceviche', 28], ['Chicha 1 L', 12], ['Café', 6], ['Postre', 9]] },
     { rubro: 'Emprendedores', nombre: 'NES GO', linea: 'Empieza con lo esencial y agrega módulos mientras tu negocio crece.', tono: '#B35F00',
       fotos: ['go-1', 'go-2'], caja: 'Mi negocio', items: [['Polo básico', 25], ['Gorra', 18], ['Mochila', 65], ['Taza', 15], ['Llavero', 6], ['Cuaderno', 9]] },
   ];
@@ -45,12 +45,12 @@
         <button class="fantasma" data-asesor="${p.nombre}">Cotizar sistema</button></div>
       <div class="galeria">
         <div class="izq">${p.fotos.map((f) => `<img src="assets/foto/${f}.jpg" alt="" loading="lazy">`).join('')}</div>
-        <div class="pantalla" aria-label="Vista ilustrativa del sistema">
+        ${p.captura ? `<img class="captura" src="assets/sistema/${p.captura}.webp" alt="${p.alt}" width="700" height="464" loading="lazy">` : `<div class="pantalla" aria-label="Vista ilustrativa del sistema">
           <header>${p.nombre} <span>${p.caja}</span></header>
           <div class="teclas">${p.items.map(([n, v]) => `<span>${n}<b>${soles(v)}</b></span>`).join('')}</div>
           <div class="cuenta">${venta.map(([n, v]) => `<span><i>1 × ${n}</i><i>${soles(v)}</i></span>`).join('')}
             <span class="total"><i>Total</i><i>${soles(total)}</i></span><em>Emitir boleta electrónica</em></div>
-        </div>
+        </div>`}
       </div></article></div>`;
   }).join('');
 

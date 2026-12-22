@@ -314,3 +314,7 @@ button, .contacto, .fantasma { -webkit-user-select: none; user-select: none; -we
   .desde { grid-column: 2; text-align: left; }
 }
 @media (prefers-reduced-motion: reduce) { .col > span { transition: none; } }
+
+/* capturas reales del sistema */
+.galeria .captura { width: 100%; height: calc(min(clamp(130px, 16vw, 230px), 22svh) + min(clamp(160px, 22vw, 340px), 30svh) + 12px); object-fit: cover; object-position: left top; background: #F1F4F9; }
+@media (max-width: 639px) { .galeria .captura { height: auto; aspect-ratio: 700 / 464; border-radius: 20px; } }
