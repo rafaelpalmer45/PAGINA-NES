@@ -14,7 +14,7 @@
     ['Combos', ['combos'], 'Impresora, lector y gaveta juntos, listos para abrir caja el mismo día.'],
   ];
   const lista = $('[data-servicios]');
-  lista.innerHTML = SERVICIOS.map(([titulo, cats, desc], i) => {
+  if (lista) lista.innerHTML = SERVICIOS.map(([titulo, cats, desc], i) => {
     const minimo = Math.min(...productos.filter((p) => p.cat === cats[0]).map((p) => p.variantes[0].precio));
     const imagen = productos.find((p) => p.cat === cats[0]).imgs[0];
     return `<li class="aparece" style="--d:${i * 0.1}s"><button class="servicio" data-i="${i}" data-foto-fila="${imagen}">
@@ -22,7 +22,7 @@
       <span><b>${titulo}</b><span class="desc">${desc}</span></span>
       <span class="desde"><small>desde</small>${soles(minimo)}</span></button></li>`;
   }).join('');
-  lista.addEventListener('click', (e) => {
+  lista?.addEventListener('click', (e) => {
     const b = e.target.closest('[data-i]');
     if (b) abrirCategoria(SERVICIOS[b.dataset.i][0], SERVICIOS[b.dataset.i][1]);
   });
@@ -42,7 +42,7 @@
       ] },
   ];
   const zona = $('[data-proyectos]');
-  zona.innerHTML = PROYECTOS.map((p, i) => `<div class="marco"><article class="proyecto" style="--i:${i};--tono:${p.tono}">
+  if (zona) zona.innerHTML = PROYECTOS.map((p, i) => `<div class="marco"><article class="proyecto" style="--i:${i};--tono:${p.tono}">
       <div class="proyecto-cab"><span class="numero">${String(i + 1).padStart(2, '0')}</span>
         <div><small>${p.rubro}</small><h3>${p.nombre}</h3><p>${p.linea}</p></div>
         <span class="acciones-p"><button class="fantasma" data-plan="${p.plan}">Ver planes</button>
@@ -58,11 +58,21 @@
     $$('[data-tab]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.tab === cual));
     $$('[data-panel]').forEach((x) => { x.hidden = x.dataset.panel !== cual; });
   };
-  $('#sistema').addEventListener('click', (e) => {
+  $('#sistema')?.addEventListener('click', (e) => {
     const tab = e.target.closest('[data-tab]'), ver = e.target.closest('[data-plan]');
     if (tab) elegirPlan(tab.dataset.tab);
     if (ver) { elegirPlan(ver.dataset.plan); $('#planes').scrollIntoView(); }
   });
+
+  /* ---------- contacto ---------- */
+  const agenda = $('[data-contacto]');
+  if (agenda) {
+    const saludo = encodeURIComponent('Hola, quiero cotizar un equipo o sistema NES.');
+    agenda.innerHTML = window.NES.asesores.map((a) => `<li class="aparece"><a href="https://wa.me/${a.tel}?text=${saludo}" target="_blank" rel="noopener"><span>${a.nombre}<small>${a.rol} · +51 ${a.tel.slice(2)}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>`).join('');
+    const redes = window.NES.redes;
+    const pares = redes;
+    $('[data-redes]').innerHTML = pares.map(([n, u]) => `<a class="fantasma" href="${u}" target="_blank" rel="noopener">${n}</a>`).join('');
+  }
 
   /* ---------- FadeIn ---------- */
   const vigia = new IntersectionObserver((entradas) => entradas.forEach((e) => {
@@ -72,7 +82,7 @@
 
   /* ---------- imán del retrato ---------- */
   const iman = $('.iman');
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  if (iman && matchMedia('(hover: hover) and (pointer: fine)').matches) {
     addEventListener('mousemove', (e) => {
       if (calma.matches) return;
       const r = iman.parentElement.getBoundingClientRect(), margen = 150, fuerza = 3;
@@ -88,7 +98,7 @@
   const clips = Array.from({ length: 21 }, (_, i) => String(i + 1).padStart(2, '0'));
   const filas = $$('.fila'), franja = $('.franja');
   [clips.slice(0, 11), clips.slice(11)].forEach((grupo, i) => {
-    filas[i].innerHTML = [...grupo, ...grupo, ...grupo]
+    if (filas[i]) filas[i].innerHTML = [...grupo, ...grupo, ...grupo]
       .map((n) => `<video src="assets/video/${n}.mp4" poster="assets/video/${n}.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>`).join('');
   });
   // solo se reproducen los que se ven
@@ -96,38 +106,43 @@
     if (e.isIntersecting && !calma.matches) e.target.play().catch(() => {});
     else e.target.pause();
   }), { rootMargin: '100px' });
-  $$('video', franja).forEach((v) => cine.observe(v));
+  $$('.franja video').forEach((v) => cine.observe(v));
 
   /* ---------- texto letra a letra ---------- */
-  const parrafo = $('[data-letras]'), texto = parrafo.textContent.trim();
-  parrafo.setAttribute('aria-label', texto);
-  parrafo.innerHTML = texto.split(' ').map((p) => `<span class="palabra" aria-hidden="true">${[...p].map((c) => `<i>${c}</i>`).join('')}</span>`).join(' ');
-  const letras = $$('i', parrafo);
+  const parrafo = $('[data-letras]'), texto = parrafo?.textContent.trim();
+  parrafo?.setAttribute('aria-label', texto);
+  if (parrafo) parrafo.innerHTML = texto.split(' ').map((p) => `<span class="palabra" aria-hidden="true">${[...p].map((c) => `<i>${c}</i>`).join('')}</span>`).join(' ');
+  const letras = parrafo ? $$('i', parrafo) : [];
 
   /* ---------- todo lo que depende del scroll ---------- */
-  const marcos = $$('.marco', zona);
+  const marcos = zona ? $$('.marco', zona) : [];
   const limitar = (x) => Math.min(1, Math.max(0, x));
   let pendiente = false;
   // se mide una vez por cambio de tamaño, no en cada cuadro
   let tercios = [];
-  const medir = () => { tercios = filas.map((f) => f.scrollWidth / 3); };
+  const medir = () => { if (franja) tercios = filas.map((f) => f.scrollWidth / 3); };
   medir();
   const alMover = () => {
     pendiente = false;
     const alto = innerHeight;
 
-    const desplazo = calma.matches ? 0 : (scrollY - (franja.getBoundingClientRect().top + scrollY) + alto) * 0.3;
-    filas[0].style.transform = `translate3d(${desplazo - 200 - tercios[0]}px, 0, 0)`;
-    filas[1].style.transform = `translate3d(${-(desplazo - 200) - tercios[1]}px, 0, 0)`;
+    if (franja) {
+      const desplazo = calma.matches ? 0 : (scrollY - (franja.getBoundingClientRect().top + scrollY) + alto) * 0.3;
+      filas[0].style.transform = `translate3d(${desplazo - 200 - tercios[0]}px, 0, 0)`;
+      filas[1].style.transform = `translate3d(${-(desplazo - 200) - tercios[1]}px, 0, 0)`;
+    }
 
-    // offset ['start 0.8', 'end 0.2']
-    const r = parrafo.getBoundingClientRect();
-    const avance = limitar((alto * 0.8 - r.top) / (r.height + alto * 0.6));
-    letras.forEach((l, i) => {
-      const inicio = i / letras.length - 0.1, fin = i / letras.length + 0.05;
-      l.style.opacity = calma.matches ? 1 : 0.2 + 0.8 * limitar((avance - inicio) / (fin - inicio));
-    });
+    if (parrafo) {
+      // offset ['start 0.8', 'end 0.2']
+      const r = parrafo.getBoundingClientRect();
+      const avance = limitar((alto * 0.8 - r.top) / (r.height + alto * 0.6));
+      letras.forEach((l, i) => {
+        const inicio = i / letras.length - 0.1, fin = i / letras.length + 0.05;
+        l.style.opacity = calma.matches ? 1 : 0.2 + 0.8 * limitar((avance - inicio) / (fin - inicio));
+      });
+    }
 
+    if (!zona) return;
     const z = zona.getBoundingClientRect();
     const total = limitar(-z.top / Math.max(1, z.height - alto));
     marcos.forEach((m, i) => {

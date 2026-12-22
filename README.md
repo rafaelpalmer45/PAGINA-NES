@@ -8,16 +8,17 @@ python -m http.server 5173
 
 Luego abre http://localhost:5173
 
-## Partes
+## Páginas
 
-| Sección | En `index.html` | Contenido |
-|---|---|---|
-| Inicio | `#inicio` | Título, mascota 3D y contacto |
-| Pulso | `.pulso` | Objetos que el cursor o el dedo empujan (`js/pulso.js`) |
-| Videos | `.franja` | 21 clips en `assets/video/` |
-| Nosotros | `#nosotros` | Texto que se ilumina al bajar, garantía |
-| Equipos | `#equipos`, `#catalogo` | Vitrina (`VITRINA` en `js/efectos.js`) y lista `SERVICIOS` en `js/pagina.js` |
-| Sistema | `#sistema`, `#planes` | Lista `PROYECTOS` en `js/pagina.js`; precios y funciones de los planes en `index.html` |
+| Página | Contenido |
+|---|---|
+| `index.html` | Inicio con todas las secciones; su menú abre las páginas |
+| `nosotros.html` | Quiénes somos y objetos que empuja el cursor (`js/pulso.js`) |
+| `equipos.html` | Vitrina que gira y catálogo (`VITRINA` en `js/efectos.js`, `SERVICIOS` en `js/pagina.js`) |
+| `sistema.html` | Tarjetas (`PROYECTOS` en `js/pagina.js`) y planes (en el HTML) |
+| `contacto.html` | Asesores de `js/datos.js` |
+
+El menú se repite en las cinco páginas: si cambia, cámbialo en todas.
 
 - Estilos: `css/estilos.css`
 - Efectos (carrusel con scroll, texto por letras, odómetro, botón magnético, imagen al pasar el cursor, vuelo al carrito): `js/efectos.js`

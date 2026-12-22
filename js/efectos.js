@@ -27,7 +27,7 @@
   ];
   const vitrina = $('.vitrina'), disco = $('[data-disco]'), nombre = $('[data-v-nombre]'),
     linea = $('[data-v-linea]'), precio = $('[data-v-precio]'), comprar = $('[data-v-comprar]'), ficha = $('[data-v-ficha]'), puntos = $('[data-v-puntos]');
-  const platos = VITRINA.map(([id]) => {
+  const platos = (disco ? VITRINA : []).map(([id]) => {
     const p = porId(id), b = document.createElement('button');
     b.className = 'plato-v';
     b.dataset.ficha = id;
@@ -36,7 +36,7 @@
     disco.append(b);
     return b;
   });
-  puntos.innerHTML = VITRINA.map(() => '<i></i>').join('');
+  if (puntos) puntos.innerHTML = VITRINA.map(() => '<i></i>').join('');
   let actual = -1;
   const mostrar = (i) => {
     actual = i;
@@ -51,6 +51,7 @@
     if (!calma.matches) [nombre, linea].forEach((el) => el.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.23,1,.32,1)' }));
   };
   const girar = () => {
+    if (!vitrina) return;
     const r = vitrina.getBoundingClientRect();
     if (r.bottom < 0 || r.top > innerHeight) return;
     const avance = limitar(-r.top / Math.max(1, r.height - innerHeight)) * (VITRINA.length - 1);
@@ -107,16 +108,16 @@
   document.addEventListener('pointerleave', soltar);
 
   /* 5. imagen al pasar el cursor por la lista */
-  const vista = $('.vista'), foto = $('img', vista), lista = $('[data-servicios]');
-  const ocultar = () => vista.classList.remove('activa');
-  lista.addEventListener('pointermove', (e) => {
+  const vista = $('.vista'), foto = vista && $('img', vista), lista = $('[data-servicios]');
+  const ocultar = () => vista?.classList.remove('activa');
+  lista?.addEventListener('pointermove', (e) => {
     const fila = e.target.closest('[data-foto-fila]');
     if (!fila || !fino.matches) return ocultar();
     if (foto.getAttribute('src') !== fila.dataset.fotoFila) foto.src = fila.dataset.fotoFila;
     vista.style.transform = `translate(${Math.min(e.clientX + 28, innerWidth - 290)}px, ${e.clientY - 110}px)`;
     vista.classList.add('activa');
   });
-  lista.addEventListener('pointerleave', ocultar);
+  lista?.addEventListener('pointerleave', ocultar);
   addEventListener('scroll', ocultar, { passive: true });
 
   /* 6. fly to cart: la foto viaja en arco hasta el carrito */

@@ -1,6 +1,7 @@
 // Pulso: cuatro objetos que la velocidad del cursor empuja y un resorte devuelve a casa.
 (async () => {
   const seccion = document.querySelector('.pulso');
+  if (!seccion) return;
   const escena = seccion.querySelector('.escena-p');
   const btnPausa = seccion.querySelector('[data-pulso-pausa]');
   const btnRepetir = seccion.querySelector('[data-pulso-repetir]');
