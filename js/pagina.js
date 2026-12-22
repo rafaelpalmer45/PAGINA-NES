@@ -116,23 +116,40 @@
     previa.className = 'previa';
     previa.muted = previa.loop = previa.playsInline = true;
     previa.setAttribute('aria-hidden', 'true');
-    document.body.append(previa);
+    // el sonido se activa con un clic (o tocando el botón) y queda así para los siguientes
+    const son = document.createElement('button');
+    son.type = 'button';
+    son.className = 'previa-son';
+    son.hidden = true;
+    document.body.append(previa, son);
+    let sonido = false;
+    const rotular = () => {
+      const toque = matchMedia('(pointer: coarse)').matches;
+      son.textContent = sonido ? '🔊 Sonido activado' : toque ? '🔇 Activar sonido' : '🔇 Clic para activar el sonido';
+    };
+    const alternar = () => {
+      sonido = !sonido;
+      previa.muted = !sonido;
+      previa.play().catch(() => {});
+      rotular();
+    };
     // se baja entero para poder saltar al segundo exacto aunque el servidor no lo permita
     const bajados = {};
-    const bajar = (v) => bajados[v] ??= fetch(`assets/video/completo-${v}.mp4`)
+    const bajar = (v) => bajados[v] ??= fetch(`assets/video/completo-${v}.mp4?v=2`)
       .then((r) => r.blob()).then((b) => URL.createObjectURL(b));
     let actual = null, espera = 0;
     const cerrar = () => {
       clearTimeout(espera);
       actual = null;
       previa.classList.remove('activa');
+      son.hidden = true;
       previa.pause();
     };
     const abrir = async (clip, x, y) => {
       const [v, seg] = ORIGEN[clip.dataset.n];
       const url = await bajar(v);
       if (actual !== clip) return;
-      const ir = () => { previa.currentTime = seg; previa.play().catch(() => {}); };
+      const ir = () => { previa.currentTime = seg; previa.muted = !sonido; previa.play().catch(() => { previa.muted = true; previa.play().catch(() => {}); }); };
       if (previa.src === url) ir();
       else { previa.src = url; previa.addEventListener('loadedmetadata', ir, { once: true }); }
       previa.classList.add('activa');
@@ -140,6 +157,10 @@
       const izq = x + 24 + w < innerWidth ? x + 24 : x - 24 - w;
       previa.style.left = `${Math.max(8, Math.min(izq, innerWidth - w - 8))}px`;
       previa.style.top = `${Math.max(8, Math.min(y - h / 2, innerHeight - h - 8))}px`;
+      son.style.left = `${parseFloat(previa.style.left) + w / 2}px`;
+      son.style.top = `${parseFloat(previa.style.top) + h - 14}px`;
+      son.hidden = false;
+      rotular();
     };
     const pedirPrevia = (clip, e, demora) => {
       clearTimeout(espera);
@@ -152,7 +173,11 @@
     franja.addEventListener('pointerout', (e) => { if (e.pointerType === 'mouse') cerrar(); });
     // en pantallas táctiles: un toque abre y otro cierra
     document.addEventListener('click', (e) => {
-      if (e.pointerType === 'mouse') return;
+      if (e.target === son) return alternar();
+      if (e.pointerType === 'mouse') {
+        if (actual && e.target === actual) alternar();
+        return;
+      }
       const clip = e.target.closest('.franja video');
       if (clip && clip !== actual) pedirPrevia(clip, e, 0);
       else cerrar();
