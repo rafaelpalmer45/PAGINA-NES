@@ -64,3 +64,15 @@
 .punto div { display: grid; gap: 10px; padding-bottom: 18px; font-weight: 300; }
 .punto ul { padding-left: 20px; display: grid; gap: 4px; }
 @media (prefers-reduced-transparency: reduce) { .vidrio { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+
+/* manchas azules detrás del título grande */
+.interior .nosotros { isolation: isolate; }
+.interior .nosotros::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background:
+  radial-gradient(34% 30% at 20% 24%, rgb(34 184 240 / .42), transparent 70%),
+  radial-gradient(32% 34% at 80% 34%, rgb(0 134 195 / .32), transparent 70%),
+  radial-gradient(30% 24% at 50% 12%, rgb(34 184 240 / .22), transparent 70%),
+  radial-gradient(34% 28% at 30% 78%, rgb(0 134 195 / .18), transparent 70%); }
+@media (max-width: 639px) { .interior .nosotros::before { background:
+  radial-gradient(70% 22% at 10% 20%, rgb(34 184 240 / .4), transparent 70%),
+  radial-gradient(70% 24% at 92% 38%, rgb(0 134 195 / .3), transparent 70%),
+  radial-gradient(70% 22% at 20% 82%, rgb(34 184 240 / .2), transparent 70%); } }
