@@ -48,7 +48,17 @@
 @media (prefers-reduced-motion: reduce) { .trip.entrance-pending .card { opacity: 1; } }
 
 /* detalle de funciones */
-#sistema .columna { border: 0; background: #f4f8fb; border-radius: 24px; }
+#sistema [data-panel="local"] > .rejilla { gap: clamp(10px, 1.6vw, 20px); background: #f0f0f0; border-radius: 36px; padding: clamp(12px, 2vw, 24px); margin: 0; }
+#sistema .columna { background: #fff; border: 1px solid #d6ecfa; border-radius: 24px; padding: 8px; box-shadow: 0 14px 30px -18px rgb(29 37 44 / .35); }
+#sistema .columna h4 { display: flex; align-items: center; gap: 14px; margin: 0; padding: 16px 18px; border-radius: 18px; line-height: 1.15; background: radial-gradient(circle at 85% 100%, rgb(160 214 246 / .6), transparent 55%), linear-gradient(180deg, #fbfdff, #e6f4fe); }
+#sistema .columna h4 small { opacity: 1; margin-top: 2px; font-weight: 400; text-transform: none; }
+#sistema .columna .corner-icon { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #cfeafb; color: #0086C3; }
+#sistema .columna .spark { display: block; width: 18px; height: 18px; background: currentColor; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+#sistema .columna ul { gap: 14px; margin: 0; padding: 16px 12px 12px; }
+#sistema .columna li { position: relative; padding-left: 26px; }
+#sistema .columna li::before { content: ""; position: absolute; left: 0; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: #cfeafb; }
+#sistema .columna li::after { content: ""; position: absolute; left: 5px; top: 5px; width: 4px; height: 7px; border: solid #006a9c; border-width: 0 2px 2px 0; rotate: 45deg; }
+#sistema .columna li span { opacity: 1; color: #3d5a70; }
 #sistema .extras { gap: clamp(10px, 1.6vw, 20px); background: #f0f0f0; border-radius: 36px; padding: clamp(12px, 2vw, 24px); margin-bottom: 0; }
 #sistema .extra { background: #fff; border: 1px solid #d6ecfa; border-radius: 24px; padding: 8px; box-shadow: 0 14px 30px -18px rgb(29 37 44 / .35); }
 #sistema .extra summary { display: flex; align-items: center; gap: 14px; list-style: none; padding: 16px 18px; border-radius: 18px; background: radial-gradient(circle at 85% 100%, rgb(160 214 246 / .6), transparent 55%), linear-gradient(180deg, #fbfdff, #e6f4fe); }
