@@ -35,5 +35,5 @@
 @media (pointer: coarse) { .previa-son { pointer-events: auto; min-height: 44px; } }
 
 /* aire entre las cartillas y el título Planes */
-.sistema .sis-lista + .planes { margin-top: 140px; }
-@media (max-width: 639px) { .sistema .sis-lista + .planes { margin-top: 80px; } }
+#sistema .sis-lista + .planes { margin-top: 140px; }
+@media (max-width: 639px) { #sistema .sis-lista + .planes { margin-top: 80px; } }
