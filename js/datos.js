@@ -8,7 +8,6 @@ window.NES = (() => {
     ({ id, cat, nombre, resumen, imgs: imgs.map(img), variantes: variantes.map(([vid, nombre, precio]) => ({ vid, nombre, precio })), specs });
   const L = 'lector', I = 'impresora-termica';
   const lecturaComun = { 'Material': 'ABS + PC', 'Ancho de escaneo': '5 a 30 cm', 'Compatible': 'Windows y Android' };
-  const combo = 'Lectora alámbrica 1D y gaveta de 4 compartimientos';
 
   const productos = [
     p('u24', 'pantallas', 'Pantalla All in One U24', 'Caja, inventario y reportes en una sola pantalla táctil de 23.8".',
@@ -106,15 +105,30 @@ window.NES = (() => {
       ['gaveta-de-dinero-cash-5b-copia-1', 'gaveta-de-dinero-cash-5b-copia-2'], [[43935746392151, '', 129]],
       { 'Billetes': '4 espacios', 'Monedas': '5 espacios', 'Material': 'Acero inoxidable', 'Apertura': 'Manual con llave' }),
 
-    p('combo-dual', 'combos', 'Combo Dual 80 mm', 'Impresora dual de tickets y stickers, lectora y gaveta.',
-      ['combo-dual-de-80mm-1'], [[41942267625559, '', 779]],
-      { 'Impresora': 'Dual 80 mm, 180 mm/s', 'Conectividad': 'USB + Bluetooth', 'Incluye': combo }),
-    p('combo80', 'combos', 'Combo 80 mm', 'Impresora con corte automático, lectora y gaveta.',
-      ['combo-80mm-1'], [[41942267134039, '', 599]],
-      { 'Impresora': '80 mm, 220 mm/s, corte automático', 'Conectividad': 'USB', 'Incluye': combo }),
-    p('combo58', 'combos', 'Combo 58 mm', 'Lo esencial para abrir caja hoy mismo.',
-      ['pantalla-all-in-one-tactil-t18-copia-1'], [[41942242099287, '', 489]],
-      { 'Impresora': '58 mm, 90 mm/s, corte manual', 'Conectividad': 'USB + Bluetooth', 'Incluye': combo }),
+    p('combo58', 'combos', 'Combo Vende Max 58 mm', 'Lo esencial para abrir caja hoy mismo.',
+      ['cat-combo-vende-58'], [[41942242099287, '', 489]],
+      { 'Impresora': '58 mm, corte manual', 'Conectividad': 'USB', 'Lector': 'USB 1D', 'Gaveta': '4 espacios' }),
+    p('combo80', 'combos', 'Combo Vende Max 80 mm', 'Impresora con corte automático, lector y gaveta.',
+      ['cat-combo-vende-80'], [[41942267134039, '', 599]],
+      { 'Impresora': '80 mm, corte automático', 'Conectividad': 'USB', 'Lector': 'USB 1D', 'Gaveta': '4 espacios' }),
+    p('combo80-plus', 'combos', 'Combo Vende Max 80 mm Plus', 'Con lector de mostrador para códigos de barras y QR.',
+      ['cat-combo-vende-80-plus'], [['cat-vende-80-plus', '', 699]],
+      { 'Impresora': '80 mm, corte automático', 'Conectividad': 'USB', 'Lector': 'USB 1D y 2D, de mostrador', 'Gaveta': '4 espacios' }),
+    p('combo-anillo', 'combos', 'Combo Vende Max Anillo', 'Con anillo lector para escanear con las manos libres.',
+      ['cat-combo-vende-anillo'], [['cat-vende-anillo', '', 769]],
+      { 'Impresora': '80 mm, corte automático', 'Conectividad': 'USB', 'Lector': 'Anillo inalámbrico 1D', 'Gaveta': '4 espacios' }),
+    p('combo-dual', 'combos', 'Combo Vende Max Dual alámbrico 80 mm', 'Impresora de tickets y stickers, lector y gaveta.',
+      ['cat-combo-vende-dual'], [[41942267625559, '', 779]],
+      { 'Impresora': '80 mm, comprobantes y stickers, corte manual', 'Conectividad': 'USB + Bluetooth', 'Lector': 'USB 1D', 'Gaveta': '4 espacios' }),
+    p('combo-dual2', 'combos', 'Combo Vende Max Dual 2 inalámbrico 80 mm', 'Impresora de tickets y stickers, lector sin cable y gaveta.',
+      ['cat-combo-vende-dual2'], [['cat-vende-dual2', '', 899]],
+      { 'Impresora': '80 mm, comprobantes y stickers, corte manual', 'Conectividad': 'USB + Bluetooth', 'Lector': 'Inalámbrico 1D y 2D', 'Gaveta': '4 espacios' }),
+    p('full-plus', 'combos', 'Combo Full Plus 80 mm', 'Pantalla táctil, impresora, lector y gaveta.',
+      ['cat-combo-full-plus'], [['cat-full-plus', '', 2349]],
+      { 'Pantalla': 'All in One táctil 18"', 'Impresora': '80 mm, corte automático', 'Conectividad': 'USB', 'Lector': 'USB 1D', 'Gaveta': '4 espacios' }),
+    p('full-dual-plus', 'combos', 'Combo Full Dual Plus 80 mm', 'Pantalla táctil, impresora de tickets y stickers, lector y gaveta.',
+      ['cat-combo-full-dual-plus'], [['cat-full-dual-plus', '', 2549]],
+      { 'Pantalla': 'All in One táctil 18"', 'Impresora': '80 mm, comprobantes y stickers, corte manual', 'Conectividad': 'USB + Bluetooth', 'Lector': 'USB 1D', 'Gaveta': '4 espacios' }),
 
     p('rollo80', 'insumos', 'Rollo térmico 80 × 80 mm', 'Papel térmico que imprime sin tinta.',
       ['lector-de-codigos-alambrico-nes-l1-copia-1', 'lector-de-codigos-alambrico-nes-l1-copia-2'],
