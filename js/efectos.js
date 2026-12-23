@@ -8,7 +8,7 @@
   /* 1. carrusel guiado por scroll */
   const VITRINA = [
     ['u24', 'Pantalla All in One', 'Computadora táctil de 23.8" Full HD para llevar caja, inventario y reportes en un solo equipo. Core i5, 8 GB de RAM, SSD de 256 GB y WiFi.'],
-    ['e804', 'Impresora 80 mm', 'Ticketera térmica con corte automático para cajas con mucho movimiento. Imprime a 220 mm/s y abre la gaveta por su puerto RJ11.'],
+    ['230b', 'Impresora NES 230B', 'Ticketera térmica de 80 mm con corte automático que imprime a 230 mm/s. Se conecta por USB, Bluetooth o red LAN y abre la gaveta por su puerto RJ11.'],
     ['cash5b', 'Gaveta CASH 5B', 'Gaveta de dinero con 5 espacios para billetes y 8 para monedas. Se abre sola al imprimir y también con llave.'],
     ['2d-ala', 'Lector 2D', 'Lee códigos de barras y QR a una distancia de 5 a 30 cm. Se conecta por USB y funciona de inmediato en Windows y Android.'],
     ['combo80', 'Combo 80 mm', 'Impresora de 80 mm con corte automático, lector de códigos y gaveta, juntos para abrir caja el mismo día.'],

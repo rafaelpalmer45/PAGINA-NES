@@ -33,3 +33,7 @@
 .previa-son { position: fixed; z-index: 36; translate: -50% -100%; white-space: nowrap; pointer-events: none; border: 1px solid rgb(255 255 255 / .35); border-radius: 99px; padding: 8px 14px; background: rgb(7 25 42 / .72); color: #fff; font: 500 .8rem Poppins, sans-serif; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .previa-son[hidden] { display: none; }
 @media (pointer: coarse) { .previa-son { pointer-events: auto; min-height: 44px; } }
+
+/* aire entre las cartillas y el título Planes */
+.sistema .sis-lista + .planes { margin-top: 140px; }
+@media (max-width: 639px) { .sistema .sis-lista + .planes { margin-top: 80px; } }
