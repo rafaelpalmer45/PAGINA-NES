@@ -37,7 +37,7 @@
           const destapar = [{ opacity: 0, clipPath: 'inset(-30% 0 100% 0)' }, { opacity: 1, clipPath: 'inset(-30% 0 -30% 0)' }];
           animar(q('h2'), destapar, chico ? 470 : 540, espera + 350, barrer);
           animar(q('.card-copy p'), destapar, chico ? 430 : 490, espera + 450, barrer);
-          animar(q('.corner-icon'), [{ opacity: 0, transform: 'scale(.88)' }, { opacity: 1, transform: 'none' }], chico ? 340 : 400, espera + 540, colocar);
+          if (q('.corner-icon')) animar(q('.corner-icon'), [{ opacity: 0, transform: 'scale(.88)' }, { opacity: 1, transform: 'none' }], chico ? 340 : 400, espera + 540, colocar);
         });
 
         // las tarjetas que quedan fuera de pantalla se muestran sin animar
