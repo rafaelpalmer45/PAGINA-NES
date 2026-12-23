@@ -67,7 +67,7 @@ window.NES = (() => {
       [`${L}-inalambrico-li1-li2-copia-1-1`], [[43934516052055, '', 199]],
       { 'Lee': '1D y QR (2D)', 'Conexión': 'Inalámbrica, receptor USB', 'Distancia': '10 a 520 mm', ...lecturaComun }),
     p('2d-ala', 'lectores', 'Lector alámbrico 2D', 'Códigos de barras y QR, se conecta y funciona.',
-      [`${L}-alambrico-l1-l2-copia-2-1`, `${L}-alambrico-l1-l2-copia-2-2`], [[43934506451031, '', 129]],
+      ['cat-lector-l2'], [[43934506451031, '', 129]],
       { 'Lee': '1D y QR (2D)', 'Conexión': 'USB, cable de 1 m', ...lecturaComun }),
     p('2d-mesa', 'lectores', 'Lector 2D alámbrico de mostrador', 'Lectura a manos libres: solo pasa el producto.',
       [`${L}-de-codigos-1d-2d-inalambrico-n-60-copia-1`], [[41941878767703, '', 269]],
