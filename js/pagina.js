@@ -29,9 +29,9 @@
 
   /* ---------- 5. sistema ---------- */
   const PROYECTOS = [
-    { rubro: 'Sistema web · Tiendas y supermercados', nombre: 'NES Corp Tiendas', linea: 'Códigos de barras, inventario por categorías, proveedores y ventas rápidas.', tono: '#0189C7',
+    { rubro: 'Sistema web · Tiendas y supermercados', nombre: 'NES Tiendas', linea: 'Códigos de barras, inventario por categorías, proveedores y ventas rápidas.', tono: '#0189C7',
       plan: 'web', fotos: ['tienda-1', 'tienda-2'], captura: 'tiendas', alt: 'Pantalla de ventas con el catálogo de productos' },
-    { rubro: 'Sistema web · Restaurantes, bares y cafeterías', nombre: 'NES Corp Restaurantes', linea: 'Mesas, cuentas, comandas, precuenta e inventario.', tono: '#02873A',
+    { rubro: 'Sistema web · Restaurantes, bares y cafeterías', nombre: 'NES Restaurantes', linea: 'Mesas, cuentas, comandas, precuenta e inventario.', tono: '#02873A',
       plan: 'web', fotos: ['rest-1', 'rest-2'], captura: 'restaurantes', alt: 'Pantalla de ventas con las mesas libres' },
     { rubro: 'Sistema de facturación local', nombre: 'NES Sistema Local', linea: 'Vende con y sin internet y compra tus comprobantes en planes prepago.', tono: '#B35F00',
       plan: 'local', fotos: ['local-1', 'local-2'], funciones: [
