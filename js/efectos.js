@@ -18,7 +18,7 @@
   const platos = (disco ? VITRINA : []).map(([id]) => {
     const p = porId(id), b = document.createElement('a');
     b.className = 'plato-v';
-    b.href = `equipos.html#${p.cat === 'insumos' ? 'impresoras' : p.cat}`;
+    b.href = `equipos.html#${p.cat === 'insumos' ? 'stickers' : p.cat}`;
     b.draggable = false;
     b.setAttribute('aria-label', `Ver ${p.cat === 'impresoras' ? 'impresoras térmicas' : p.cat}`);
     b.innerHTML = `<img src="${p.imgs[0]}" alt="" draggable="false">`;

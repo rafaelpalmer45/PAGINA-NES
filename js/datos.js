@@ -1,4 +1,4 @@
-// Catálogo NES. Precios en soles: posnes.com (22/12/2026) y el catálogo POS NES 2026, que manda si difieren.
+// Catálogo NES. Precios en soles: posnes.com (22/12/2026) y los catálogos POS NES 2026, que mandan si difieren.
 // Para cambiar un precio o agregar un equipo, edita solo este archivo.
 // "vid" es el ID de variante de Shopify: con él funciona "Pagar en línea".
 // Los equipos con vid "cat-…" vienen del catálogo y aún no están en Shopify: se piden por WhatsApp.
@@ -92,6 +92,10 @@ window.NES = (() => {
       ['cat-lector-n60'], [['cat-n60', '', 249]],
       { 'Lee': '1D y QR (2D)', 'Conexión': '2.4G, Bluetooth y cable USB', 'Batería': '1100 mAh, hasta 12 h', 'Compatible': 'Windows, Android e iOS' }),
 
+    p('soporte-lector', 'lectores', 'Soporte para lector de códigos', 'Base firme con cuello flexible para lectores con y sin cable.',
+      ['cat-soporte-lector'], [['cat-soporte', '', 29]],
+      { 'Sirve para': 'Lectores con cable o inalámbricos', 'Base': 'Firme', 'Cuello': 'Flexible', 'Instalación': 'Fácil' }),
+
     p('cash5b', 'gavetas', 'Gaveta CASH 5B', 'Cinco tipos de billete y ocho de monedas, con apertura automática.',
       ['gaveta-de-dinero-5-billetes-y-8-monedas-1'], [[39837429301335, '', 229]],
       { 'Billetes': '5 espacios', 'Monedas': '8 tipos', 'Medidas': '42 × 41 × 10 cm', 'Apertura': 'Electrónica y manual' }),
@@ -118,11 +122,45 @@ window.NES = (() => {
     p('rollo58', 'insumos', 'Rollo térmico 58 mm', 'Papel térmico que imprime sin tinta.',
       ['rollo-papel-termico-contometro-58mm-x-80mm-1', 'rollo-papel-termico-contometro-58mm-x-80mm-2'],
       [[41933892976727, 'Unidad', 6], [41933893009495, 'Caja x10', 50]], { 'Medida': '58 × 50 mm' }),
+
+    p('sticker-20x30', 'insumos', 'Stickers 20 × 30 mm', 'Rollo de 200 stickers térmicos en 1 columna.',
+      ['cat-sticker-20x30'], [[41941892563031, '', 15]],
+      { 'Medida': '20 × 30 mm', 'Cantidad': '200 stickers', 'Columnas': '1', 'Material': 'Térmico blanco', 'Ribbon': 'No necesita' }),
+    p('sticker-30x40', 'insumos', 'Stickers 30 × 40 mm', 'Rollo de 200 stickers térmicos en 1 columna.',
+      ['cat-sticker-30x40'], [[41965908033623, '', 18]],
+      { 'Medida': '30 × 40 mm', 'Cantidad': '200 stickers', 'Columnas': '1', 'Material': 'Térmico blanco', 'Ribbon': 'No necesita' }),
+    p('sticker-50x30', 'insumos', 'Stickers 50 × 30 mm', 'Rollo de 200 stickers térmicos en 1 columna.',
+      ['cat-sticker-50x30'], [[41965910884439, '', 20]],
+      { 'Medida': '50 × 30 mm', 'Cantidad': '200 stickers', 'Columnas': '1', 'Material': 'Térmico blanco', 'Ribbon': 'No necesita' }),
+    p('sticker-50x50', 'insumos', 'Stickers 50 × 50 mm', 'Rollo de 200 stickers térmicos en 1 columna.',
+      ['cat-sticker-50x50'], [[41965913112663, '', 25]],
+      { 'Medida': '50 × 50 mm', 'Cantidad': '200 stickers', 'Columnas': '1', 'Material': 'Térmico blanco', 'Ribbon': 'No necesita' }),
+    p('sticker-40x80', 'insumos', 'Stickers 40 × 80 mm', 'Rollo de 250 stickers térmicos en 1 columna.',
+      ['cat-sticker-40x80'], [[41965916258391, '', 30]],
+      { 'Medida': '40 × 80 mm', 'Cantidad': '250 stickers', 'Columnas': '1', 'Material': 'Térmico blanco', 'Ribbon': 'No necesita' }),
+    p('sticker-40x60', 'insumos', 'Stickers 40 × 60 mm', 'Rollo de 500 stickers térmicos en 1 columna.',
+      ['cat-sticker-40x60'], [[41965916127319, '', 40]],
+      { 'Medida': '40 × 60 mm', 'Cantidad': '500 stickers', 'Columnas': '1', 'Material': 'Térmico blanco', 'Ribbon': 'No necesita' }),
+    p('sticker-80x80', 'insumos', 'Stickers 80 × 80 mm', 'Rollo de 500 stickers térmicos en 1 columna.',
+      ['cat-sticker-80x80'], [[41965916323927, '', 50]],
+      { 'Medida': '80 × 80 mm', 'Cantidad': '500 stickers', 'Columnas': '1', 'Material': 'Térmico blanco', 'Ribbon': 'No necesita' }),
+    p('sticker-50x100', 'insumos', 'Stickers 50 × 100 mm', 'Rollo de 500 stickers térmicos en 1 columna.',
+      ['cat-sticker-50x100'], [[41967037907031, '', 60]],
+      { 'Medida': '50 × 100 mm', 'Cantidad': '500 stickers', 'Columnas': '1', 'Material': 'Térmico blanco', 'Ribbon': 'No necesita' }),
+    p('sticker-25x35', 'insumos', 'Stickers 25 × 35 mm', 'Rollo de 1 000 stickers térmicos en 2 columnas.',
+      ['cat-sticker-25x35'], [[41967039152215, '', 60]],
+      { 'Medida': '25 × 35 mm', 'Cantidad': '1 000 stickers', 'Columnas': '2', 'Material': 'Térmico blanco', 'Ribbon': 'No necesita' }),
+    p('sticker-40x30', 'insumos', 'Stickers 40 × 30 mm', 'Rollo de 1 000 stickers térmicos en 3 columnas.',
+      ['cat-sticker-40x30'], [[41967056650327, '', 70]],
+      { 'Medida': '40 × 30 mm', 'Cantidad': '1 000 stickers', 'Columnas': '3', 'Material': 'Térmico blanco', 'Ribbon': 'No necesita' }),
+    p('sticker-38x23', 'insumos', 'Stickers 38 × 23 mm', 'Rollo de 1 000 stickers térmicos en 4 columnas.',
+      ['cat-sticker-38x23'], [[41967080603735, '', 60]],
+      { 'Medida': '38 × 23 mm', 'Cantidad': '1 000 stickers', 'Columnas': '4', 'Material': 'Térmico blanco', 'Ribbon': 'No necesita' }),
   ];
 
   return {
     productos,
-    categorias: [['impresoras', 'Impresoras térmicas'], ['gavetas', 'Gavetas de dinero'], ['lectores', 'Lectores de códigos'], ['pantallas', 'Pantallas'], ['combos', 'Combos'], ['insumos', 'Rollos']],
+    categorias: [['impresoras', 'Impresoras térmicas'], ['gavetas', 'Gavetas de dinero'], ['lectores', 'Lectores de códigos'], ['pantallas', 'Pantallas'], ['combos', 'Combos'], ['insumos', 'Stickers y contómetros']],
     tienda: 'https://posnes.com',
     numeroPedidos: '51934008859',
     asesores: [

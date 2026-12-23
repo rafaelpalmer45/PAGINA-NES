@@ -3,11 +3,12 @@
 (() => {
   const { $, $$, soles, productos, porId, pintarBandeja, tablaComparacion, calma } = window.NES;
   const CATEGORIAS = {
-    impresoras: ['Impresoras térmicas', ['impresoras', 'insumos']],
+    impresoras: ['Impresoras térmicas', ['impresoras']],
     pantallas: ['Pantallas All in One', ['pantallas']],
     lectores: ['Lector de códigos', ['lectores']],
     gavetas: ['Gavetas de dinero', ['gavetas']],
     combos: ['Combos', ['combos']],
+    stickers: ['Stickers y contómetros', ['insumos']],
   };
   // fotos que venían con fondo blanco
   const RECORTES = { rollo80: 'assets/img/recortes/rollo80.webp' };
@@ -15,7 +16,8 @@
   let lista = [], actual = 0, escena = null;
 
   const imagen = (p) => RECORTES[p.id] || p.imgs[0];
-  const garantia = (p) => (p.cat === 'insumos' ? '3 meses' : '1 año');
+  // los stickers y el soporte no traen garantía en el catálogo
+  const garantia = (p) => (/^(sticker|soporte)/.test(p.id) ? null : p.cat === 'insumos' ? '3 meses' : '1 año');
 
   const pintar = () => {
     const n = lista.length, p = lista[actual];
@@ -35,7 +37,7 @@
       el.setAttribute('aria-hidden', Math.abs(d) > 1);
     });
     $('.cuenta', escena).textContent = `${String(actual + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
-    const specs = Object.entries(p.specs).filter(([, x]) => x.length <= 28).slice(0, 5).concat([['Garantía', garantia(p)]]);
+    const specs = Object.entries(p.specs).filter(([, x]) => x.length <= 28).slice(0, 5).concat(garantia(p) ? [['Garantía', garantia(p)]] : []);
     const v = p.variantes[0];
     $('.ficha-e', escena).innerHTML = `
       <div class="cab-e">
@@ -77,11 +79,12 @@
 
   /* ---------- la rueda de categorías ---------- */
   const RUEDA = [
-    ['impresoras', 'e804', 'Impresoras', 'Ticketeras térmicas de 58 y 80 mm, impresoras de etiquetas, portátiles con Bluetooth y sus rollos.'],
+    ['impresoras', 'e804', 'Impresoras', 'Ticketeras térmicas de 58 y 80 mm, impresoras de etiquetas, portátiles con Bluetooth.'],
     ['pantallas', 'u24', 'Pantallas', 'Computadoras táctiles All in One y terminales POS para llevar caja, inventario y reportes.'],
     ['lectores', '2d-ala', 'Lectores', 'Lectores de códigos de barras y QR: con cable, inalámbricos, de mostrador y de anillo.'],
     ['gavetas', 'cash5b', 'Gavetas', 'Gavetas de dinero que se abren al imprimir o con llave, y caja portátil.'],
     ['combos', 'combo80', 'Combos', 'Impresora, lector de códigos y gaveta juntos para abrir caja el mismo día.'],
+    ['stickers', 'sticker-38x23', 'Stickers y rollos', 'Contómetros de 58 y 80 mm y stickers térmicos en once medidas.'],
   ];
   let rueda = null;
 

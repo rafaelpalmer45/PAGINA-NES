@@ -7,7 +7,7 @@
   /* ---------- 4. equipos ---------- */
   // [título, categorías que abre, descripción]
   const SERVICIOS = [
-    ['Impresoras térmicas', ['impresoras', 'insumos'], 'Ticketeras de 58, 80 y 100 mm, portátiles o con corte automático, y sus rollos de papel térmico.'],
+    ['Impresoras térmicas', ['impresoras'], 'Ticketeras de 58, 80 y 100 mm, portátiles o con corte automático.'],
     ['Gavetas de dinero', ['gavetas'], 'Gavetas con apertura electrónica al imprimir, y portátiles con llave para ferias y puestos.'],
     ['Lectores de códigos', ['lectores'], 'Lectores 1D y 2D, con cable, inalámbricos, de mostrador o en anillo, para códigos de barras y QR.'],
     ['Pantallas', ['pantallas'], 'Computadora táctil All in One para llevar caja, inventario y reportes en un solo equipo.'],
