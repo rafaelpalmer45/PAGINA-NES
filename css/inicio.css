@@ -37,3 +37,14 @@
 /* aire entre las cartillas y el título Planes */
 #sistema .sis-lista + .planes { margin-top: 140px; }
 @media (max-width: 639px) { #sistema .sis-lista + .planes { margin-top: 80px; } }
+
+/* precio de los planes: misma tipografía que "S/ 29" de las cartillas */
+#sistema .planes .cuota b small,
+#sistema .planes .cuota b strong {
+  font-family: inherit; font-weight: 800; font-size: clamp(2.8rem, 4.4vw, 4rem);
+  letter-spacing: normal; font-variant-numeric: normal; line-height: 1.15;
+}
+#sistema .planes .cuota { align-items: baseline; }
+#sistema .planes .cuota b { align-items: baseline; gap: .28em; font-size: inherit; }
+#sistema .planes .cuota b small { margin-top: 0; }
+#sistema .planes .cuota span { padding-bottom: 0; }
