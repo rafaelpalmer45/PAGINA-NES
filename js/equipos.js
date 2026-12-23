@@ -37,7 +37,7 @@
       el.setAttribute('aria-hidden', Math.abs(d) > 1);
     });
     $('.cuenta', escena).textContent = `${String(actual + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
-    const specs = Object.entries(p.specs).filter(([, x]) => x.length <= 28).slice(0, 5).concat(garantia(p) ? [['Garantía', garantia(p)]] : []);
+    const specs = Object.entries(p.specs).filter(([k, x]) => k !== 'Garantía' && x.length <= 28).slice(0, 5).concat(garantia(p) ? [['Garantía', garantia(p)]] : []);
     const v = p.variantes[0];
     $('.ficha-e', escena).innerHTML = `
       <div class="cab-e">

@@ -172,6 +172,51 @@ window.NES = (() => {
       { 'Medida': '38 × 23 mm', 'Cantidad': '1 000 stickers', 'Columnas': '4', 'Material': 'Térmico blanco', 'Ribbon': 'No necesita' }),
   ];
 
+  // datos extra de la «Ficha completa», tomados de posnes.com y del catálogo POS NES 2026
+  const FICHA = {
+    'u24': { 'Video': 'Intel UHD Graphics', 'Arquitectura': '64 bits', 'Sistema de ventas': 'Compatible con el sistema gratuito NES' },
+    'h61': { 'Resolución': '1920 × 1080 (Full HD)', 'Arquitectura': '64 bits' },
+    'm16': { 'Resolución': '1920 × 1080 IPS', 'Tipo de memoria': 'DDR3' },
+    'a1': { 'Tipo de memoria': 'DDR3', 'Periféricos': 'Admite teclado y mouse', 'Sistema de ventas': 'Compatible con el sistema gratuito NES, SmartClick, Izipay y otros' },
+    'e804': { 'Método de impresión': 'Térmica directa', 'Impresión': 'Monocromática', 'Uso': 'Tickets y comprobantes electrónicos', 'Alimentación': '100-240 V, 50-60 Hz' },
+    'e804-red': { 'Método de impresión': 'Térmica directa', 'Puertos': 'USB y LAN' },
+    '230u': { 'Método de impresión': 'Térmica directa' },
+    '230ul': { 'Método de impresión': 'Térmica directa' },
+    '230b': { 'Método de impresión': 'Térmica directa' },
+    'hq480b': { 'Método de impresión': 'Térmica directa', 'Impresión': 'Blanco y negro', 'Tipo de papel': 'Térmico y stickers adhesivos', 'Códigos que imprime': '1D y 2D', 'Alimentación': '100-240 V, 50-60 Hz' },
+    'hl80': { 'Método de impresión': 'Térmica directa', 'Impresión': 'Blanco y negro', 'Gaveta': 'Puerto RJ11', 'Tipo de papel': 'Térmico y stickers adhesivos', 'Códigos que imprime': '1D y 2D', 'Alimentación': '100-240 V, 50-60 Hz' },
+    'hl2200': { 'Método de impresión': 'Térmica directa', 'Impresión': 'Blanco y negro', 'Tipo de papel': 'Térmico y stickers adhesivos', 'Códigos que imprime': '1D y 2D', 'Alimentación': '100-240 V, 50-60 Hz' },
+    'netum': { 'Método de impresión': 'Térmica directa', 'Ancho de impresión': '40 mm', 'Impresión': 'Monocromática', 'Alimentación': '100-240 V, 50-60 Hz' },
+    't58': { 'Método de impresión': 'Térmica directa', 'Impresión': 'Monocromática', 'Carga de papel': 'Drop-in, sin guías', 'Conectividad': 'USB', 'Alimentación': '100-240 V, 50-60 Hz' },
+    'hq201': { 'Método de impresión': 'Térmica directa', 'Ancho de impresión': '40 mm', 'Impresión': 'Blanco y negro', 'Batería': '7.4 V 1500 mAh, litio', 'Tipo de papel': 'Térmico y stickers adhesivos', 'Códigos que imprime': '1D y 2D', 'Alimentación': '100-240 V, 50-60 Hz' },
+    'portatil-80': { 'Método de impresión': 'Térmica directa', 'Impresión': 'Blanco y negro', 'Tipo de papel': 'Térmico y stickers adhesivos' },
+    '2d-ina': { 'Fuente de luz': 'Láser visible de 650 nm', 'Ángulo de lectura': 'Rotación ±30°, inclinación ±55°, declinación ±60°', 'Instalación': 'Plug and play', 'Modo de lectura': 'Manual' },
+    '2d-ala': { 'Fuente de luz': 'Láser visible de 650 nm', 'Ángulo de lectura': 'Rotación ±30°, inclinación ±55°, declinación ±60°', 'Instalación': 'Plug and play', 'Modo de lectura': 'Manual y continuo', 'Lee desde': 'Pantallas y papel impreso' },
+    '2d-mesa': { 'Fuente de luz': 'LED de 620 nm', 'Ángulo de lectura': 'Rotación ±30°, inclinación ±55°, declinación ±60°', 'Instalación': 'Plug and play', 'Modo de lectura': 'Continuo, manual y autodetección' },
+    '1d-ina': { 'Fuente de luz': 'Láser visible de 650 nm', 'Ángulo de lectura': 'Rotación ±30°, inclinación ±55°, declinación ±60°', 'Instalación': 'Plug and play', 'Modo de lectura': 'Manual' },
+    '1d-ala': { 'Fuente de luz': 'Láser visible de 650 nm', 'Ángulo de lectura': 'Rotación ±30°, inclinación ±55°, declinación ±60°', 'Instalación': 'Plug and play', 'Modo de lectura': 'Manual y continuo' },
+    'anillo': { 'Modos de conexión': '3 en 1' },
+    'l5': { 'Ángulo de lectura': 'Lados ±60°, adelante y atrás ±65°, rotación ±360°' },
+    'l6': { 'Ángulo de lectura': 'Lados ±60°, adelante y atrás ±65°, rotación ±360°' },
+    'n60': { 'Modos de conexión': '3 en 1', 'Códigos': 'Múltiples códigos 1D y 2D' },
+    'cash5b': { 'Material': 'Acero inoxidable', 'Medidas': '42 × 41 × 11 cm', 'Posiciones': '3 posiciones, 4 funciones', 'Llaves': '2 juegos' },
+    'cash4b': { 'Material': 'Acero inoxidable', 'Medidas': '33 × 36.6 × 9.5 cm', 'Posiciones': '3 posiciones, 4 funciones', 'Llaves': '2 juegos' },
+    'portatil': { 'Cerradura': '2 posiciones' },
+    'combo58': { 'Papel': '58 mm', 'Velocidad': '90 mm/s', 'Disparo de gaveta': 'Puerto RJ11', 'Lectura': 'Códigos de barras 1D, por cable USB de 1 m', 'Medidas de gaveta': '33 × 36.6 × 9.5 cm', 'Apertura de gaveta': 'Automática y con llave' },
+    'combo80': { 'Papel': '80 mm', 'Velocidad': '220 mm/s', 'Disparo de gaveta': 'Puerto RJ11', 'Lectura': 'Códigos de barras 1D, por cable USB de 1 m', 'Medidas de gaveta': '33 × 36.6 × 9.5 cm', 'Apertura de gaveta': 'Automática y con llave' },
+    'combo80-plus': { 'Papel': '80 mm', 'Velocidad': '220 mm/s', 'Disparo de gaveta': 'Puerto RJ11', 'Lectura': 'Códigos de barras 1D y QR (2D)', 'Medidas de gaveta': '33 × 36.6 × 9.5 cm', 'Apertura de gaveta': 'Automática y con llave' },
+    'combo-anillo': { 'Papel': '80 mm', 'Velocidad': '220 mm/s', 'Disparo de gaveta': 'Puerto RJ11', 'Lectura': 'Códigos 1D, con batería de hasta 12 h', 'Medidas de gaveta': '33 × 36.6 × 9.5 cm', 'Apertura de gaveta': 'Automática y con llave' },
+    'combo-dual': { 'Papel': 'Hasta 80 mm, ticket y sticker', 'Velocidad': '180 mm/s', 'Resolución': '203 dpi', 'Lectura': 'Códigos de barras 1D, por cable USB de 1 m', 'Medidas de gaveta': '33 × 36.6 × 9.5 cm', 'Apertura de gaveta': 'Automática y con llave' },
+    'combo-dual2': { 'Papel': 'Hasta 80 mm, ticket y sticker', 'Velocidad': '180 mm/s', 'Resolución': '203 dpi', 'Lectura': 'Códigos 1D y 2D, sin cable', 'Medidas de gaveta': '33 × 36.6 × 9.5 cm', 'Apertura de gaveta': 'Automática y con llave' },
+    'full-plus': { 'Papel': '80 mm', 'Velocidad': '220 mm/s', 'Disparo de gaveta': 'Puerto RJ11', 'Lectura': 'Códigos de barras 1D, por cable USB de 1 m', 'Medidas de gaveta': '33 × 36.6 × 9.5 cm', 'Apertura de gaveta': 'Automática y con llave' },
+    'full-dual-plus': { 'Papel': 'Hasta 80 mm, ticket y sticker', 'Velocidad': '180 mm/s', 'Resolución': '203 dpi', 'Lectura': 'Códigos de barras 1D, por cable USB de 1 m', 'Medidas de gaveta': '33 × 36.6 × 9.5 cm', 'Apertura de gaveta': 'Automática y con llave' },
+  };
+  productos.forEach((x) => {
+    Object.assign(x.specs, FICHA[x.id]);
+    // el catálogo da un año de garantía a los equipos (no a rollos, stickers ni soporte)
+    if (x.cat !== 'insumos' && x.id !== 'soporte-lector') x.specs['Garantía'] = '1 año';
+  });
+
   return {
     productos,
     categorias: [['impresoras', 'Impresoras térmicas'], ['gavetas', 'Gavetas de dinero'], ['lectores', 'Lectores de códigos'], ['pantallas', 'Pantallas'], ['combos', 'Combos'], ['insumos', 'Stickers y contómetros']],
