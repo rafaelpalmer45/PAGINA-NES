@@ -29,3 +29,20 @@
   .sis { position: sticky; top: calc(108px + var(--i) * 18px); }
 }
 
+
+/* precios: costo por día, ahorro anual, lo que no incluye y el plan del centro por delante */
+#sistema .trip .dia { width: fit-content; margin-top: 10px; padding: 5px 12px; border-radius: 99px; background: #d9f0fd; color: #05527a; font-size: .88rem; }
+#sistema .trip .dia b { font-family: 'Space Grotesk', 'Poppins', sans-serif; font-size: 1.05rem; }
+#sistema .trip .anual { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 10px; }
+#sistema .trip .anual span { padding: 2px 10px; border-radius: 99px; background: #dcf5e1; color: #0b6e20; font-size: .8rem; font-weight: 600; white-space: nowrap; }
+#sistema .trip .elegido .dia { background: rgb(255 255 255 / .18); color: #fff; }
+#sistema .trip .elegido .anual span { background: #fff; color: #0b6e20; }
+#sistema .trip li.no b { font-weight: 400; color: #667f92; text-decoration: line-through; }
+#sistema .trip li.no::before { background: #e6ecf1; }
+#sistema .trip li.no::after { content: ""; left: 4px; top: 9px; width: 8px; height: 2px; border: 0; background: #8497a6; rotate: 0deg; }
+@media (min-width: 46.01rem) {
+  #sistema .trip .cards:not(.dos) { padding-block: 20px; }
+  #sistema .trip .cards:not(.dos) .card.elegido { margin-block: -22px; box-shadow: 0 40px 60px -26px rgb(0 110 170 / .65), 0 0 0 6px rgb(1 137 199 / .14); }
+  #sistema .trip .elegido .chip { font-size: .82rem; padding: 6px 18px; background: #05527a; color: #fff; border-color: #fff; }
+  #sistema .trip .elegido .card-copy { padding-bottom: 20px; }
+}
