@@ -3,7 +3,7 @@
 // "vid" es el ID de variante de Shopify: con él funciona "Pagar en línea".
 // Los equipos con vid "cat-…" vienen del catálogo y aún no están en Shopify: se piden por WhatsApp.
 window.NES = (() => {
-  const img = (n) => `assets/img/productos/${n}.webp?v=3`;
+  const img = (n) => `assets/img/productos/${n}.webp?v=4`;
   const p = (id, cat, nombre, resumen, imgs, variantes, specs) =>
     ({ id, cat, nombre, resumen, imgs: imgs.map(img), variantes: variantes.map(([vid, nombre, precio]) => ({ vid, nombre, precio })), specs });
   const L = 'lector', I = 'impresora-termica';
@@ -25,7 +25,7 @@ window.NES = (() => {
       { 'Pantalla': '11.6" táctil', 'Memoria': '4 GB RAM', 'Disco': '128 GB', 'Impresora': '80 mm incorporada', 'Puertos': '4 USB, HDMI, LAN, 2 COM, RJ45', 'Sistema': 'Windows 10' }),
 
     p('e804', 'impresoras', 'Impresora E804 80 mm', 'Ticketera de corte automático para cajas con mucho movimiento.',
-      [`${I}-neabit-max-80mm-corte-automatico-1`, `${I}-neabit-max-80mm-corte-automatico-2`], [[40612692262999, '', 299]],
+      ['hd-e804-red'], [[40612692262999, '', 299]],
       { 'Papel': '80 mm', 'Velocidad': '220 mm/s', 'Corte': 'Automático', 'Conectividad': 'USB', 'Resolución': '203 dpi', 'Gaveta': 'Puerto RJ11', 'Compatible': 'Windows y Android' }),
     p('e804-red', 'impresoras', 'Impresora E804 80 mm con red', 'La E804 con USB, Bluetooth, WiFi y LAN.',
       ['hd-e804-red'], [['cat-e804-red', '', 429]],
