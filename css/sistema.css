@@ -28,3 +28,8 @@
   .sis { position: sticky; top: calc(108px + var(--i) * 18px); }
 }
 
+
+/* lo que no incluye el plan */
+#sistema .trip li.no b { font-weight: 400; color: #667f92; text-decoration: line-through; }
+#sistema .trip li.no::before { background: #e6ecf1; }
+#sistema .trip li.no::after { content: ""; left: 4px; top: 9px; width: 8px; height: 2px; border: 0; background: #8497a6; rotate: 0deg; }
