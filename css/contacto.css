@@ -1,5 +1,5 @@
 /* Página de contacto */
-.contacto-pag { max-width: 70rem; padding-inline: 20px; }
+.contacto-pag { max-width: 70rem; padding-inline: 20px; padding-bottom: 24px; }
 
 /* saludo a la izquierda, asesores escalonados a la derecha */
 .equipo-zona { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 33rem); gap: 48px; align-items: start; text-align: left; }
