@@ -3,7 +3,7 @@
 // "vid" es el ID de variante de Shopify: con él funciona "Pagar en línea".
 // Los equipos con vid "cat-…" vienen del catálogo y aún no están en Shopify: se piden por WhatsApp.
 window.NES = (() => {
-  const img = (n) => `assets/img/productos/${n}.webp?v=4`;
+  const img = (n) => `assets/img/productos/${n}.webp?v=5`;
   const p = (id, cat, nombre, resumen, imgs, variantes, specs) =>
     ({ id, cat, nombre, resumen, imgs: imgs.map(img), variantes: variantes.map(([vid, nombre, precio]) => ({ vid, nombre, precio })), specs });
   const L = 'lector', I = 'impresora-termica';
@@ -11,7 +11,7 @@ window.NES = (() => {
 
   const productos = [
     p('u24', 'pantallas', 'Pantalla All in One U24', 'Caja, inventario y reportes en una sola pantalla táctil de 23.8".',
-      ['pantalla-all-in-one-u24-1', 'pantalla-all-in-one-u24-2'], [[42026604003415, '', 2299]],
+      ['shop-u24-1', 'pantalla-all-in-one-u24-2'], [[42026604003415, '', 2299]],
       { 'Pantalla': '23.8" Full HD táctil', 'Procesador': 'Intel Core i5-4460 3.00 GHz', 'Memoria': '8 GB RAM', 'Disco': 'SSD 256 GB', 'Puertos': '6 USB, HDMI, VGA, LAN, audio', 'Red': 'WiFi 6', 'Sistema': 'Windows 10' }),
 
     p('h61', 'pantallas', 'Pantalla All in One H61', 'Computadora táctil de 18" con teclado y mouse.',
@@ -66,7 +66,7 @@ window.NES = (() => {
       [`${L}-inalambrico-li1-li2-copia-1-1`], [[43934516052055, '', 199]],
       { 'Lee': '1D y QR (2D)', 'Conexión': 'Inalámbrica, receptor USB', 'Distancia': '10 a 520 mm', ...lecturaComun }),
     p('2d-ala', 'lectores', 'Lector alámbrico 2D', 'Códigos de barras y QR, se conecta y funciona.',
-      ['cat-lector-l2'], [[43934506451031, '', 129]],
+      ['shop-lector-2d-1', 'shop-lector-2d-2'], [[43934506451031, '', 129]],
       { 'Lee': '1D y QR (2D)', 'Conexión': 'USB, cable de 1 m', ...lecturaComun }),
     p('2d-mesa', 'lectores', 'Lector 2D alámbrico de mostrador', 'Lectura a manos libres: solo pasa el producto.',
       [`${L}-de-codigos-1d-2d-inalambrico-n-60-copia-1`], [[41941878767703, '', 269]],
@@ -99,7 +99,7 @@ window.NES = (() => {
       ['gaveta-de-dinero-5-billetes-y-8-monedas-1'], [[39837429301335, '', 229]],
       { 'Billetes': '5 espacios', 'Monedas': '8 tipos', 'Medidas': '42 × 41 × 10 cm', 'Apertura': 'Electrónica y manual' }),
     p('cash4b', 'gavetas', 'Gaveta CASH 4B', 'Compacta y resistente, se abre al imprimir.',
-      ['gaveta-de-dinero-4-billetes-y-5-monedas-1', 'gaveta-de-dinero-4-billetes-y-5-monedas-2'], [[39837428449367, '', 199]],
+      ['gaveta-de-dinero-4-billetes-y-5-monedas-1', 'shop-cash4b-2'], [[39837428449367, '', 199]],
       { 'Billetes': '4 espacios', 'Monedas': '8 tipos', 'Apertura': 'Electrónica y manual' }),
     p('portatil', 'gavetas', 'Gaveta de dinero portátil', 'Caja con llave para ferias y puestos.',
       ['gaveta-de-dinero-cash-5b-copia-1', 'gaveta-de-dinero-cash-5b-copia-2'], [[43935746392151, '', 129]],
@@ -131,44 +131,44 @@ window.NES = (() => {
       { 'Pantalla': 'All in One táctil 18"', 'Impresora': '80 mm, comprobantes y stickers, corte manual', 'Conectividad': 'USB + Bluetooth', 'Lector': 'USB 1D', 'Gaveta': '4 espacios' }),
 
     p('rollo80', 'insumos', 'Rollo térmico 80 × 80 mm', 'Papel térmico que imprime sin tinta.',
-      ['lector-de-codigos-alambrico-nes-l1-copia-1', 'lector-de-codigos-alambrico-nes-l1-copia-2'],
+      ['shop-rollo80', 'shop-rollo80-caja'],
       [[41933846216791, 'Unidad', 9], [41933848903767, 'Caja x20', 150]], { 'Medida': '80 × 80 mm' }),
     p('rollo58', 'insumos', 'Rollo térmico 58 mm', 'Papel térmico que imprime sin tinta.',
       ['rollo-papel-termico-contometro-58mm-x-80mm-1', 'rollo-papel-termico-contometro-58mm-x-80mm-2'],
       [[41933892976727, 'Unidad', 6], [41933893009495, 'Caja x10', 50]], { 'Medida': '58 × 50 mm' }),
 
     p('sticker-20x30', 'insumos', 'Stickers 20 × 30 mm', 'Rollo de 200 stickers térmicos en 1 columna.',
-      ['cat-sticker-20x30'], [[41941892563031, '', 15]],
+      ['st-20x30-3', 'st-20x30-1'], [[41941892563031, '', 15]],
       { 'Medida': '20 × 30 mm', 'Cantidad': '200 stickers', 'Columnas': '1', 'Material': 'Térmico blanco', 'Ribbon': 'No necesita' }),
     p('sticker-30x40', 'insumos', 'Stickers 30 × 40 mm', 'Rollo de 200 stickers térmicos en 1 columna.',
-      ['cat-sticker-30x40'], [[41965908033623, '', 18]],
+      ['st-30x40-1'], [[41965908033623, '', 18]],
       { 'Medida': '30 × 40 mm', 'Cantidad': '200 stickers', 'Columnas': '1', 'Material': 'Térmico blanco', 'Ribbon': 'No necesita' }),
     p('sticker-50x30', 'insumos', 'Stickers 50 × 30 mm', 'Rollo de 200 stickers térmicos en 1 columna.',
-      ['cat-sticker-50x30'], [[41965910884439, '', 20]],
+      ['st-50x30-1'], [[41965910884439, '', 20]],
       { 'Medida': '50 × 30 mm', 'Cantidad': '200 stickers', 'Columnas': '1', 'Material': 'Térmico blanco', 'Ribbon': 'No necesita' }),
     p('sticker-50x50', 'insumos', 'Stickers 50 × 50 mm', 'Rollo de 200 stickers térmicos en 1 columna.',
-      ['cat-sticker-50x50'], [[41965913112663, '', 25]],
+      ['st-50x50-1'], [[41965913112663, '', 25]],
       { 'Medida': '50 × 50 mm', 'Cantidad': '200 stickers', 'Columnas': '1', 'Material': 'Térmico blanco', 'Ribbon': 'No necesita' }),
     p('sticker-40x80', 'insumos', 'Stickers 40 × 80 mm', 'Rollo de 250 stickers térmicos en 1 columna.',
-      ['cat-sticker-40x80'], [[41965916258391, '', 30]],
+      ['st-40x80-1'], [[41965916258391, '', 30]],
       { 'Medida': '40 × 80 mm', 'Cantidad': '250 stickers', 'Columnas': '1', 'Material': 'Térmico blanco', 'Ribbon': 'No necesita' }),
     p('sticker-40x60', 'insumos', 'Stickers 40 × 60 mm', 'Rollo de 500 stickers térmicos en 1 columna.',
-      ['cat-sticker-40x60'], [[41965916127319, '', 40]],
+      ['st-40x60-1'], [[41965916127319, '', 40]],
       { 'Medida': '40 × 60 mm', 'Cantidad': '500 stickers', 'Columnas': '1', 'Material': 'Térmico blanco', 'Ribbon': 'No necesita' }),
     p('sticker-80x80', 'insumos', 'Stickers 80 × 80 mm', 'Rollo de 500 stickers térmicos en 1 columna.',
-      ['cat-sticker-80x80'], [[41965916323927, '', 50]],
+      ['st-80x80-1'], [[41965916323927, '', 50]],
       { 'Medida': '80 × 80 mm', 'Cantidad': '500 stickers', 'Columnas': '1', 'Material': 'Térmico blanco', 'Ribbon': 'No necesita' }),
     p('sticker-50x100', 'insumos', 'Stickers 50 × 100 mm', 'Rollo de 500 stickers térmicos en 1 columna.',
-      ['cat-sticker-50x100'], [[41967037907031, '', 60]],
+      ['st-50x100-1'], [[41967037907031, '', 60]],
       { 'Medida': '50 × 100 mm', 'Cantidad': '500 stickers', 'Columnas': '1', 'Material': 'Térmico blanco', 'Ribbon': 'No necesita' }),
     p('sticker-25x35', 'insumos', 'Stickers 25 × 35 mm', 'Rollo de 1 000 stickers térmicos en 2 columnas.',
-      ['cat-sticker-25x35'], [[41967039152215, '', 60]],
+      ['st-25x35-2', 'st-25x35-1'], [[41967039152215, '', 60]],
       { 'Medida': '25 × 35 mm', 'Cantidad': '1 000 stickers', 'Columnas': '2', 'Material': 'Térmico blanco', 'Ribbon': 'No necesita' }),
     p('sticker-40x30', 'insumos', 'Stickers 40 × 30 mm', 'Rollo de 1 000 stickers térmicos en 3 columnas.',
-      ['cat-sticker-40x30'], [[41967056650327, '', 70]],
+      ['st-40x30-2', 'st-40x30-1'], [[41967056650327, '', 70]],
       { 'Medida': '40 × 30 mm', 'Cantidad': '1 000 stickers', 'Columnas': '3', 'Material': 'Térmico blanco', 'Ribbon': 'No necesita' }),
     p('sticker-38x23', 'insumos', 'Stickers 38 × 23 mm', 'Rollo de 1 000 stickers térmicos en 4 columnas.',
-      ['cat-sticker-38x23'], [[41967080603735, '', 60]],
+      ['st-38x23-2', 'st-38x23-1'], [[41967080603735, '', 60]],
       { 'Medida': '38 × 23 mm', 'Cantidad': '1 000 stickers', 'Columnas': '4', 'Material': 'Térmico blanco', 'Ribbon': 'No necesita' }),
   ];
 
