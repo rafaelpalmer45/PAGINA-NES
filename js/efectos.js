@@ -48,14 +48,16 @@
     const base = Math.floor(avance), t = limitar((avance - base - 0.2) / 0.6);
     const pos = calma.matches ? Math.round(avance) : base + t * t * (3 - 2 * t);
     const movil = innerWidth < 800, W = disco.clientWidth, H = disco.clientHeight;
-    const radio = movil ? W * 0.86 : Math.min(W * 0.46, H * 0.85);
-    const cx = movil ? W / 2 : W * 0.66 + radio, cy = movil ? H * 0.72 + radio : H / 2;
-    const centro = movil ? -Math.PI / 2 : Math.PI;
+    // la rueda gira de lado: su centro queda debajo del equipo activo
+    const radio = movil ? W * 0.86 : W * 0.36;
+    const cx = movil ? W / 2 : W * 0.66, cy = H * (movil ? 0.72 : 0.5) + radio;
+    const centro = -Math.PI / 2;
     disco.style.setProperty('--cx', `${cx}px`);
     disco.style.setProperty('--cy', `${cy}px`);
     disco.style.setProperty('--r', `${radio}px`);
     platos.forEach((b, i) => {
-      const d = i - pos, a = centro + d * (movil ? 0.64 : 0.66);
+      // los siguientes esperan a la izquierda y avanzan hacia la derecha
+      const d = i - pos, a = centro - d * (movil ? 0.64 : 0.66);
       const escala = 1 - Math.min(0.52, Math.abs(d) * 0.52);
       b.style.transform = `translate(${cx + Math.cos(a) * radio}px, ${cy + Math.sin(a) * radio}px) translate(-50%, -50%) scale(${escala})`;
       b.style.opacity = limitar(1.25 - Math.abs(d) * 0.75);
