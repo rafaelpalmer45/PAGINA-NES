@@ -2,54 +2,67 @@
 .submenu { gap: 10px; }
 .submenu[hidden] { display: none; }
 
-/* categorías: acordeón de paneles; el abierto ocupa tres veces lo que los demás */
-.categorias { max-width: 1280px; margin: 0 auto; padding: 16px 4% 32px; }
-.categorias header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 20px; }
-.categorias h1 { font-size: clamp(1.8rem, 3.4vw, 2.8rem); font-weight: 700; line-height: 1.1; color: #052F4E; }
-.acordeon { display: flex; gap: 12px; height: calc(100svh - 226px); min-height: 440px; max-height: 720px; container-type: inline-size; }
-.panel { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 10px; color: #fff; text-decoration: none; -webkit-tap-highlight-color: transparent;
-  background: radial-gradient(120% 70% at 50% 38%, #2D86BC 0, #0A5C8F 45%, #052F4E 100%);
-  transition: flex-grow 650ms cubic-bezier(.23, 1, .32, 1); }
-.panel.abierto { flex-grow: 3; }
-.panel:focus-visible { outline: 3px solid #22B8F0; outline-offset: 2px; }
+/* categorías: acordeón de paneles; el abierto ocupa más de tres veces lo que los demás */
+.categorias { max-width: 1320px; margin: 0 auto; padding: 40px 4% 96px; }
+.categorias header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 32px; margin-bottom: 44px; }
+.categorias h1 { font-size: clamp(2.2rem, 4.2vw, 3.6rem); font-weight: 700; line-height: 1.08; letter-spacing: -.015em; color: #052F4E; text-wrap: balance; }
+.categorias header p { margin-top: 12px; font-size: 1.05rem; color: #3D5A70; }
+.acordeon { display: flex; gap: 16px; height: clamp(640px, calc(100svh - 48px), 880px); container-type: inline-size; }
+.panel { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; overflow: clip; border-radius: 20px; color: #fff; text-decoration: none; -webkit-tap-highlight-color: transparent;
+  background: radial-gradient(120% 70% at 50% 36%, #2D86BC 0, #0A5C8F 45%, #052F4E 100%);
+  transition: flex-grow 600ms cubic-bezier(.23, 1, .32, 1);
+  /* entrada: una sola ola, con los pasos cada vez más juntos */
+  animation: panel-entra 600ms var(--espera, 0ms) cubic-bezier(.23, 1, .32, 1) backwards; }
+.panel:nth-child(2) { --espera: 70ms; }
+.panel:nth-child(3) { --espera: 130ms; }
+.panel:nth-child(4) { --espera: 180ms; }
+.panel:nth-child(5) { --espera: 220ms; }
+.panel:nth-child(6) { --espera: 250ms; }
+@keyframes panel-entra { from { opacity: 0; translate: 0 28px; } }
+.panel.abierto { flex-grow: 3.4; }
+.panel:focus-visible { outline: 3px solid #22B8F0; outline-offset: 3px; }
 /* la foto no cambia de tamaño: el panel cerrado solo la recorta */
-.panel img { position: absolute; left: 50%; top: 8%; translate: -50% 0; width: 33cqw; max-width: none; height: 62%; object-fit: contain; pointer-events: none;
-  filter: drop-shadow(0 22px 18px rgb(2 20 36 / .45)); transition: scale 650ms cubic-bezier(.23, 1, .32, 1); }
-.panel.abierto img { scale: 1.05; }
-.panel:last-child img { top: 6%; height: 40%; }
-.panel::after { content: ''; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgb(2 18 33 / .9)); pointer-events: none; }
-.rotulo { position: absolute; z-index: 1; inset: 0; pointer-events: none; }
+.panel img { position: absolute; left: 50%; top: 10%; translate: -50% 0; width: 34cqw; max-width: none; height: 56%; object-fit: contain; pointer-events: none;
+  filter: drop-shadow(0 26px 22px rgb(2 20 36 / .45)); transition: scale 600ms cubic-bezier(.23, 1, .32, 1); }
+.panel.abierto img { scale: 1.06; }
+.panel:last-child img { top: 14%; height: 36%; }
+.panel::after { content: ''; position: absolute; inset: 52% 0 0; background: linear-gradient(transparent, rgb(2 18 33 / .9)); pointer-events: none; }
+/* el pie con el nombre se queda a la vista aunque el panel siga más abajo de la pantalla */
+.rotulo { position: absolute; z-index: 1; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none; --titulo: clamp(1.3rem, 2vw, 1.9rem); }
+.pie { position: sticky; bottom: 0; display: block; flex: none; height: 270px; background: linear-gradient(transparent, rgb(2 18 33 / .86) 68%); }
 .rotulo small, .rotulo strong, .rotulo .detalle { position: absolute; }
-.rotulo small { display: flex; align-items: center; gap: 8px; font-size: .75rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-.rotulo small::before { content: ''; width: 8px; height: 8px; background: #22B8F0; }
-.rotulo { --titulo: clamp(1.2rem, 1.9vw, 1.7rem); }
+.rotulo small { display: flex; align-items: center; gap: 8px; font-size: .8rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.rotulo small::before { content: ''; width: 9px; height: 9px; border-radius: 2px; background: #22B8F0; }
 .rotulo strong { font-size: var(--titulo); font-weight: 600; line-height: 1.1; white-space: nowrap; }
 /* cerrado: nombre de pie */
-.rotulo strong { bottom: 22px; left: calc(50% - .55em); writing-mode: vertical-rl; rotate: 180deg; }
-.rotulo small { bottom: calc(36px + var(--letras) * .66 * var(--titulo)); left: calc(50% - 14px); }
-.rotulo .detalle { left: 22px; bottom: 20px; width: max(240px, 26cqw); font-size: .85rem; line-height: 1.4; opacity: 0; visibility: hidden; }
-.detalle b { display: block; margin-top: 6px; font-weight: 600; color: #7FD6FA; }
-/* abierto: nombre acostado, con su explicación */
-.panel.abierto strong { writing-mode: horizontal-tb; rotate: none; left: 22px; bottom: 82px; animation: rotulo 420ms 160ms cubic-bezier(.23, 1, .32, 1) both; }
-.panel.abierto small { left: 22px; bottom: 118px; animation: rotulo 420ms 120ms cubic-bezier(.23, 1, .32, 1) both; }
-.panel.abierto .detalle { opacity: 1; visibility: visible; transition: opacity 320ms 260ms ease; }
+.rotulo strong { bottom: 32px; left: calc(50% - .55em); writing-mode: vertical-rl; rotate: 180deg; }
+.rotulo small { bottom: calc(52px + var(--letras) * .66 * var(--titulo)); left: calc(50% - 15px); }
+.rotulo .detalle { left: 34px; top: 150px; width: max(260px, 27cqw); font-size: .95rem; line-height: 1.55; opacity: 0; visibility: hidden; }
+.detalle b { display: block; margin-top: 12px; font-weight: 600; color: #7FD6FA; }
+/* abierto: número, nombre y explicación llegan juntos */
+.panel.abierto strong { writing-mode: horizontal-tb; rotate: none; left: 34px; bottom: 136px; animation: rotulo 380ms 140ms cubic-bezier(.23, 1, .32, 1) both; }
+.panel.abierto small { left: 34px; bottom: 182px; animation: rotulo 380ms 100ms cubic-bezier(.23, 1, .32, 1) both; }
+.panel.abierto .detalle { opacity: 1; visibility: visible; animation: rotulo 380ms 180ms cubic-bezier(.23, 1, .32, 1) both; }
 @keyframes rotulo { from { opacity: 0; translate: 0 10px; } }
 
 /* en el celular los paneles van uno debajo del otro */
 @media (max-width: 700px) {
-  .acordeon { flex-direction: column; gap: 8px; height: auto; max-height: none; min-height: 0; }
-  .panel { flex: none; height: 76px; transition: height 500ms cubic-bezier(.23, 1, .32, 1); }
-  .panel.abierto { height: 340px; }
-  .panel img, .panel:last-child img { left: auto; right: 8px; top: 6px; translate: none; width: 110px; height: 64px; }
-  .panel.abierto img, .panel.abierto:last-child img { right: 0; top: 14px; width: 100%; height: 190px; scale: none; }
-  .panel::after { inset: 30% 0 0; }
+  .categorias { padding: 28px 18px 72px; }
+  .categorias header { margin-bottom: 30px; }
+  .acordeon { flex-direction: column; gap: 14px; height: auto; }
+  .panel { flex: none; height: 96px; border-radius: 18px; transition: height 500ms cubic-bezier(.23, 1, .32, 1); }
+  .panel.abierto { height: 420px; }
+  .panel img, .panel:last-child img { left: auto; right: 12px; top: 12px; translate: none; width: 112px; height: 72px; }
+  .panel.abierto img, .panel.abierto:last-child img { right: 0; top: 24px; width: 100%; height: 220px; scale: none; }
+  .panel::after { inset: 40% 0 0; }
   .panel:not(.abierto)::after { display: none; }
-  .rotulo strong { left: 52px; bottom: 27px; font-size: 1.15rem; writing-mode: horizontal-tb; rotate: none; }
-  .rotulo small { left: 18px; bottom: 31px; }
+  .pie { display: contents; background: none; }
+  .rotulo strong { left: 56px; bottom: 36px; font-size: 1.2rem; writing-mode: horizontal-tb; rotate: none; }
+  .rotulo small { left: 22px; bottom: 40px; }
   .rotulo small::before { display: none; }
-  .panel.abierto strong { left: 18px; bottom: 82px; }
-  .panel.abierto small { left: 18px; bottom: 112px; }
-  .rotulo .detalle { left: 18px; bottom: 16px; width: calc(100% - 36px); }
+  .panel.abierto strong { left: 24px; bottom: 112px; }
+  .panel.abierto small { left: 24px; bottom: 148px; }
+  .rotulo .detalle { left: 24px; top: auto; bottom: 24px; width: calc(100% - 48px); }
 }
 
 /* comparación, debajo del escaparate */
@@ -128,4 +141,4 @@ body.en-escaparate #raiz, body.en-escaparate .cabecera { background: transparent
   .submenu { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
   .submenu a { flex: none; }
 }
-@media (prefers-reduced-motion: reduce) { .puesto, .flecha, .panel, .panel img { transition: none; } .panel.abierto strong, .panel.abierto small { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .puesto, .flecha, .panel, .panel img { transition: none; } .panel, .panel.abierto strong, .panel.abierto small, .panel.abierto .detalle { animation: none; } }

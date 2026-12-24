@@ -97,16 +97,19 @@
   const montarCategorias = () => {
     vista.innerHTML = `<section class="categorias">
         <header>
-          <h1>Elige tu equipo</h1>
+          <div>
+            <h1>Elige tu equipo</h1>
+            <p>Abre una categoría para ver sus equipos y precios.</p>
+          </div>
           <button type="button" class="fantasma" data-asesor="los equipos">Consultar con un asesor</button>
         </header>
         <div class="acordeon">${PANELES.map(([clave, id, nombre, linea], i) => `<a class="panel${i === abierto ? ' abierto' : ''}" href="#${clave}" style="--letras:${nombre.length}" draggable="false">
             <img src="${imagen(porId(id))}" alt="" draggable="false">
-            <span class="rotulo">
+            <span class="rotulo"><span class="pie">
               <small aria-hidden="true">${String(i + 1).padStart(2, '0')}</small>
               <strong>${nombre}</strong>
               <span class="detalle">${linea} <b>Ver equipos →</b></span>
-            </span>
+            </span></span>
           </a>`).join('')}</div>
       </section>`;
     $$('.panel', vista).forEach((el, i) => {
