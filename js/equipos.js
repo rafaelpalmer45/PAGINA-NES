@@ -163,7 +163,8 @@
       else a.removeAttribute('aria-current');
     });
     menu.hidden = !elegida;
-    document.body.classList.toggle('en-escaparate', !!elegida && modo === 'vitrina');
+    document.body.classList.toggle('en-escaparate', !!elegida);
+    document.body.classList.toggle('en-cuadricula', !!elegida && modo === 'cuadricula');
     escena = null;
     if (!elegida) return montarCategorias();
     const cats = CATEGORIAS[elegida][1];
