@@ -24,15 +24,8 @@
 .ventana-barra i:nth-child(2) { background: #febc2e; } .ventana-barra i:nth-child(3) { background: #28c840; margin-right: 6px; }
 .ventana img { display: block; width: 100%; aspect-ratio: var(--a, 4 / 3); object-fit: cover; }
 .ventana img.equipo { object-fit: contain; padding: 4px; background: #fff; }
-.nota-nes { width: clamp(108px, 10vw, 150px); border-radius: 10px; overflow: hidden; background: #fff; text-align: center; box-shadow: 0 14px 26px -16px rgb(7 49 79 / .45); }
-.nota-nes b { display: block; background: #0a72c4; color: #fff; padding: 7px 4px; line-height: 1.15; font-size: 1rem; text-transform: uppercase; }
-.nota-nes b small { display: block; font-size: .6rem; font-weight: 500; text-transform: none; }
-.nota-nes span { display: block; padding: 12px 4px; font: 500 1.35rem 'Space Grotesk', sans-serif; }
-.carpeta { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: .75rem; font-weight: 500; padding: 6px; }
-.carpeta svg { width: 46px; height: 38px; fill: #7fc0f6; }
 .muestra { width: 78px; padding: 6px 6px 8px; background: #fff; box-shadow: 0 12px 22px -14px rgb(7 49 79 / .45); font-size: .62rem; }
 .muestra i { display: block; height: 76px; background: #0086c3; margin-bottom: 5px; }
-.carita { font-size: .95rem; font-style: normal; white-space: nowrap; }
 @media (hover: hover) and (pointer: fine) {
   a.pieza { transition: translate 250ms var(--salida); }
   a.pieza:hover { translate: 0 -5px; }
@@ -52,13 +45,16 @@
   .lienzo .lz-marco h1 { white-space: normal; }
   .lz-marco { font-size: clamp(2.6rem, 14vw, 4.5rem); max-width: 6.2em; }
   .cursor { display: none; }
-  .ventana { width: 36vw; }
+  .ventana { width: 39vw; }
   .ventana-barra span { display: none; }
-  .pieza.m1 { left: 4%; top: 14%; } .pieza.m2 { left: 60%; top: 12%; }
-  .pieza.m3 { left: 4%; top: 79%; } .pieza.m4 { left: 60%; top: 81%; }
+  .pieza.m1 { left: 4%; top: 12%; } .pieza.m2 { left: 57%; top: 12%; }
+  .pieza.m3 { left: 3%; top: 77%; } .pieza.m4 { left: 57%; top: 76%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .lz-caja, .lz-caja i, .lienzo .lz-marco h1, .cursor, .etiqueta, .lienzo-texto, .lienzo-botones, .pieza { animation: none; }
 }
 .cursor svg { max-width: none; }
 .cursor b { white-space: nowrap; width: max-content; }
+@media (min-width: 900px) { .hero.lienzo { min-height: max(780px, 100svh); } }
+/* la portada se funde con lo de abajo, sin línea */
+.hero.lienzo { background: linear-gradient(to bottom, #f4f6f5 calc(100% - 240px), var(--fondo, #fff)); }
