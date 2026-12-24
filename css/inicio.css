@@ -77,3 +77,29 @@
   .redes-nes a:hover i { background: var(--marca); color: #fff; transform: translateY(-4px); }
   .garantia-btn:hover { border-color: var(--texto); }
 }
+
+/* vitrina: ocupa una sola pantalla y se maneja con las flechas */
+#equipos.vitrina { height: auto; }
+#equipos .escena-v { position: relative; height: auto; min-height: max(600px, 100svh); }
+#equipos .disco { touch-action: pan-y; }
+#equipos .plato-v { transition: transform 600ms cubic-bezier(.65, 0, .25, 1), opacity 600ms ease, visibility 600ms; }
+.flechas-v { position: absolute; left: 66%; bottom: 88px; translate: -50% 0; display: flex; gap: 20px; z-index: 5; }
+.flecha-v { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: #fff; color: var(--texto); box-shadow: 0 10px 22px -8px rgb(7 49 79 / .35); transition: background-color 200ms ease, color 200ms ease, transform 140ms var(--salida); }
+.flecha-v svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.flecha-v:active { transform: scale(.94); }
+@media (hover: hover) and (pointer: fine) { .flecha-v:hover { background: var(--texto); color: #fff; } }
+@media (max-width: 799px) { .flechas-v { left: 50%; bottom: 68px; } .flecha-v { width: 52px; height: 52px; } }
+@media (prefers-reduced-motion: reduce) { #equipos .plato-v { transition: none; } }
+
+/* vitrina: letras más grandes */
+#equipos .info-v { width: min(500px, 30vw); z-index: 2; }
+#equipos .info-v h3 { font-size: clamp(2.4rem, 4.7vw, 5.6rem); }
+#equipos .linea-v { font-size: clamp(1.15rem, 1.45vw, 1.6rem); line-height: 1.55; margin: 20px 0 32px; }
+#equipos .acciones-v .contacto { font-size: 1.05rem; padding: 18px 40px; }
+@media (max-width: 799px) {
+  #equipos .escena-v { min-height: max(880px, 100svh); }
+  #equipos .info-v { width: auto; top: 100px; }
+  #equipos .info-v h3 { font-size: 2.5rem; }
+  #equipos .linea-v { font-size: 1.1rem; line-height: 1.45; margin: 10px auto 16px; }
+  #equipos .acciones-v .contacto { font-size: .95rem; padding: 14px 30px; }
+}

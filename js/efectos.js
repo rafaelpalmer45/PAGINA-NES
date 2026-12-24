@@ -39,14 +39,11 @@
     $$('i', puntos).forEach((d, k) => d.classList.toggle('activo', k === i));
     if (!calma.matches) [nombre, linea].forEach((el) => el.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.23,1,.32,1)' }));
   };
+  // se cambia de equipo solo con los botones (o deslizando con el dedo), no con el scroll
+  let pos = 0;
   const girar = () => {
     if (!vitrina) return;
-    const r = vitrina.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > innerHeight) return;
-    const avance = limitar(-r.top / Math.max(1, r.height - innerHeight)) * (VITRINA.length - 1);
-    // cada equipo se queda quieto un momento antes de dar paso al siguiente
-    const base = Math.floor(avance), t = limitar((avance - base - 0.2) / 0.6);
-    const pos = calma.matches ? Math.round(avance) : base + t * t * (3 - 2 * t);
+    const n = VITRINA.length;
     const movil = innerWidth < 800, W = disco.clientWidth, H = disco.clientHeight;
     // la rueda gira de lado: su centro queda debajo del equipo activo
     const radio = movil ? W * 0.86 : W * 0.36;
@@ -56,16 +53,29 @@
     disco.style.setProperty('--cy', `${cy}px`);
     disco.style.setProperty('--r', `${radio}px`);
     platos.forEach((b, i) => {
-      // los siguientes esperan a la izquierda y avanzan hacia la derecha
-      const d = i - pos, a = centro - d * (movil ? 0.64 : 0.66);
+      // la rueda da la vuelta completa: cada equipo toma el lado más corto
+      const d = ((i - pos + n + Math.floor(n / 2)) % n) - Math.floor(n / 2);
+      const a = centro + d * (movil ? 0.64 : 0.66);
       const escala = 1 - Math.min(0.52, Math.abs(d) * 0.52);
       b.style.transform = `translate(${cx + Math.cos(a) * radio}px, ${cy + Math.sin(a) * radio}px) translate(-50%, -50%) scale(${escala})`;
       b.style.opacity = limitar(1.25 - Math.abs(d) * 0.75);
       b.style.visibility = Math.abs(d) > 1.6 ? 'hidden' : '';
     });
-    const i = Math.round(pos);
-    if (i !== actual) mostrar(i);
+    if (pos !== actual) mostrar(pos);
   };
+  const paso = (s) => { pos = (pos + s + VITRINA.length) % VITRINA.length; girar(); };
+  if (vitrina && disco) {
+    $$('[data-v-paso]').forEach((b) => b.addEventListener('click', () => paso(+b.dataset.vPaso)));
+    let x0 = null;
+    disco.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
+    disco.addEventListener('pointerup', (e) => {
+      if (x0 !== null && Math.abs(e.clientX - x0) > 40) {
+        paso(e.clientX < x0 ? 1 : -1);
+        disco.addEventListener('click', (c) => c.preventDefault(), { once: true, capture: true });
+      }
+      x0 = null;
+    });
+  }
 
   /* 2. split text: las letras suben desde una máscara */
   const partir = (el) => {
@@ -138,7 +148,6 @@
 
   let pendiente = false;
   const pedir = () => { if (!pendiente) { pendiente = true; requestAnimationFrame(() => { pendiente = false; girar(); }); } };
-  addEventListener('scroll', pedir, { passive: true });
   addEventListener('resize', pedir);
   girar();
 })();
