@@ -1,0 +1,64 @@
+/* Portada del inicio: un lienzo de diseño que se arma solo.
+   Orden: el cursor dibuja el marco, aparece el título, el texto y los botones, y saltan las ventanas. */
+.hero.lienzo { background: #f4f6f5; align-items: center; justify-content: center; overflow: clip; height: auto; min-height: max(640px, 100svh); padding: 98px 16px 24px; }
+.lienzo-centro { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.lz-marco { position: relative; padding: .06em .12em .12em; font-size: clamp(2.6rem, 6vw, 6rem); }
+.lz-caja { position: absolute; inset: 0; border: 1.5px solid #4a9bf0; background: rgb(74 155 240 / .08); animation: trazar .75s cubic-bezier(.65, 0, .25, 1) .25s both; }
+.lz-caja i { position: absolute; width: 9px; height: 9px; border: 1.5px solid #4a9bf0; background: #fff; animation: ver .2s ease 1s both; }
+.lz-caja i:nth-child(1) { left: -5px; top: -5px; } .lz-caja i:nth-child(2) { right: -5px; top: -5px; }
+.lz-caja i:nth-child(3) { left: -5px; bottom: -5px; } .lz-caja i:nth-child(4) { right: -5px; bottom: -5px; }
+.lienzo .lz-marco h1 { position: relative; font: 700 1em/1.1 'Space Grotesk', 'Poppins', sans-serif; letter-spacing: -.045em; color: var(--texto); white-space: nowrap; animation: subir .5s var(--salida) 1.05s both; }
+.cursor { position: absolute; left: 100%; top: 100%; pointer-events: none; font-size: 1rem; animation: llevar .75s cubic-bezier(.65, 0, .25, 1) .25s both, ver .2s ease .1s both; }
+.cursor svg { position: absolute; left: 6px; top: 6px; width: 16px; height: 16px; fill: #111; stroke: #fff; stroke-width: 1.5; }
+.cursor b { position: absolute; left: 14px; top: 22px; font: 600 .72rem 'Poppins', sans-serif; background: #ffd84d; color: #2b2300; border-radius: 99px; padding: 2px 10px; }
+.etiqueta { margin-top: 14px; font-size: .75rem; font-weight: 600; color: #fff; background: #0a72c4; border-radius: 4px; padding: 3px 10px; animation: subir .5s var(--salida) 1.35s both; }
+.lienzo-texto { margin-top: 18px; max-width: 34ch; font-size: clamp(1rem, 1.4vw, 1.25rem); line-height: 1.5; animation: subir .5s var(--salida) 1.45s both; }
+.lienzo-botones { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px; animation: subir .5s var(--salida) 1.6s both; }
+.lienzo-botones a { display: inline-flex; align-items: center; text-decoration: none; }
+
+/* piezas sueltas alrededor */
+.pieza { position: absolute; z-index: 2; left: var(--x); top: var(--y); rotate: var(--r, 0deg); color: var(--texto); text-decoration: none; animation: saltar .55s cubic-bezier(.2, 1.3, .4, 1) var(--d) both; }
+.ventana { width: var(--w); background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 18px 34px -18px rgb(7 49 79 / .4), 0 0 0 1px rgb(7 49 79 / .06); }
+.ventana-barra { display: flex; align-items: center; gap: 5px; padding: 7px 9px; font-size: .66rem; color: #6b7f8f; white-space: nowrap; overflow: hidden; }
+.ventana-barra i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #ff5f57; }
+.ventana-barra i:nth-child(2) { background: #febc2e; } .ventana-barra i:nth-child(3) { background: #28c840; margin-right: 6px; }
+.ventana img { display: block; width: 100%; aspect-ratio: var(--a, 4 / 3); object-fit: cover; }
+.ventana img.equipo { object-fit: contain; padding: 4px; background: #fff; }
+.nota-nes { width: clamp(108px, 10vw, 150px); border-radius: 10px; overflow: hidden; background: #fff; text-align: center; box-shadow: 0 14px 26px -16px rgb(7 49 79 / .45); }
+.nota-nes b { display: block; background: #0a72c4; color: #fff; padding: 7px 4px; line-height: 1.15; font-size: 1rem; text-transform: uppercase; }
+.nota-nes b small { display: block; font-size: .6rem; font-weight: 500; text-transform: none; }
+.nota-nes span { display: block; padding: 12px 4px; font: 500 1.35rem 'Space Grotesk', sans-serif; }
+.carpeta { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: .75rem; font-weight: 500; padding: 6px; }
+.carpeta svg { width: 46px; height: 38px; fill: #7fc0f6; }
+.muestra { width: 78px; padding: 6px 6px 8px; background: #fff; box-shadow: 0 12px 22px -14px rgb(7 49 79 / .45); font-size: .62rem; }
+.muestra i { display: block; height: 76px; background: #0086c3; margin-bottom: 5px; }
+.carita { font-size: .95rem; font-style: normal; white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) {
+  a.pieza { transition: translate 250ms var(--salida); }
+  a.pieza:hover { translate: 0 -5px; }
+}
+
+@keyframes trazar { from { right: 100%; bottom: 100%; opacity: 0; } 8% { opacity: 1; } to { right: 0; bottom: 0; } }
+@keyframes llevar { from { left: 0; top: 0; } to { left: 100%; top: 100%; } }
+@keyframes ver { from { opacity: 0; } }
+@keyframes subir { from { opacity: 0; transform: translateY(12px); } }
+@keyframes saltar { from { opacity: 0; scale: .85; translate: 0 14px; } }
+
+@media (max-width: 899px) {
+  .pieza.lz-extra { display: none; }
+  .ventana { width: calc(var(--w) * 1.15); }
+}
+@media (max-width: 699px) {
+  .lienzo .lz-marco h1 { white-space: normal; }
+  .lz-marco { font-size: clamp(2.6rem, 14vw, 4.5rem); max-width: 6.2em; }
+  .cursor { display: none; }
+  .ventana { width: 36vw; }
+  .ventana-barra span { display: none; }
+  .pieza.m1 { left: 4%; top: 14%; } .pieza.m2 { left: 60%; top: 12%; }
+  .pieza.m3 { left: 4%; top: 79%; } .pieza.m4 { left: 60%; top: 81%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lz-caja, .lz-caja i, .lienzo .lz-marco h1, .cursor, .etiqueta, .lienzo-texto, .lienzo-botones, .pieza { animation: none; }
+}
+.cursor svg { max-width: none; }
+.cursor b { white-space: nowrap; width: max-content; }
