@@ -78,3 +78,8 @@
 .sedes-caja:has([data-sede="lima"] :is(details[open], summary:hover, summary:focus-visible)) .depto-sede[data-sede="lima"] path,
 .sedes-caja:has([data-sede="arequipa"] :is(details[open], summary:hover, summary:focus-visible)) .depto-sede[data-sede="arequipa"] path,
 .sedes-caja:has([data-sede="cajamarca"] :is(details[open], summary:hover, summary:focus-visible)) .depto-sede[data-sede="cajamarca"] path { fill-opacity: 1; }
+
+/* cierre de la página: redes y garantía */
+.sedes { padding-bottom: 16px; }
+.contacto-cierre { text-align: center; padding: 0 16px 96px; }
+.contacto-cierre .redes-nes { margin-top: 24px; }
