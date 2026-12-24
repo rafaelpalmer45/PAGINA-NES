@@ -64,6 +64,45 @@
   .detalle b { margin-top: 6px; }
 }
 
+/* selector Vitrina / Cuadrícula, debajo del submenú */
+.vista-cat { position: relative; }
+.modos { display: flex; gap: 4px; width: max-content; margin: 4px auto 0; padding: 4px; border-radius: 99px; background: #EAF1F7; }
+.modos button { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 18px; border-radius: 99px; font-size: .8rem; font-weight: 600; color: #3D5A70; cursor: pointer; transition: background-color 200ms ease, color 200ms ease, scale 140ms var(--salida); }
+.modos button[aria-pressed="true"] { background: #fff; color: #052F4E; box-shadow: 0 2px 8px rgb(2 20 36 / .14); }
+.modos button:active { scale: .97; }
+.modos svg { width: 16px; height: 16px; fill: currentColor; }
+/* sobre el fondo azul va flotando, sin quitarle alto a la vitrina */
+.en-escaparate .modos { position: absolute; z-index: 5; left: 50%; top: 2px; translate: -50% 0; margin: 0; background: rgb(255 255 255 / .14); }
+.en-escaparate .modos button { color: #fff; }
+.en-escaparate .modos button[aria-pressed="true"] { background: #fff; color: #052F4E; }
+
+/* cuadrícula: fichas como las del catálogo */
+.cuadricula { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: 24px; max-width: 1440px; margin: 0 auto; padding: 28px 24px 40px; }
+.tarjeta-c { display: grid; grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); gap: 22px; padding: 14px; border: 1px solid rgb(7 49 79 / .12); border-radius: 24px; background: #fff; transition: box-shadow 250ms ease, border-color 250ms ease; }
+.tarjeta-c .foto { aspect-ratio: auto; display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 280px; padding: 18px; border-radius: 16px; background: #F1F4F7; cursor: pointer; overflow: hidden; }
+.tarjeta-c .foto img { width: 100%; height: 240px; object-fit: contain; transition: scale 350ms var(--salida); }
+.tarjeta-c .cuerpo { display: flex; flex-direction: column; min-width: 0; padding: 8px 8px 4px 0; }
+.tarjeta-c h2 { font-size: 1.1rem; font-weight: 700; line-height: 1.25; text-transform: uppercase; text-wrap: balance; }
+.tarjeta-c ul { margin: 12px 0 16px; padding-left: 18px; font-size: .85rem; line-height: 1.6; list-style: disc; }
+.tarjeta-c li span { opacity: .65; }
+.precio-c { margin-top: auto; font-size: 1.9rem; font-weight: 700; color: #0164A0; font-variant-numeric: tabular-nums; }
+.precio-c span { font-size: .75rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+.tarjeta-c .botones-e { margin-top: 12px; }
+.ir-comparar { position: fixed; z-index: 20; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); translate: -50% 0; min-height: 46px; padding: 0 24px; border-radius: 99px; background: #052F4E; color: #fff; font-size: .85rem; font-weight: 600; box-shadow: 0 12px 30px rgb(2 20 36 / .35); cursor: pointer; }
+.ir-comparar[hidden] { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .modos button:not([aria-pressed="true"]):hover { background: rgb(127 180 215 / .3); }
+  .tarjeta-c:hover { border-color: rgb(1 100 160 / .35); box-shadow: 0 18px 40px -22px rgb(2 20 36 / .35); }
+  .tarjeta-c:hover .foto img { scale: 1.05; }
+}
+@media (max-width: 560px) {
+  .cuadricula { gap: 16px; padding: 20px 12px 40px; }
+  .tarjeta-c { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .tarjeta-c .foto { min-height: 220px; }
+  .tarjeta-c .foto img { height: 190px; }
+  .tarjeta-c .cuerpo { padding: 0 4px 4px; }
+}
+
 /* comparación, debajo del escaparate */
 .comparacion { padding: 24px 4% 40px; scroll-margin-bottom: 8px; }
 .comparacion[hidden] { display: none; }
@@ -132,6 +171,7 @@ body.en-escaparate #raiz, body.en-escaparate .cabecera { background: transparent
   .flecha.antes { left: 14px; }
   .flecha.despues { right: 14px; }
   .ficha-e { left: 10px; right: 10px; bottom: 10px; padding: 12px 14px; }
+  .cuenta { top: 50px; right: 14px; }
   .botones-e { width: 100%; justify-content: space-between; gap: 6px; }
   .botones-e button { padding: 0 12px; font-size: .72rem; }
   .ficha-e dl div:nth-child(n+4) { display: none; }

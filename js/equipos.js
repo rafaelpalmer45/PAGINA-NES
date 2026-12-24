@@ -1,5 +1,5 @@
 // Página de Equipos: primero las categorías en un acordeón; al elegir una
-// (equipos.html#impresoras) se abre el escaparate, que muestra un equipo a la vez.
+// (equipos.html#impresoras) se ven sus equipos en vitrina (uno a la vez) o en cuadrícula.
 (() => {
   const { $, $$, soles, productos, porId, pintarBandeja, tablaComparacion, calma } = window.NES;
   const CATEGORIAS = {
@@ -19,6 +19,33 @@
   // los stickers y el soporte no traen garantía en el catálogo
   const garantia = (p) => (/^(sticker|soporte)/.test(p.id) ? null : p.cat === 'insumos' ? '3 meses' : '1 año');
 
+  // los datos cortos que caben en la ficha
+  const datos = (p) => Object.entries(p.specs).filter(([k, x]) => k !== 'Garantía' && x.length <= 28).slice(0, 5).concat(garantia(p) ? [['Garantía', garantia(p)]] : []);
+  let modo = 'vitrina';
+  try { if (localStorage.getItem('nes-vista') === 'cuadricula') modo = 'cuadricula'; } catch { /* sin almacenamiento */ }
+
+  const selector = () => `<div class="modos" role="group" aria-label="Forma de ver los equipos">${[
+    ['vitrina', 'Vitrina', 'M3 7h3v10H3zM8 4h8v16H8zM18 7h3v10h-3z'],
+    ['cuadricula', 'Cuadrícula', 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'],
+  ].map(([clave, nombre, trazo]) => `<button type="button" data-modo="${clave}" aria-pressed="${modo === clave}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${trazo}"/></svg>${nombre}</button>`).join('')}</div>`;
+
+  const tarjeta = (p) => {
+    const v = p.variantes[0];
+    return `<article class="tarjeta-c">
+      <button type="button" class="foto" data-ficha="${p.id}" aria-label="Ver ${p.nombre}"><img src="${imagen(p)}" alt="" loading="lazy"></button>
+      <div class="cuerpo">
+        <h2>${p.nombre}</h2>
+        <ul>${datos(p).map(([k, x]) => `<li><span>${k}:</span> ${x}</li>`).join('')}</ul>
+        <p class="precio-c"><span>${p.variantes.length > 1 ? v.nombre : 'Precio'}</span> ${soles(v.precio)}</p>
+        <div class="botones-e">
+          <button class="comprar" data-agregar="${p.id}">Agregar al carrito</button>
+          <button class="ver" data-ficha="${p.id}">Ver ficha</button>
+          <label><input type="checkbox" data-comparar="${p.id}"> Comparar</label>
+        </div>
+      </div>
+    </article>`;
+  };
+
   const pintar = () => {
     const n = lista.length, p = lista[actual];
     $$('.puesto', escena).forEach((el, i) => {
@@ -37,7 +64,7 @@
       el.setAttribute('aria-hidden', Math.abs(d) > 1);
     });
     $('.cuenta', escena).textContent = `${String(actual + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
-    const specs = Object.entries(p.specs).filter(([k, x]) => k !== 'Garantía' && x.length <= 28).slice(0, 5).concat(garantia(p) ? [['Garantía', garantia(p)]] : []);
+    const specs = datos(p);
     const v = p.variantes[0];
     $('.ficha-e', escena).innerHTML = `
       <div class="cab-e">
@@ -65,15 +92,22 @@
     try { ids = JSON.parse(localStorage.getItem('nes-comparar')) || []; } catch { /* sin almacenamiento */ }
     const elegidos = ids.map(porId).filter(Boolean);
     zona.hidden = !elegidos.length;
+    // en la cuadrícula no se salta de sitio: un botón flotante lleva a la comparación
+    const aviso = $('.ir-comparar', vista);
+    if (aviso) {
+      aviso.hidden = !elegidos.length;
+      aviso.textContent = `Ver comparación (${elegidos.length}) ↓`;
+    }
     zona.innerHTML = elegidos.length
       ? `<div class="comparacion-cab"><h2>Comparación</h2><p>${elegidos.length < 2 ? 'Marca «Comparar» en otro equipo para verlos lado a lado.' : `${elegidos.length} equipos`}</p><button class="fantasma" data-limpiar>Limpiar</button></div>${tablaComparacion(elegidos)}`
       : '';
   };
+  const irAComparacion = (block) => $('.comparacion', vista).scrollIntoView({ behavior: calma.matches ? 'auto' : 'smooth', block });
   // tienda.js ya guardó la selección cuando llegan estos eventos
   document.addEventListener('change', (e) => {
-    if (!e.target.dataset?.comparar || !escena) return;
+    if (!e.target.dataset?.comparar) return;
     comparar();
-    if (e.target.checked) $('.comparacion', vista).scrollIntoView({ behavior: calma.matches ? 'auto' : 'smooth', block: 'nearest' });
+    if (e.target.checked && escena) irAComparacion('nearest');
   });
   document.addEventListener('click', (e) => { if (e.target.closest('[data-limpiar]')) comparar(); });
 
@@ -129,13 +163,26 @@
       else a.removeAttribute('aria-current');
     });
     menu.hidden = !elegida;
-    document.body.classList.toggle('en-escaparate', !!elegida);
+    document.body.classList.toggle('en-escaparate', !!elegida && modo === 'vitrina');
     escena = null;
     if (!elegida) return montarCategorias();
     const cats = CATEGORIAS[elegida][1];
     lista = cats.flatMap((c) => productos.filter((p) => p.cat === c));
     actual = 0;
-    vista.innerHTML = `<div class="producto escaparate${lista.length < 2 ? ' solo' : ''}" role="region" aria-roledescription="carrusel" aria-label="${CATEGORIAS[elegida][0]}">
+    if (modo === 'cuadricula') {
+      vista.innerHTML = `${selector()}
+        <h1 class="solo-lector">${CATEGORIAS[elegida][0]}</h1>
+        <div class="cuadricula">${lista.map(tarjeta).join('')}</div>
+        <section class="comparacion" aria-live="polite" hidden></section>
+        <button type="button" class="ir-comparar" hidden></button>`;
+      pintarBandeja();
+      comparar();
+    } else montarVitrina(elegida);
+    $('.submenu a[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  };
+
+  const montarVitrina = (elegida) => {
+    vista.innerHTML = `${selector()}<div class="producto escaparate${lista.length < 2 ? ' solo' : ''}" role="region" aria-roledescription="carrusel" aria-label="${CATEGORIAS[elegida][0]}">
         <h1 class="solo-lector">${CATEGORIAS[elegida][0]}</h1>
         <p class="cuenta" aria-live="polite"></p>
         <div class="carril">${lista.map((p, i) => `<button type="button" class="puesto" data-i="${i}" data-d="0" aria-label="${p.nombre}"><div><img src="${imagen(p)}" alt="" draggable="false"></div></button>`).join('')}</div>
@@ -147,12 +194,20 @@
     escena = $('.escaparate', vista);
     pintar();
     comparar();
-    $('.submenu a[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
   };
 
   /* ---------- pasar de equipo: flechas, teclado y deslizar ---------- */
   let inicio = null, deslizado = false;
   vista.addEventListener('click', (e) => {
+    const cambio = e.target.closest('[data-modo]');
+    if (cambio) {
+      if (cambio.dataset.modo === modo) return;
+      modo = cambio.dataset.modo;
+      try { localStorage.setItem('nes-vista', modo); } catch { /* sin almacenamiento */ }
+      mostrar();
+      return $(`[data-modo="${modo}"]`, vista).focus({ preventScroll: true });
+    }
+    if (e.target.closest('.ir-comparar')) return irAComparacion('start');
     const paso = e.target.closest('[data-paso]');
     if (paso) return ir(actual + Number(paso.dataset.paso));
     const puesto = e.target.closest('.puesto');

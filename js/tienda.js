@@ -124,7 +124,7 @@
     if (linea) linea.n++; else carrito.push({ id, vid, n: 1 });
     cambiar();
     // foto desde la que sale el vuelo al carrito
-    const foto = origen?.closest('.producto, dialog')?.querySelector('.foto img, .plato img') ?? $('.plato-v[tabindex="0"] img');
+    const foto = origen?.closest('.producto, .tarjeta-c, dialog')?.querySelector('.foto img, .plato img') ?? $('.plato-v[tabindex="0"] img');
     document.dispatchEvent(new CustomEvent('nes:agregado', { detail: { desde: foto, src: p.imgs[0] } }));
     avisar(`${p.nombre} agregado al carrito`);
   };
