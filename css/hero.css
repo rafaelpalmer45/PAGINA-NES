@@ -58,3 +58,4 @@
 @media (min-width: 900px) { .hero.lienzo { min-height: max(780px, 100svh); } }
 /* la portada se funde con lo de abajo, sin línea */
 .hero.lienzo { background: linear-gradient(to bottom, #f4f6f5 calc(100% - 240px), var(--fondo, #fff)); }
+.lienzo-texto { max-width: 44ch; } .lienzo-texto b { font-weight: 600; }
