@@ -4,7 +4,7 @@
 /* saludo a la izquierda, asesores escalonados a la derecha */
 .equipo-zona { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 33rem); gap: 48px; align-items: start; text-align: left; }
 .saludo .chip { display: inline-block; padding: 5px 12px; border-radius: 4px; background: #E3F3FD; color: #07314F; font-size: .8rem; font-weight: 500; }
-.saludo h1 { margin: 18px 0; font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 600; line-height: 1.04; letter-spacing: -.03em; color: var(--texto); }
+.saludo h1 { margin: 18px 0; font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 900; line-height: 1.05; text-transform: uppercase; color: var(--texto); }
 .saludo h1 span { display: block; color: #0086C3; }
 .saludo h1 + p { max-width: 26rem; font-weight: 300; color: #46677F; }
 .cotizar { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; margin-top: 28px; padding: 12px 22px; border: 0; border-radius: 4px; background: #07314F; color: #fff; font: 600 .95rem 'Poppins', sans-serif; cursor: pointer; transition: background-color 200ms ease, transform 140ms var(--salida); }
