@@ -13,14 +13,19 @@
   const icono = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONOS[n]}"/></svg>`;
   const saludo = encodeURIComponent('Hola, quiero cotizar un equipo o sistema NES.');
 
+  // fotos de cada asesor: guardar en assets/equipo/ y anotar aquí, p. ej. { Daniel: 'daniel.webp' }
+  const FOTOS = {};
+
   agenda.innerHTML = window.NES.asesores.map((a, i) => {
-    const inicial = a.nombre.replace('Ing. ', '')[0];
+    const soporte = /Soporte/.test(a.rol);
     const numero = '+51 ' + a.tel.slice(2).replace(/(\d{3})(?=\d)/g, '$1 ');
+    const retrato = FOTOS[a.nombre]
+      ? `<img src="assets/equipo/${FOTOS[a.nombre]}" alt="" loading="lazy">`
+      : `<span class="inicial" aria-hidden="true">${a.nombre.replace('Ing. ', '')[0]}</span>`;
     return `<li class="aparece" style="--d:${i * 0.07}s"><a href="https://wa.me/${a.tel}?text=${saludo}" target="_blank" rel="noopener">
-      <span class="inicial${/Soporte/.test(a.rol) ? ' soporte' : ''}" aria-hidden="true">${inicial}</span>
+      <span class="retrato-a${soporte ? ' soporte' : ''}">${retrato}<span class="rol">${a.rol}</span><span class="globo">${icono('whatsapp')}</span></span>
       <b>${a.nombre}</b>
-      <small><span>${a.rol}</span><span>${numero}</span></small>
-      <span class="boton-wa">${icono('whatsapp')}WhatsApp</span></a></li>`;
+      <small>${numero}</small></a></li>`;
   }).join('');
 
   document.querySelector('[data-redes]').innerHTML = window.NES.redes.map(([nombre, url]) => {
