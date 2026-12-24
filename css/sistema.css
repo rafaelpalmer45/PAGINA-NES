@@ -33,3 +33,6 @@
 #sistema .trip li.no b { font-weight: 400; color: #667f92; text-decoration: line-through; }
 #sistema .trip li.no::before { background: #e6ecf1; }
 #sistema .trip li.no::after { content: ""; left: 4px; top: 9px; width: 8px; height: 2px; border: 0; background: #8497a6; rotate: 0deg; }
+
+/* planes un 10% más chicos en pantallas anchas */
+@media (min-width: 46.01rem) { #sistema .planes { zoom: .9; } }
