@@ -97,10 +97,7 @@
   const montarCategorias = () => {
     vista.innerHTML = `<section class="categorias">
         <header>
-          <div>
-            <h1>Elige tu equipo</h1>
-            <p>Abre una categoría para ver sus equipos y precios.</p>
-          </div>
+          <h1>Elige tu equipo</h1>
           <button type="button" class="fantasma" data-asesor="los equipos">Consultar con un asesor</button>
         </header>
         <div class="acordeon">${PANELES.map(([clave, id, nombre, linea], i) => `<a class="panel${i === abierto ? ' abierto' : ''}" href="#${clave}" style="--letras:${nombre.length}" draggable="false">
