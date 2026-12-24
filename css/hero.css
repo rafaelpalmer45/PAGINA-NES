@@ -59,3 +59,6 @@
 /* la portada se funde con lo de abajo, sin línea */
 .hero.lienzo { background: linear-gradient(to bottom, #f4f6f5 calc(100% - 240px), var(--fondo, #fff)); }
 .lienzo-texto { max-width: 44ch; } .lienzo-texto b { font-weight: 600; }
+/* título con la tipografía de antes */
+.lienzo .lz-marco h1 { font-family: 'Montserrat', sans-serif; font-weight: 900; letter-spacing: -.02em; background: linear-gradient(180deg, #0093D6 0%, #05527A 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+@media (max-width: 699px) { .lienzo .lz-marco h1 { white-space: nowrap; font-size: 2.45rem; } }
