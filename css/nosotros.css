@@ -52,7 +52,7 @@
 .mision::before, .politica::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(36% 46% at 24% 40%, rgb(34 184 240 / .3), transparent 70%), radial-gradient(34% 44% at 78% 60%, rgb(0 134 195 / .24), transparent 70%); }
 .mision h2, .politica h2 { font-family: 'Montserrat', sans-serif; font-weight: 800; text-transform: uppercase; line-height: 1.1; font-size: clamp(1.6rem, 3vw, 2.4rem); margin-bottom: 14px; }
 .mision p { font-weight: 300; }
-.politica { scroll-margin-top: 88px; padding-bottom: 96px; }
+.politica { scroll-margin-top: 88px; padding-bottom: 24px; }
 .politica .vidrio { max-width: 54rem; margin: 0 auto; }
 .razon { font-weight: 500; }
 .aviso-caja { margin: 16px 0 12px; padding: 14px 18px; border-radius: 18px; background: rgb(253 141 0 / .12); border: 1px solid rgb(253 141 0 / .4); font-weight: 500; }
