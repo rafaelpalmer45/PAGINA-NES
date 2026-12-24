@@ -46,7 +46,7 @@
 /* cierre del inicio: redes y garantía (como en Contacto) */
 .inicio-cierre { text-align: center; padding: 0 16px 96px; }
 .redes-nes { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(14px, 5vw, 28px); margin-bottom: 32px; }
-.redes-nes a { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 68px; color: var(--texto); font-size: .8rem; font-weight: 500; text-decoration: none; }
+.redes-nes a { padding-top: 6px; display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 68px; color: var(--texto); font-size: .8rem; font-weight: 500; text-decoration: none; }
 .redes-nes i { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: #fff; box-shadow: 0 8px 16px rgb(7 49 79 / .16); transition: background-color 200ms ease, color 200ms ease, transform 200ms var(--salida); }
 .redes-nes svg { width: 28px; height: 28px; fill: currentColor; stroke: none; }
 .redes-nes a:focus-visible i, .redes-nes a:active i { background: var(--marca); color: #fff; }
