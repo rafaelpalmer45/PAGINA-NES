@@ -90,3 +90,13 @@
 .sedes-caja:has([data-sede="arequipa"] details[open]) .depto-sede[data-sede="arequipa"] path,
 .sedes-caja:has([data-sede="cajamarca"] details[open]) .depto-sede[data-sede="cajamarca"] path { scale: 1.45; filter: drop-shadow(0 10px 12px rgb(7 49 79 / .35)); }
 @media (prefers-reduced-motion: reduce) { .depto-sede path { transition: fill-opacity 200ms ease; } }
+
+/* celular: el mapa, más pequeño, queda justo antes de las tiendas para verlo al elegir */
+@media (max-width: 799px) {
+  .sedes-caja { display: flex; flex-direction: column; gap: 0; }
+  .sedes-texto { display: contents; }
+  .sedes-mapa { order: 0; margin-bottom: 16px; }
+  .sedes-mapa svg { display: block; max-width: 230px; }
+  .sedes-caja .tiendas { order: 1; }
+  .deptos path { vector-effect: non-scaling-stroke; }
+}
