@@ -82,3 +82,17 @@
   .lienzo .lz-marco h1, .lz-marco::before, .etiqueta, .pieza { animation: none; }
   .lz-marco::after { display: none; }
 }
+
+/* tres fotos por lado, en zigzag y del mismo tamaño, con el nombre bien visible */
+.ventana { --w: min(13.8vw, 29vh, 260px); rotate: none; }
+.ventana-barra { justify-content: center; padding: 10px 8px; font-size: clamp(.78rem, 1vw, .98rem); font-weight: 600; color: #fff; background: linear-gradient(90deg, #0189C7, #05527A); }
+.ventana img:not(.equipo) { object-position: left top; }
+@media (max-width: 1099px) { .pieza.lz-extra { display: none; } .ventana { --w: min(19vw, 32vh, 260px); } }
+@media (max-width: 699px) {
+  .ventana { width: 40vw; }
+  .ventana-barra { padding: 7px 4px; font-size: .72rem; }
+  .pieza.m1 { left: 4%; top: 11%; } .pieza.m2 { left: 56%; top: 11%; }
+  .pieza.m3 { left: 4%; top: 76%; } .pieza.m4 { left: 56%; top: 76%; }
+}
+.pieza.derecha img { transform: scale(1.4); transform-origin: left top; }
+@media (min-width: 900px) { .hero.lienzo { min-height: max(740px, 100svh); } }
