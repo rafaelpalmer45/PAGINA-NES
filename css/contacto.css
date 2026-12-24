@@ -100,3 +100,9 @@
   .sedes-caja .tiendas { order: 1; }
   .deptos path { vector-effect: non-scaling-stroke; }
 }
+
+/* foto del centro de cada ciudad */
+.tiendas figure { margin: 0 0 4px; }
+.tiendas figure img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; }
+.tiendas figcaption { margin-top: 4px; font-size: .68rem; text-align: right; color: #46677F; }
+.tiendas figcaption a { color: inherit; }
