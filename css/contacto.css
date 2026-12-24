@@ -56,3 +56,25 @@
   .equipo-nes li:nth-child(even) { position: relative; top: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { .retrato-a img, .retrato-a .inicial { transition: none; } .redes-nes i, .redes-nes a:hover i { transform: none; } }
+
+/* tiendas: se abre una a la vez y se enciende su ciudad en el mapa */
+.tiendas { list-style: none; display: grid; gap: 10px; padding: 0; }
+.tiendas details { border-radius: 20px; border: 1px solid rgb(255 255 255 / .95); background: rgb(255 255 255 / .55); box-shadow: 0 10px 24px -18px rgb(7 49 79 / .5); }
+.tiendas details[open] { background: rgb(255 255 255 / .92); }
+.tiendas summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 12px 20px; cursor: pointer; list-style: none; }
+.tiendas summary::-webkit-details-marker { display: none; }
+.tiendas b { display: block; font-weight: 600; font-size: 1.05rem; }
+.tiendas small { display: block; font-size: .85rem; font-weight: 400; }
+.tiendas svg { width: 22px; height: 22px; flex: none; fill: none; stroke: var(--azul); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: rotate 200ms var(--salida); }
+.tiendas details[open] svg { rotate: 180deg; }
+.tiendas .detalle { display: grid; gap: 8px; padding: 0 20px 18px; font-size: .86rem; }
+.sedes-texto .tiendas .detalle p { margin: 0; }
+.tiendas .horario { color: #46677F; font-variant-numeric: tabular-nums; }
+.tiendas .acciones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.tiendas .acciones > * { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border-radius: 12px; font: 600 .85rem 'Poppins', sans-serif; text-decoration: none; cursor: pointer; transition: transform 140ms var(--salida); }
+.tiendas .acciones > *:active { transform: scale(.97); }
+.tiendas .principal { background: #07314F; color: #fff; }
+.tiendas .secundario { border: 1px solid rgb(7 49 79 / .3); background: #fff; color: #07314F; }
+.sedes-caja:has([data-sede="lima"] :is(details[open], summary:hover, summary:focus-visible)) .depto-sede[data-sede="lima"] path,
+.sedes-caja:has([data-sede="arequipa"] :is(details[open], summary:hover, summary:focus-visible)) .depto-sede[data-sede="arequipa"] path,
+.sedes-caja:has([data-sede="cajamarca"] :is(details[open], summary:hover, summary:focus-visible)) .depto-sede[data-sede="cajamarca"] path { fill-opacity: 1; }
