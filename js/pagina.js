@@ -85,12 +85,10 @@
   }
 
   /* ---------- franja de videos ---------- */
-  const clips = Array.from({ length: 21 }, (_, i) => String(i + 1).padStart(2, '0'));
-  const filas = $$('.fila'), franja = $('.franja');
-  [clips.slice(0, 11), clips.slice(11)].forEach((grupo, i) => {
-    if (filas[i]) filas[i].innerHTML = [...grupo, ...grupo, ...grupo]
-      .map((n) => `<video src="assets/video/${n}.mp4?v=2" poster="assets/video/${n}.jpg?v=2" data-n="${+n - 1}" muted loop playsinline preload="none" aria-hidden="true"></video>`).join('');
-  });
+  const franja = $('.franja'), cinta = $('[data-cinta]');
+  const tomas = Array.from({ length: 27 }, (_, i) => String(i + 1).padStart(2, '0'));
+  if (cinta) cinta.innerHTML = tomas
+    .map((n) => `<div class="toma"><video src="assets/video/toma-${n}.mp4" poster="assets/video/toma-${n}.jpg" data-n="${+n - 1}" muted loop playsinline preload="none" aria-hidden="true"></video></div>`).join('');
   // solo se reproducen los que se ven
   const cine = new IntersectionObserver((entradas) => entradas.forEach((e) => {
     if (e.isIntersecting && !calma.matches) e.target.play().catch(() => {});
@@ -98,9 +96,61 @@
   }), { rootMargin: '100px' });
   $$('.franja video').forEach((v) => cine.observe(v));
 
+  /* ---------- cinta curva: los videos pasan solos de un lado al otro ---------- */
+  if (cinta) {
+    const piezas = $$('.toma', cinta);
+    let ancho = 0, paso = 0, radio = 0, fondo = 0, avance = 0, antes = 0;
+    let quieta = false, visible = false, x0 = null, arrastrado = 0;
+    const pintar = () => {
+      const total = paso * piezas.length;
+      piezas.forEach((p, i) => {
+        const s = ((i * paso - avance) % total + total * 1.5) % total - total / 2;
+        const g = s / radio;
+        const fuera = Math.abs(g) > 1;
+        p.style.visibility = fuera ? 'hidden' : '';
+        // cilindro visto desde adentro: los de las orillas quedan más cerca y girados al centro
+        if (!fuera) p.style.transform = `translateX(${Math.sin(g) * radio}px) translateZ(${(1 - Math.cos(g)) * fondo}px) rotateY(${-g}rad)`;
+      });
+    };
+    const medir = () => {
+      ancho = cinta.clientWidth;
+      const w = piezas[0].offsetWidth;
+      paso = w + Math.max(10, w * 0.1);
+      radio = Math.max(ancho * 0.85, 520);
+      fondo = radio * 0.95;
+      cinta.style.perspective = `${radio * 1.25}px`;
+      pintar();
+    };
+    const andar = (ahora) => {
+      const dt = Math.min(64, ahora - antes) / 1000;
+      antes = ahora;
+      if (visible && !quieta && x0 === null && !calma.matches) { avance += dt * 45; pintar(); }
+      requestAnimationFrame(andar);
+    };
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(cinta);
+    // se detiene mientras se mira un video y se puede arrastrar con el dedo o el mouse
+    cinta.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse' && e.target.matches('video')) quieta = true; });
+    cinta.addEventListener('pointerout', (e) => { if (e.pointerType === 'mouse') quieta = false; });
+    cinta.addEventListener('pointerdown', (e) => { x0 = e.clientX; arrastrado = 0; });
+    addEventListener('pointermove', (e) => {
+      if (x0 === null) return;
+      avance -= e.clientX - x0;
+      arrastrado += Math.abs(e.clientX - x0);
+      x0 = e.clientX;
+      pintar();
+    });
+    const soltar = () => { x0 = null; };
+    addEventListener('pointerup', soltar);
+    addEventListener('pointercancel', soltar);
+    cinta.addEventListener('click', (e) => { if (arrastrado > 8) e.stopPropagation(); }, true);
+    addEventListener('resize', medir);
+    medir();
+    requestAnimationFrame((ahora) => { antes = ahora; andar(ahora); });
+  }
+
   /* ---------- miniatura del video completo al pasar el mouse ---------- */
   // [video completo, segundo donde empieza cada clip]
-  const ORIGEN = [[5, 15.5], [4, 3.6], [1, 22.2], [4, 0.6], [5, 3], [3, 0.1], [1, 29.2], [3, 4.1], [1, 12], [4, 6.2], [1, 3.3], [4, 11.7], [1, 24.3], [3, 7.8], [5, 10.8], [5, 16.3], [1, 31.2], [1, 34.2], [1, 28], [5, 4.3], [1, 14.2]];
+  const ORIGEN = [[5, 15.5], [4, 3.6], [1, 22.2], [2, 1.5], [3, 0.1], [6, 1.5], [4, 0.6], [5, 3], [1, 29.2], [3, 4.1], [2, 9.5], [1, 12], [4, 6.2], [6, 8], [5, 10.8], [1, 3.3], [3, 7.8], [4, 11.7], [2, 15.5], [1, 24.3], [5, 16.3], [6, 14], [1, 31.2], [5, 4.3], [2, 21], [1, 34.2], [6, 40]];
   if (franja) {
     const previa = document.createElement('video');
     previa.className = 'previa';
@@ -185,19 +235,9 @@
   const marcos = zona ? $$('.marco', zona) : [];
   const limitar = (x) => Math.min(1, Math.max(0, x));
   let pendiente = false;
-  // se mide una vez por cambio de tamaño, no en cada cuadro
-  let tercios = [];
-  const medir = () => { if (franja) tercios = filas.map((f) => f.scrollWidth / 3); };
-  medir();
   const alMover = () => {
     pendiente = false;
     const alto = innerHeight;
-
-    if (franja) {
-      const desplazo = calma.matches ? 0 : (scrollY - (franja.getBoundingClientRect().top + scrollY) + alto) * 0.3;
-      filas[0].style.transform = `translate3d(${desplazo - 200 - tercios[0]}px, 0, 0)`;
-      filas[1].style.transform = `translate3d(${-(desplazo - 200) - tercios[1]}px, 0, 0)`;
-    }
 
     if (parrafo) {
       // empieza con el párrafo al 80% de la pantalla y termina al llegar al 20%,
@@ -223,6 +263,6 @@
   };
   const pedir = () => { if (!pendiente) { pendiente = true; requestAnimationFrame(alMover); } };
   addEventListener('scroll', pedir, { passive: true });
-  addEventListener('resize', () => { medir(); pedir(); });
+  addEventListener('resize', pedir);
   alMover();
 })();
