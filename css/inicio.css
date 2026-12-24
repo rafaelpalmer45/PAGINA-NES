@@ -35,3 +35,21 @@
 /* precios en Space Grotesk, igual que en la página Sistema */
 #sistema .planes .cuota :is(small, strong), #sistema .sis-precio b { font-family: 'Space Grotesk', 'Poppins', sans-serif; font-weight: 700; }
 #sistema .planes .cuota > span { align-self: flex-end; }
+
+/* cierre del inicio: redes y garantía (como en Contacto) */
+.inicio-cierre { text-align: center; padding: 0 16px 96px; }
+.redes-nes { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(14px, 5vw, 28px); margin-bottom: 32px; }
+.redes-nes a { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 68px; color: var(--texto); font-size: .8rem; font-weight: 500; text-decoration: none; }
+.redes-nes i { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: #fff; box-shadow: 0 8px 16px rgb(7 49 79 / .16); transition: background-color 200ms ease, color 200ms ease, transform 200ms var(--salida); }
+.redes-nes svg { width: 28px; height: 28px; fill: currentColor; }
+.redes-nes a:focus-visible i, .redes-nes a:active i { background: var(--marca); color: #fff; }
+.redes-nes .facebook { --marca: #0866FF; }
+.redes-nes .instagram { --marca: linear-gradient(45deg, #F9A03F, #E1306C 50%, #833AB4); }
+.redes-nes .tiktok { --marca: #111; }
+.redes-nes .youtube { --marca: #FF0000; }
+.garantia-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 12px 22px; border: 1px dashed rgb(7 49 79 / .4); border-radius: 16px; background: #fff; color: var(--texto); font: 500 .95rem 'Poppins', sans-serif; cursor: pointer; }
+.garantia-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+@media (hover: hover) and (pointer: fine) {
+  .redes-nes a:hover i { background: var(--marca); color: #fff; transform: translateY(-4px); }
+  .garantia-btn:hover { border-color: var(--texto); }
+}
