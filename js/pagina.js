@@ -86,16 +86,9 @@
 
   /* ---------- franja de videos ---------- */
   const franja = $('.franja'), cinta = $('[data-cinta]');
-  const tomas = Array.from({ length: 27 }, (_, i) => String(i + 1).padStart(2, '0'));
+  const tomas = [28, 1, 29, 2, 30, 3, 31, 4, 32, 5, 33, 6, 34, 7, 35, 8, 36, 9, 37, 10, 38, 11, 39, 12, 40, 13, 41, 14, 42, 15, 43, 16, 44, 17, 45, 18, 46, 19, 47, 20, 48, 21, 49, 22, 50, 23, 51, 24, 52, 25, 53, 26, 54, 27, 55, 56, 57, 58, 59, 60, 61, 62, 63].map((n) => String(n).padStart(2, '0'));
   if (cinta) cinta.innerHTML = tomas
     .map((n) => `<div class="toma"><video src="assets/video/toma-${n}.mp4" poster="assets/video/toma-${n}.jpg" data-n="${+n - 1}" muted loop playsinline preload="none" aria-hidden="true"></video></div>`).join('');
-  // solo se reproducen los que se ven
-  const cine = new IntersectionObserver((entradas) => entradas.forEach((e) => {
-    if (e.isIntersecting && !calma.matches) e.target.play().catch(() => {});
-    else e.target.pause();
-  }), { rootMargin: '100px' });
-  $$('.franja video').forEach((v) => cine.observe(v));
-
   /* ---------- cinta curva: los videos pasan solos de un lado al otro ---------- */
   if (cinta) {
     const piezas = $$('.toma', cinta);
@@ -108,6 +101,11 @@
         const g = s / radio;
         const fuera = Math.abs(g) > 1;
         p.style.visibility = fuera ? 'hidden' : '';
+        // solo se reproducen los que están en pantalla
+        const v = p.firstElementChild;
+        const ver = visible && !calma.matches && !fuera && Math.abs(Math.sin(g) * radio) < ancho / 2 + paso;
+        if (ver && v.paused) v.play().catch(() => {});
+        else if (!ver && !v.paused) v.pause();
         // cilindro visto desde adentro: los de las orillas quedan más cerca y girados al centro
         if (!fuera) p.style.transform = `translateX(${Math.sin(g) * radio}px) translateZ(${(1 - Math.cos(g)) * fondo}px) rotateY(${-g}rad)`;
       });
@@ -127,7 +125,7 @@
       if (visible && !quieta && x0 === null && !calma.matches) { avance += dt * 45; pintar(); }
       requestAnimationFrame(andar);
     };
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(cinta);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; pintar(); }, { rootMargin: '100px' }).observe(cinta);
     // se detiene mientras se mira un video y se puede arrastrar con el dedo o el mouse
     cinta.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse' && e.target.matches('video')) quieta = true; });
     cinta.addEventListener('pointerout', (e) => { if (e.pointerType === 'mouse') quieta = false; });
@@ -150,7 +148,7 @@
 
   /* ---------- miniatura del video completo al pasar el mouse ---------- */
   // [video completo, segundo donde empieza cada clip]
-  const ORIGEN = [[5, 15.5], [4, 3.6], [1, 22.2], [2, 1.5], [3, 0.1], [6, 1.5], [4, 0.6], [5, 3], [1, 29.2], [3, 4.1], [2, 9.5], [1, 12], [4, 6.2], [6, 8], [5, 10.8], [1, 3.3], [3, 7.8], [4, 11.7], [2, 15.5], [1, 24.3], [5, 16.3], [6, 14], [1, 31.2], [5, 4.3], [2, 21], [1, 34.2], [6, 40]];
+  const ORIGEN = [[5, 15.5], [4, 3.6], [1, 22.2], [2, 1.5], [3, 0.1], [6, 1.5], [4, 0.6], [5, 3], [1, 29.2], [3, 4.1], [2, 9.5], [1, 12], [4, 6.2], [6, 8], [5, 10.8], [1, 3.3], [3, 7.8], [4, 11.7], [2, 15.5], [1, 24.3], [5, 16.3], [6, 14], [1, 31.2], [5, 4.3], [2, 21], [1, 34.2], [6, 40], [7, 2.4], [8, 0.9], [9, 0.2], [10, 1.5], [11, 7.1], [12, 4.1], [13, 5.0], [14, 7.1], [15, 10.0], [16, 0.4], [17, 0.3], [18, 60.2], [19, 43.8], [20, 2.9], [21, 1.9], [22, 17.2], [23, 18.8], [24, 0], [25, 3.5], [7, 9.2], [8, 12.3], [9, 5.0], [10, 16.5], [11, 12.5], [12, 14.3], [13, 13.0], [14, 17.9], [15, 5.6], [16, 3.2], [17, 5.5], [20, 26.3], [21, 25.1], [22, 1.6], [23, 14.4], [24, 2.5], [25, 6.5]];
   if (franja) {
     const previa = document.createElement('video');
     previa.className = 'previa';
