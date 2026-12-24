@@ -94,7 +94,3 @@
 @media (prefers-reduced-motion: reduce) {
   .ep-l, .lienzo-centro, .lz-marco::before, .lz-marco::after, .pieza { animation: none; }
 }
-/* letras de SOMOS NES más juntas */
-.lienzo .lz-marco h1 { letter-spacing: -.07em; }
-.ep-l { margin-right: -.07em; padding-right: .02em; }
-.ep-p { margin-right: .04em; }
