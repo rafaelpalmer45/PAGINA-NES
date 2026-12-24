@@ -80,50 +80,8 @@
   <!-- 5. SISTEMA -->
   <section class="sistema" id="sistema">
     <h2 class="degradado titulo" data-partir>Sistema</h2>
-    <div class="sis-lista">
-      <article class="sis" style="--i:0;--tono:#0189C7">
-        <div class="sis-texto">
-          <p class="sis-rubro">Tiendas y supermercados</p>
-          <h3>NES Tiendas</h3>
-          <p class="sis-lema">Cobra rápido y ten tu inventario siempre al día.</p>
-          <ul><li>Venta con lector de códigos de barras</li><li>Inventario por categorías y kardex</li><li>Proveedores y reportes de compras</li><li>Boletas y facturas electrónicas</li></ul>
-          <p class="sis-precio">Desde <b>S/ 29</b> al mes</p>
-          <div class="sis-acciones"><button class="contacto" data-asesor="NES Tiendas">Cotizar</button><button class="fantasma" data-plan="web">Ver planes</button></div>
-        </div>
-        <div class="sis-escena">
-          <figure class="sis-pantalla"><span class="sis-barra" aria-hidden="true"><i></i><i></i><i></i></span><img src="assets/sistema/tiendas.webp" alt="Pantalla de ventas con el catálogo de productos" width="700" height="464" loading="lazy"></figure>
-        </div>
-      </article>
-      <article class="sis" style="--i:1;--tono:#0B7A4B">
-        <div class="sis-texto">
-          <p class="sis-rubro">Restaurantes, bares y cafeterías</p>
-          <h3>NES Restaurantes</h3>
-          <p class="sis-lema">Atiende cada mesa sin perder ninguna cuenta.</p>
-          <ul><li>Mesas y cuentas a la vista</li><li>Comandas y precuenta</li><li>Stock en tiempo real</li><li>Boletas y facturas electrónicas</li></ul>
-          <p class="sis-precio">Desde <b>S/ 29</b> al mes</p>
-          <div class="sis-acciones"><button class="contacto" data-asesor="NES Restaurantes">Cotizar</button><button class="fantasma" data-plan="web">Ver planes</button></div>
-        </div>
-        <div class="sis-escena">
-          <figure class="sis-pantalla"><span class="sis-barra" aria-hidden="true"><i></i><i></i><i></i></span><img src="assets/sistema/restaurantes.webp" alt="Pantalla de ventas con las mesas libres" width="700" height="464" loading="lazy"></figure>
-        </div>
-      </article>
-      <article class="sis" style="--i:2;--tono:#B35F00">
-        <div class="sis-texto">
-          <p class="sis-rubro">Facturación local</p>
-          <h3>NES Sistema Local</h3>
-          <p class="sis-lema">Sigue vendiendo aunque se caiga el internet.</p>
-          <ul><li>Vende con y sin internet</li><li>Boletas, facturas y notas de venta</li><li>Stock y kardex valorizado</li><li>Apertura, cierre y arqueo de caja</li></ul>
-          <p class="sis-precio">Desde <b>S/ 29</b> prepago</p>
-          <div class="sis-acciones"><button class="contacto" data-asesor="NES Sistema Local">Cotizar</button><button class="fantasma" data-plan="local">Ver planes</button></div>
-        </div>
-        <div class="sis-escena">
-          <figure class="sis-pantalla"><img src="assets/foto/rest-2.jpg" alt="Punto de venta NES con pantalla, gaveta e impresora" width="606" height="404" loading="lazy"></figure>
-        </div>
-      </article>
-    </div>
 
     <div class="planes" id="planes">
-      <h3 class="degradado titulo" data-partir>Planes</h3>
       <div class="tabs" role="group" aria-label="Tipo de sistema">
         <button data-tab="web" aria-pressed="true">Web · mensual</button>
         <button data-tab="local" aria-pressed="false">Local · prepago</button>
@@ -141,7 +99,7 @@
             </div>
             <div class="card-copy">
               <p class="incluye">Incluye</p>
-              <ul><li><b>3 usuarios</b></li><li><b>Almacén</b><span>Kardex, devoluciones y stock en tiempo real</span></li><li><b>Capacitación</b><span>Videos tutoriales</span></li></ul>
+              <ul><li><b>3 usuarios</b></li><li><b>Almacén</b><span>Kardex, devoluciones y stock en tiempo real</span></li><li><b>Capacitación</b><span>Videos tutoriales</span></li><li class="no"><b>Funciones adicionales</b></li><li class="no"><b>Multisucursal</b></li></ul>
               <button class="fantasma" data-asesor="Sistema web, plan Emprende">Quiero este plan</button>
             </div>
           </article>
@@ -156,7 +114,7 @@
             </div>
             <div class="card-copy">
               <p class="incluye">Incluye</p>
-              <ul><li><b>10 usuarios</b></li><li><b>Almacén</b><span>Lo de Emprende y funciones adicionales</span></li><li><b>Capacitación</b><span>Chat y Meet grupal</span></li></ul>
+              <ul><li><b>10 usuarios</b></li><li><b>Almacén</b><span>Lo de Emprende</span></li><li><b>Funciones adicionales</b><span>11 funciones más</span></li><li><b>Capacitación</b><span>Chat y Meet grupal</span></li><li class="no"><b>Multisucursal</b></li></ul>
               <button class="contacto" data-asesor="Sistema web, plan Negocio">Quiero este plan</button>
             </div>
           </article>
@@ -226,6 +184,48 @@
         <section class="columna aparece"><h4><span>Administración<small>Finanzas y reportes · 7 funciones</small></span></h4><ul><li><b>Control de caja</b><span>Apertura, cierre, arqueo, ingresos y egresos</span></li><li><b>Reportes de ventas</b><span>Ganancias, ticket promedio, medios de pago y más vendidos</span></li><li><b>Reportes de inventario</b><span>Existencias, valorización, vencimientos y movimientos</span></li><li><b>Reportes tributarios</b><span>Detalle de ventas, IGV y comprobantes electrónicos</span></li><li><b>Exportación de información</b><span>PDF, Excel y otros formatos</span></li><li><b>Usuarios y permisos</b><span>Roles y accesos personalizados</span></li><li><b>Soporte y asistencia</b><span>Soporte remoto temporal autorizado por el cliente y avisos de novedades en el sistema</span></li></ul></section>
         </div>
       </div>
+    </div>
+
+    <div class="sis-lista">
+      <article class="sis" style="--i:0;--tono:#0189C7">
+        <div class="sis-texto">
+          <p class="sis-rubro">Tiendas y supermercados</p>
+          <h3>NES Tiendas</h3>
+          <p class="sis-lema">Cobra rápido y ten tu inventario siempre al día.</p>
+          <ul><li>Venta con lector de códigos de barras</li><li>Inventario por categorías y kardex</li><li>Proveedores y reportes de compras</li><li>Boletas y facturas electrónicas</li></ul>
+          <p class="sis-precio">Desde <b>S/ 29</b> al mes</p>
+          <div class="sis-acciones"><button class="contacto" data-asesor="NES Tiendas">Cotizar</button><button class="fantasma" data-plan="web">Ver planes</button></div>
+        </div>
+        <div class="sis-escena">
+          <figure class="sis-pantalla"><span class="sis-barra" aria-hidden="true"><i></i><i></i><i></i></span><img src="assets/sistema/tiendas.webp" alt="Pantalla de ventas con el catálogo de productos" width="700" height="464" loading="lazy"></figure>
+        </div>
+      </article>
+      <article class="sis" style="--i:1;--tono:#0B7A4B">
+        <div class="sis-texto">
+          <p class="sis-rubro">Restaurantes, bares y cafeterías</p>
+          <h3>NES Restaurantes</h3>
+          <p class="sis-lema">Atiende cada mesa sin perder ninguna cuenta.</p>
+          <ul><li>Mesas y cuentas a la vista</li><li>Comandas y precuenta</li><li>Stock en tiempo real</li><li>Boletas y facturas electrónicas</li></ul>
+          <p class="sis-precio">Desde <b>S/ 29</b> al mes</p>
+          <div class="sis-acciones"><button class="contacto" data-asesor="NES Restaurantes">Cotizar</button><button class="fantasma" data-plan="web">Ver planes</button></div>
+        </div>
+        <div class="sis-escena">
+          <figure class="sis-pantalla"><span class="sis-barra" aria-hidden="true"><i></i><i></i><i></i></span><img src="assets/sistema/restaurantes.webp" alt="Pantalla de ventas con las mesas libres" width="700" height="464" loading="lazy"></figure>
+        </div>
+      </article>
+      <article class="sis" style="--i:2;--tono:#B35F00">
+        <div class="sis-texto">
+          <p class="sis-rubro">Facturación local</p>
+          <h3>NES Sistema Local</h3>
+          <p class="sis-lema">Sigue vendiendo aunque se caiga el internet.</p>
+          <ul><li>Vende con y sin internet</li><li>Boletas, facturas y notas de venta</li><li>Stock y kardex valorizado</li><li>Apertura, cierre y arqueo de caja</li></ul>
+          <p class="sis-precio">Desde <b>S/ 29</b> prepago</p>
+          <div class="sis-acciones"><button class="contacto" data-asesor="NES Sistema Local">Cotizar</button><button class="fantasma" data-plan="local">Ver planes</button></div>
+        </div>
+        <div class="sis-escena">
+          <figure class="sis-pantalla"><img src="assets/foto/local-1.jpg" alt="Venta con lector de códigos en una laptop" width="700" height="464" loading="lazy"></figure>
+        </div>
+      </article>
     </div>
   </section>
 
