@@ -1,4 +1,4 @@
-// Página de Equipos: primero una rueda de categorías que gira con el scroll; al elegir una
+// Página de Equipos: primero las categorías en un acordeón; al elegir una
 // (equipos.html#impresoras) se abre el escaparate, que muestra un equipo a la vez.
 (() => {
   const { $, $$, soles, productos, porId, pintarBandeja, tablaComparacion, calma } = window.NES;
@@ -77,68 +77,48 @@
   });
   document.addEventListener('click', (e) => { if (e.target.closest('[data-limpiar]')) comparar(); });
 
-  /* ---------- la rueda de categorías ---------- */
-  const RUEDA = [
-    ['impresoras', 'e804', 'Impresoras', 'Ticketeras térmicas de 58 y 80 mm, impresoras de etiquetas, portátiles con Bluetooth.'],
-    ['pantallas', 'u24', 'Pantallas', 'Computadoras táctiles All in One y terminales POS para llevar caja, inventario y reportes.'],
-    ['lectores', '2d-ala', 'Lectores', 'Lectores de códigos de barras y QR: con cable, inalámbricos, de mostrador y de anillo.'],
-    ['gavetas', 'cash5b', 'Gavetas', 'Gavetas de dinero que se abren al imprimir o con llave, y caja portátil.'],
-    ['combos', 'combo80', 'Combos', 'Impresora, lector de códigos y gaveta juntos para abrir caja el mismo día.'],
-    ['stickers', 'sticker-38x23', 'Stickers y rollos', 'Contómetros de 58 y 80 mm y stickers térmicos en once medidas.'],
+  /* ---------- las categorías: paneles que se abren como un acordeón ---------- */
+  const PANELES = [
+    ['impresoras', 'e804', 'Impresoras', 'Térmicas de 58 y 80 mm, de etiquetas y portátiles.'],
+    ['pantallas', 'u24', 'Pantallas', 'Computadoras táctiles All in One y terminales POS.'],
+    ['lectores', '2d-ala', 'Lectores', 'Códigos de barras y QR, con cable o inalámbricos.'],
+    ['gavetas', 'cash5b', 'Gavetas', 'Se abren al imprimir o con llave.'],
+    ['combos', 'combo80', 'Combos', 'Impresora, lector y gaveta juntos.'],
+    ['stickers', 'sticker-38x23', 'Stickers', 'Contómetros y stickers térmicos en once medidas.'],
   ];
-  let rueda = null;
+  const conMouse = matchMedia('(hover: hover) and (pointer: fine)');
+  let abierto = 0;
 
-  const girar = () => {
-    if (!rueda) return;
-    const { caja, disco, platos } = rueda;
-    const r = caja.getBoundingClientRect();
-    const avance = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight))) * (RUEDA.length - 1);
-    // cada categoría se queda quieta un momento antes de dar paso a la siguiente
-    const base = Math.floor(avance), t = Math.min(1, Math.max(0, (avance - base - 0.2) / 0.6));
-    const pos = calma.matches ? Math.round(avance) : base + t * t * (3 - 2 * t);
-    const movil = innerWidth < 800, W = disco.clientWidth, H = disco.clientHeight;
-    const radio = movil ? W * 0.86 : Math.min(W * 0.46, H * 0.85);
-    const cx = movil ? W / 2 : W * 0.66 + radio, cy = movil ? H * 0.72 + radio : H / 2;
-    const centro = movil ? -Math.PI / 2 : Math.PI;
-    disco.style.setProperty('--cx', `${cx}px`);
-    disco.style.setProperty('--cy', `${cy}px`);
-    disco.style.setProperty('--r', `${radio}px`);
-    platos.forEach((b, i) => {
-      const d = i - pos, a = centro + d * (movil ? 0.64 : 0.66);
-      b.style.transform = `translate(${cx + Math.cos(a) * radio}px, ${cy + Math.sin(a) * radio}px) translate(-50%, -50%) scale(${1 - Math.min(0.52, Math.abs(d) * 0.52)})`;
-      b.style.opacity = Math.min(1, Math.max(0, 1.25 - Math.abs(d) * 0.75));
-      b.style.visibility = Math.abs(d) > 1.6 ? 'hidden' : '';
-    });
-    const i = Math.round(pos);
-    if (i === rueda.actual) return;
-    rueda.actual = i;
-    const [clave, , corto, descripcion] = RUEDA[i];
-    const nombre = $('h3', caja), linea = $('.linea-v', caja), ver = $('.acciones-v a', caja);
-    nombre.textContent = corto;
-    linea.textContent = descripcion;
-    ver.href = `#${clave}`;
-    ver.textContent = `Ver ${corto.toLowerCase()}`;
-    platos.forEach((b, k) => { b.tabIndex = k === i ? 0 : -1; });
-    $$('.puntos-v i', caja).forEach((el, k) => el.classList.toggle('activo', k === i));
-    if (!calma.matches) [nombre, linea].forEach((el) => el.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.23,1,.32,1)' }));
+  const abrirPanel = (i) => {
+    abierto = i;
+    $$('.panel', vista).forEach((el, k) => el.classList.toggle('abierto', k === i));
   };
 
-  const montarRueda = () => {
-    vista.innerHTML = `<div class="vitrina rueda" role="region" aria-label="Elige una categoría">
-        <div class="escena-v">
-          <h1 class="solo-lector">Equipos</h1>
-          <div class="disco"><i class="aro"></i>${RUEDA.map(([clave, id, corto]) => `<a class="plato-v" href="#${clave}" draggable="false" aria-label="Ver ${corto.toLowerCase()}"><img src="${porId(id).imgs[0]}" alt="" draggable="false"></a>`).join('')}</div>
-          <div class="info-v">
-            <h3></h3>
-            <p class="linea-v"></p>
-            <div class="acciones-v"><a class="contacto" href="#impresoras">Ver impresoras</a></div>
-            <div class="puntos-v" aria-hidden="true">${RUEDA.map(() => '<i></i>').join('')}</div>
-          </div>
-        </div>
-      </div>`;
-    const caja = $('.rueda', vista);
-    rueda = { caja, disco: $('.disco', caja), platos: $$('.plato-v', caja), actual: -1 };
-    girar();
+  const montarCategorias = () => {
+    vista.innerHTML = `<section class="categorias">
+        <header>
+          <h1>Elige tu equipo</h1>
+          <button type="button" class="fantasma" data-asesor="los equipos">Consultar con un asesor</button>
+        </header>
+        <div class="acordeon">${PANELES.map(([clave, id, nombre, linea], i) => `<a class="panel${i === abierto ? ' abierto' : ''}" href="#${clave}" style="--letras:${nombre.length}" draggable="false">
+            <img src="${imagen(porId(id))}" alt="" draggable="false">
+            <span class="rotulo">
+              <small aria-hidden="true">${String(i + 1).padStart(2, '0')}</small>
+              <strong>${nombre}</strong>
+              <span class="detalle">${linea} <b>Ver equipos →</b></span>
+            </span>
+          </a>`).join('')}</div>
+      </section>`;
+    $$('.panel', vista).forEach((el, i) => {
+      el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') abrirPanel(i); });
+      el.addEventListener('focus', () => { if (el.matches(':focus-visible')) abrirPanel(i); });
+      // con el dedo, el primer toque abre el panel y el segundo entra
+      el.addEventListener('click', (e) => {
+        if (conMouse.matches || i === abierto || e.detail === 0) return;
+        e.preventDefault();
+        abrirPanel(i);
+      });
+    });
   };
 
   const mostrar = () => {
@@ -150,9 +130,8 @@
     });
     menu.hidden = !elegida;
     document.body.classList.toggle('en-escaparate', !!elegida);
-    rueda = null;
     escena = null;
-    if (!elegida) return montarRueda();
+    if (!elegida) return montarCategorias();
     const cats = CATEGORIAS[elegida][1];
     lista = cats.flatMap((c) => productos.filter((p) => p.cat === c));
     actual = 0;
@@ -201,10 +180,6 @@
     else if (e.key === 'ArrowLeft') ir(actual - 1);
   });
 
-  let pendiente = false;
-  const pedir = () => { if (rueda && !pendiente) { pendiente = true; requestAnimationFrame(() => { pendiente = false; girar(); }); } };
-  addEventListener('scroll', pedir, { passive: true });
-  addEventListener('resize', pedir);
   addEventListener('hashchange', () => { scrollTo({ top: 0, behavior: 'instant' }); mostrar(); });
   mostrar();
 })();
