@@ -96,3 +96,21 @@
 }
 .pieza.derecha img { transform: scale(1.4); transform-origin: left top; }
 @media (min-width: 900px) { .hero.lienzo { min-height: max(740px, 100svh); } }
+
+/* NES con la misma letra que el logo del menú */
+.lienzo .lz-marco h1 { width: clamp(230px, 27vw, 440px); aspect-ratio: 346 / 141; font-size: 1rem; color: transparent; -webkit-text-fill-color: transparent; background: linear-gradient(180deg, #0093D6 0%, #05527A 100%); -webkit-mask: url(../assets/img/logo-nes-grande.png) center / contain no-repeat; mask: url(../assets/img/logo-nes-grande.png) center / contain no-repeat; }
+
+/* fotos de distinto tamaño y un poco ladeadas */
+.ventana { --base: min(13.8vw, 29vh, 260px); border-radius: 16px; }
+.ventana.m1 { --w: calc(var(--base) * 1.22); --y: 10% !important; rotate: -3deg; }
+.ventana.izquierda { --w: calc(var(--base) * .86); --y: 40% !important; rotate: 2.5deg; }
+.ventana.m3 { --w: var(--base); --y: 67% !important; rotate: -1.5deg; }
+.ventana.m2 { --w: calc(var(--base) * 1.08); --y: 13% !important; rotate: 3deg; }
+.ventana.derecha { --w: calc(var(--base) * .9); --y: 42% !important; rotate: -2.5deg; }
+.ventana.m4 { --w: calc(var(--base) * 1.18); --y: 61% !important; rotate: 2deg; }
+@media (max-width: 1099px) { .ventana.m1, .ventana.m2, .ventana.m3, .ventana.m4 { --base: min(18vw, 29vh, 250px); } }
+@media (max-width: 699px) {
+  .lienzo .lz-marco h1 { width: 62vw; font-size: 1rem; }
+  .ventana.m1, .ventana.m3 { width: 43vw; } .ventana.m2, .ventana.m4 { width: 37vw; }
+  .ventana.m2, .ventana.m4 { left: 59%; }
+}
