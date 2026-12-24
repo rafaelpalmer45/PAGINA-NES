@@ -21,7 +21,7 @@
 .retrato-a.soporte .inicial { color: #fff; }
 .retrato-a .rol { position: absolute; top: 10px; left: 10px; max-width: calc(100% - 20px); padding: 4px 10px; border-radius: 3px; background: #fff; color: #07314F; font-size: .7rem; font-weight: 500; line-height: 1.35; }
 .retrato-a .globo { position: absolute; right: 10px; bottom: 10px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #25D366; color: #fff; }
-.retrato-a .globo svg { width: 19px; height: 19px; fill: currentColor; }
+.retrato-a .globo svg { width: 19px; height: 19px; fill: currentColor; stroke: none; }
 .equipo-nes b { display: block; margin-top: 10px; font-size: 1.05rem; font-weight: 600; line-height: 1.3; }
 .equipo-nes small { display: block; font-size: .76rem; color: #46677F; font-variant-numeric: tabular-nums; }
 
@@ -29,7 +29,7 @@
 .redes-nes { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(14px, 5vw, 28px); margin: 36px 0 32px; }
 .redes-nes a { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 68px; color: var(--texto); font-size: .8rem; font-weight: 500; text-decoration: none; }
 .redes-nes i { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: #fff; box-shadow: 0 8px 16px rgb(7 49 79 / .16); transition: background-color 200ms ease, color 200ms ease, transform 200ms var(--salida); }
-.redes-nes svg { width: 28px; height: 28px; fill: currentColor; }
+.redes-nes svg { width: 28px; height: 28px; fill: currentColor; stroke: none; }
 .redes-nes a:focus-visible i, .redes-nes a:active i { background: var(--marca); color: #fff; }
 .redes-nes a:active i { transform: scale(.95); }
 .redes-nes .facebook { --marca: #0866FF; }
