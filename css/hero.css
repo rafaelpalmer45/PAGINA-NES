@@ -166,3 +166,18 @@
 /* "equipos y sistemas" más delgado, para que no compita con NES; equipos un poco más chicos */
 .lienzo .etiqueta { font-weight: 300; font-size: calc(var(--ancho) / 9.45); letter-spacing: .012em; }
 .ventana.flota img.equipo { width: 86%; }
+/* un poco más chicos, y todo flota de forma visible */
+.ventana.m1, .ventana.m2, .ventana.m3, .ventana.m4, .ventana.izquierda, .ventana.derecha { --base: min(11.8vw, 25vh, 222px); }
+@media (max-width: 1099px) { .ventana.m1, .ventana.m2, .ventana.m3, .ventana.m4 { --base: min(15.6vw, 25vh, 215px); } }
+@media (max-width: 699px) {
+  .ventana.flota.m1, .ventana.flota.m2 { width: 30vw; }
+  .ventana.m3 { width: 38vw; } .ventana.m4 { width: 32vw; }
+}
+.ventana.flota img.equipo, .ventana.flota::before { animation-duration: 3.2s; }
+@keyframes flotar { from { translate: 0 -12px; } to { translate: 0 12px; } }
+.ventana.navegador { animation: nes-foto .9s cubic-bezier(.22, 1, .36, 1) calc(var(--d) - .9s) backwards, mecer 6s ease-in-out var(--d) infinite; }
+.ventana.navegador.derecha { animation-duration: .9s, 7s; }
+@keyframes mecer { 50% { translate: 0 -14px; } }
+@media (prefers-reduced-motion: reduce) { .ventana.navegador { animation: none; } }
+/* que al subir no se metan bajo el menú, y la pestaña se lea entera */
+@media (min-width: 700px) { .ventana.flota.m1 { --y: 13.5% !important; } .ventana.flota.m2 { --y: 15% !important; } .ng-pest span { font-size: clamp(.56rem, .66vw, .72rem); } }
