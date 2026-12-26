@@ -114,3 +114,6 @@
   .ventana.m1, .ventana.m3 { width: 43vw; } .ventana.m2, .ventana.m4 { width: 37vw; }
   .ventana.m2, .ventana.m4 { left: 59%; }
 }
+/* "equipos y sistemas": sin recuadro y tan ancho como la palabra NES */
+.lienzo .etiqueta { --ancho: clamp(230px, 27vw, 440px); width: var(--ancho); margin-top: 22px; padding: 0; background: none; border-radius: 0; color: #05527A; font-size: calc(var(--ancho) / 9.82); line-height: 1.2; white-space: nowrap; text-align: center; }
+@media (max-width: 699px) { .lienzo .etiqueta { --ancho: 62vw; } }
