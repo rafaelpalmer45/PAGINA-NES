@@ -163,3 +163,6 @@
 @media (max-width: 1099px) { .ventana.flota.lz-extra, .ventana.navegador.lz-extra { display: none; } }
 @media (max-width: 699px) { .ng-pest span { font-size: .58rem; padding-inline: 5px; } .ng-pest b { display: none; } .ng-pest i:nth-child(3) { margin-right: 1px; } }
 @media (max-width: 699px) { .ventana.flota.m1, .ventana.flota.m2 { width: 34vw; top: 10%; } .ventana.flota.m1 { left: 6%; } .ventana.flota.m2 { left: 59%; } }
+/* "equipos y sistemas" más delgado, para que no compita con NES; equipos un poco más chicos */
+.lienzo .etiqueta { font-weight: 300; font-size: calc(var(--ancho) / 9.45); letter-spacing: .012em; }
+.ventana.flota img.equipo { width: 86%; }
