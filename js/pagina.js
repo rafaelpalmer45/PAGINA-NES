@@ -86,7 +86,7 @@
 
   /* ---------- franja de videos ---------- */
   const franja = $('.franja'), cinta = $('[data-cinta]');
-  const tomas = [1, 2, 3, 4, 32, 5, 34, 7, 8, 36, 9, 37, 10, 38, 11, 39, 12, 40, 13, 41, 42, 15, 16, 17, 45, 18, 46, 19, 20, 21, 23, 51, 24, 25, 53, 26, 55, 56, 57, 58, 59, 62, 63].map((n) => String(n).padStart(2, '0'));
+  const tomas = [1, 2, 3, 4, 32, 5, 34, 7, 8, 9, 37, 10, 38, 11, 39, 12, 40, 13, 41, 42, 15, 16, 17, 45, 18, 46, 19, 20, 21, 23, 51, 24, 25, 53, 26, 56, 57, 58, 59, 62, 63].map((n) => String(n).padStart(2, '0'));
   if (cinta) cinta.innerHTML = tomas
     .map((n) => `<div class="toma"><video src="assets/video/toma-${n}.mp4?v=3" poster="assets/video/toma-${n}.jpg?v=3" data-n="${+n - 1}" muted loop playsinline preload="none" aria-hidden="true"></video></div>`).join('');
   /* ---------- cinta curva: los videos pasan solos de un lado al otro ---------- */
