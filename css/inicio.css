@@ -101,3 +101,6 @@
 #sistema { padding-top: clamp(96px, 11vw, 190px); }
 /* sin los círculos de fondo: tapaban las funciones de los planes (en Sistema tampoco están) */
 #sistema .trip::before, #sistema .trip::after { content: none; }
+
+/* los videos van justo debajo de los equipos: sin el hueco de arriba */
+#equipos + .franja { padding-top: 24px; padding-bottom: 72px; }
