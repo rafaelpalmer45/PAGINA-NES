@@ -104,3 +104,6 @@
 
 /* los videos van justo debajo de los equipos: sin el hueco de arriba */
 #equipos + .franja { padding-top: 24px; padding-bottom: 72px; }
+/* el arco de la rueda se desvanece abajo, sin terminar en un corte */
+#equipos .disco { -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 96%); mask-image: linear-gradient(to bottom, #000 58%, transparent 96%); }
+@media (max-width: 799px) { #equipos .disco { -webkit-mask-image: linear-gradient(to bottom, #000 90%, transparent); mask-image: linear-gradient(to bottom, #000 90%, transparent); } }
