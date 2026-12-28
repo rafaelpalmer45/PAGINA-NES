@@ -3,7 +3,7 @@
 // "vid" es el ID de variante de Shopify: con él funciona "Pagar en línea".
 // Los equipos con vid "cat-…" vienen del catálogo y aún no están en Shopify: se piden por WhatsApp.
 window.NES = (() => {
-  const img = (n) => `assets/img/productos/${n}.webp?v=5`;
+  const img = (n) => `assets/img/productos/${n}.webp?v=6`;
   const p = (id, cat, nombre, resumen, imgs, variantes, specs) =>
     ({ id, cat, nombre, resumen, imgs: imgs.map(img), variantes: variantes.map(([vid, nombre, precio]) => ({ vid, nombre, precio })), specs });
   const L = 'lector', I = 'impresora-termica';
